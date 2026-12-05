@@ -1,5 +1,28 @@
 # Signalbox Core
 
-Shared protocol, identity and execution-state contracts for Signalbox.
+Shared contracts let the Studio and worker Macs describe the same job without confusing
+an observed test result with permission to land work.
 
-Planning repository. Application and package implementation has not started.
+**Planning only:** no Swift package, command, tests, app or service has been implemented.
+Onboarding and a slice cut do not supply construction or acceptance evidence.
+
+- [SPEC.md](SPEC.md): this repository's scope and observable package behaviour.
+- [Canonical architecture](docs/ARCHITECTURE.md): the complete native product contract.
+- [Integration map](docs/INTEGRATION.md): actual repository owners and historical umbrella scope.
+- [ROADMAP.md](ROADMAP.md), [SLICES.md](SLICES.md), [ROADMAP-LINKS.md](ROADMAP-LINKS.md): planned v1.0.0 construction and separate acceptance.
+- [CLAUDE.md](CLAUDE.md): ownership, verification and landing instructions.
+- [FIX-BACKLOG.md](FIX-BACKLOG.md), [ISSUES.md](ISSUES.md), [DECISIONS.md](DECISIONS.md): standards gaps, local problems and actual direction.
+
+The private remote is [signalbox-core](https://gitlab.com/tools5921030/signalbox/signalbox-core).
+The primary reading checkout is `~/Projects/Signalbox/signalbox-core`; edits belong in an
+agent-owned linked worktree under `~/BuildDrive/codex-worktrees`.
+
+[Signalbox Control](https://gitlab.com/tools5921030/signalbox/signalbox-control) owns the Studio
+app and control service. [Signalbox Worker](https://gitlab.com/tools5921030/signalbox/signalbox-worker)
+owns the menu app and worker service. Existing Python/shell observers and verifier policy
+remain in `claude-config`; this package does not duplicate them.
+
+The first planned slice creates a deterministic JSON fixture transcript and test seams.
+There is no runnable command today. Live observations, signed apps, two-host execution,
+whole-gate authority, first-look approval and a separate quiet rollout comparison are all
+future acceptance, explicitly retained in the canonical architecture.
