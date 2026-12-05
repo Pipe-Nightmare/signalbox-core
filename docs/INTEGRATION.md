@@ -15,6 +15,33 @@ the umbrella cut and these component plans as duplicate construction queues.
 | Worker | `~/Projects/Signalbox/signalbox-worker` | [remote](https://gitlab.com/tools5921030/signalbox/signalbox-worker), [local slices](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/SLICES.md) |
 | Shared scripts | `~/.claude` (`claude-config`) | Existing `scripts/verify-app.sh`, leases and UI gates; proposed `scripts/verification-fleet.py` and `scripts/verification_fleet/` |
 
+## System lanes
+
+Each component's own lane plan is authoritative for lane names, slice assignments and
+path ownership. This index intentionally names semantic owners rather than inventing
+Control or Worker lane IDs. Lanes do not relax dependencies or enable duplicate umbrella work.
+
+| Repository | Lane plan | Semantic ownership and contention boundary |
+|---|---|---|
+| Core | [LANES.md](../LANES.md) | Shared package skeleton, identity/protocol/trust, manifests, authority/results, projections and versioned fixtures. S-01..S-08 remain serial because of their graph and shared fixture command. |
+| Control | [LANES.md](https://gitlab.com/tools5921030/signalbox/signalbox-control/-/blob/master/LANES.md) | Studio native app/service, read-only overview, pairing/coordination, durable jobs and aggregate-verifier integration. Its lanes consume exact landed core contracts. |
+| Worker | [LANES.md](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/LANES.md) | Menu app/service, global one-slot admission, artifact cache/execution, recovery and native lifecycle. Its lanes consume exact landed core contracts. |
+| Shared integration | Existing `claude-config` integration owner, not a fourth new repository | One writer at a time for `scripts/verification-fleet.py`, `scripts/verification_fleet/`, `scripts/verify-app.sh`, shared lease and UI-gate integration. Reserve exact files before either native lane edits them. Queue-specific source stays with its existing repo owner. |
+
+Land prerequisite core contracts, then compatible native fixture/local paths. Control and
+Worker may progress together only when both are ready and their declared files are disjoint.
+Freeze core manifest/CLI/corpus revisions at the handoffs in [Core lanes](../LANES.md).
+Serialize edits and verification where native coordination meets the shared verifier,
+observer, lease policy, pilot fixture or test evidence; never duplicate the same integration
+in both consumers. Require exact owner-qualified slice and commit references at each boundary.
+
+Paired services precede artifact/unit execution; a real remote unit precedes mixed-gate
+acceptance and phase-two UI admission. Aggregation/recovery preserve Studio-only proof,
+then native lifecycle/live/visual acceptance completes in the owning plans. Actual consumer
+compatibility remains separate acceptance, so it introduces no cycle into core construction.
+Shared-script and pilot integration still land serially. Existing UI/device gates and build
+leases remain exclusive even when repository path ownership permits parallel editing.
+
 ## Historical umbrella allocation
 
 These are prospective integration responsibilities, not completion claims. IDs are qualified

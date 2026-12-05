@@ -1,8 +1,10 @@
 # Signalbox Core — agent instructions
 
 This repository is planning only. Read [SPEC.md](SPEC.md), the
-[canonical architecture](docs/ARCHITECTURE.md), [integration map](docs/INTEGRATION.md)
-and the selected brief in [SLICES.md](SLICES.md) before implementation.
+[canonical architecture](docs/ARCHITECTURE.md), [integration map](docs/INTEGRATION.md),
+[lane ownership and handoffs](LANES.md), and the selected brief in [SLICES.md](SLICES.md)
+before claiming work or editing. One worker owns each active lane; core construction is
+serial under the current dependencies and shared fixture-command ownership.
 
 ## Ownership
 

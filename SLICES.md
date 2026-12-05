@@ -67,16 +67,20 @@ briefs; `git grep -n 'S-NN' -- SLICES.md docs/slices/` finds a brief in either.
 
 ## v1.0.0 — Shared verification contracts
 
-| ID | Slice | Done when | Depends on | Landed |
-|---|---|---|---|---|
-| S-01 | One fixture produces a truthful transcript | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — | |
-| S-02 | A source identifies its exact job | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 | |
-| S-03 | Only declared operations decode | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 | |
-| S-04 | An artifact names one eligible product | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 | |
-| S-05 | An old attempt loses authority | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 | |
-| S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 | |
-| S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 | |
-| S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 | |
+Read [LANES.md](LANES.md) before claiming a slice. The Lane column assigns path ownership;
+`Depends on` still determines readiness. Core's current dependency chain is serial, so
+only one core slice may be active; lane names do not create parallel eligibility.
+
+| ID | Slice | Done when | Depends on | Landed | Lane |
+|---|---|---|---|---|---|
+| S-01 | One fixture produces a truthful transcript | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — |  | CORE-FOUNDATION |
+| S-02 | A source identifies its exact job | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 |  | CORE-FOUNDATION |
+| S-03 | Only declared operations decode | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 |  | CORE-PROTOCOL |
+| S-04 | An artifact names one eligible product | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 |  | CORE-PROTOCOL |
+| S-05 | An old attempt loses authority | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 |  | CORE-AUTHORITY |
+| S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 |  | CORE-AUTHORITY |
+| S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
+| S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
 
 ### S-01 — One fixture produces a truthful transcript
 

@@ -1,9 +1,11 @@
 # Signalbox Core — Fix Backlog
 
 Open findings against [app-standards](https://gitlab.com/tools5921030/app-standards).
-**Evidence verified:** 2026-12-05 against seed `0653cc1` and this owned planning worktree.
-The parent performs the first audit after publishing and creating the actual registry-path
-checkout; no automated portfolio verdict is claimed by this local inspection.
+**Evidence verified:** first portfolio audit on 2026-12-05 against published `4bfa549`
+and the primary registry-path checkout. The audit passed REPO-01/02/03/04/07 and failed
+REPO-05 with exact evidence: `no test/run.sh at the repo root`. No native build or tests ran.
+Durable audit evidence: `~/BuildDrive/evidence/signalbox-onboarding-20261205/audit.json`.
+Only the open failure is recorded below; passing checks are not backlog items.
 
 Applicable rulebooks are `standards/repo.md` and internal-tool scope in the registry.
 `standards/app.md` describes the native App Store utility pipeline; Core is a shared tool
