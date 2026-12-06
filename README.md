@@ -15,12 +15,12 @@ planned; fixture results supply no product acceptance.
 - [CLAUDE.md](CLAUDE.md): ownership, verification and landing instructions.
 - [FIX-BACKLOG.md](FIX-BACKLOG.md), [ISSUES.md](ISSUES.md), [DECISIONS.md](DECISIONS.md): standards gaps, local problems and actual direction.
 
-The private remote is [signalbox-core](https://gitlab.com/tools5921030/signalbox/signalbox-core).
+The public repository is [signalbox-core](https://github.com/Pipe-Nightmare/signalbox-core).
 The primary reading checkout is `~/Projects/Signalbox/signalbox-core`; edits belong in an
 agent-owned linked worktree under `~/BuildDrive/codex-worktrees`.
 
-[Signalbox Control](https://gitlab.com/tools5921030/signalbox/signalbox-control) owns the Studio
-app and control service. [Signalbox Worker](https://gitlab.com/tools5921030/signalbox/signalbox-worker)
+[Signalbox Control](https://github.com/Pipe-Nightmare/signalbox-control) owns the Studio
+app and control service. [Signalbox Worker](https://github.com/Pipe-Nightmare/signalbox-worker)
 owns the menu app and worker service. Existing Python/shell observers and verifier policy
 remain in `claude-config`; this package does not duplicate them.
 
@@ -29,3 +29,10 @@ Run `./test/run.sh test` or replay `./test/run.sh fixture Fixtures/active.json
 for input/output, injected contracts and leased build storage. Live observations, signed apps, two-host execution,
 whole-gate authority, first-look approval and a separate quiet rollout comparison are all
 future acceptance, explicitly retained in the canonical architecture.
+
+## Repository hosting
+
+GitHub under [Pipe Nightmare](https://github.com/Pipe-Nightmare) is the authoritative
+source for Signalbox Core, Control and Worker. The earlier private GitLab repositories
+are retained as migration recovery copies. This is a development preview; publication
+does not establish live integration, real-host acceptance or release readiness.

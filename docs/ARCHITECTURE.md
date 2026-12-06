@@ -82,15 +82,15 @@ flowchart TD
 
 ### Repositories and implementation ownership
 
-The actual private repositories are now registered as internal tool repositories. Each
+The public GitHub repositories are registered as internal tool repositories. Each
 owns its local roadmap and slice IDs; no source, services or package implementation exists
 from onboarding alone. The core repository owns this canonical product architecture.
 
 | Owner | Actual repository and primary checkout | Planned implementation ownership |
 |---|---|---|
-| Core | [signalbox-core](https://gitlab.com/tools5921030/signalbox/signalbox-core), `~/Projects/Signalbox/signalbox-core` | Root `Package.swift`, `Sources/SignalboxCore/`, package tests and fixture transcript executable. Versioned models/protocol, trust and identities, artifact manifests, pure state and presentation models. No UI, service or lease implementation. |
-| Control | [signalbox-control](https://gitlab.com/tools5921030/signalbox/signalbox-control), `~/Projects/Signalbox/signalbox-control` | `SignalboxControl.xcodeproj`, `Apps/Control/`, `Services/ControlService/`, native UI/service tests and launcher. Studio observation, coordination, journal, pairing and aggregate-verifier integration. |
-| Worker | [signalbox-worker](https://gitlab.com/tools5921030/signalbox/signalbox-worker), `~/Projects/Signalbox/signalbox-worker` | `SignalboxWorker.xcodeproj`, `Apps/Worker/`, `Services/WorkerService/`, native UI/service tests and launcher. Menu app, installation, worker admission, artifact cache and executor. |
+| Core | [signalbox-core](https://github.com/Pipe-Nightmare/signalbox-core), `~/Projects/Signalbox/signalbox-core` | Root `Package.swift`, `Sources/SignalboxCore/`, package tests and fixture transcript executable. Versioned models/protocol, trust and identities, artifact manifests, pure state and presentation models. No UI, service or lease implementation. |
+| Control | [signalbox-control](https://github.com/Pipe-Nightmare/signalbox-control), `~/Projects/Signalbox/signalbox-control` | `SignalboxControl.xcodeproj`, `Apps/Control/`, `Services/ControlService/`, native UI/service tests and launcher. Studio observation, coordination, journal, pairing and aggregate-verifier integration. |
+| Worker | [signalbox-worker](https://github.com/Pipe-Nightmare/signalbox-worker), `~/Projects/Signalbox/signalbox-worker` | `SignalboxWorker.xcodeproj`, `Apps/Worker/`, `Services/WorkerService/`, native UI/service tests and launcher. Menu app, installation, worker admission, artifact cache and executor. |
 | Shared verifier | `claude-config` (`~/.claude`) | Proposed `scripts/verification-fleet.py`, `scripts/verification_fleet/` observation/integration adapters and changes to existing lease/verifier scripts. |
 
 The ownership table began as planned paths. Core S-01/S-02 now supply the package,
@@ -539,8 +539,8 @@ starts a second merge runner on the laptop.
 
 The implementation plans are the components' v1.0.0 milestones:
 [Core slices](../SLICES.md), [Core feature coverage](../ROADMAP-LINKS.md),
-[Control slices](https://gitlab.com/tools5921030/signalbox/signalbox-control/-/blob/master/SLICES.md)
-and [Worker slices](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/SLICES.md).
+[Control slices](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/SLICES.md)
+and [Worker slices](https://github.com/Pipe-Nightmare/signalbox-worker/blob/master/SLICES.md).
 The historical claude-config v1.10.0 S-68..S-83 mapping is in [INTEGRATION.md](INTEGRATION.md).
 Construction beyond Core contracts, installation, real remote tests, visual approval and
 acceptance remain pending. A future release or external upload needs its own authorization.

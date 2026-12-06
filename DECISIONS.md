@@ -23,3 +23,12 @@ and complete slice briefs. All construction and acceptance stay pending.
 **Excluded alternative:** implementing Swift/package targets, installing services or calling
 fixture results real-machine acceptance would exceed this planning task. No new product
 rule, shipping date, external identity, release or user approval is inferred here.
+
+## D-03 · Where is the public project hosted? — RESOLVED
+
+**RESOLVED 2026-12-06 by Greg:** move Signalbox from GitLab to public GitHub
+repositories owned by Pipe Nightmare (`Pipe-Nightmare`). Preserve the three repository
+owners and their existing histories. GitHub becomes authoritative; the private GitLab
+repositories remain recovery copies. Local Git operations use the authorised SSH account.
+This supersedes the earlier private-hosting direction without changing construction,
+verification, installation or product-acceptance requirements.

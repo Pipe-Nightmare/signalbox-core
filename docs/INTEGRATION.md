@@ -10,9 +10,9 @@ the umbrella cut and these component plans as duplicate construction queues.
 
 | Owner | Primary checkout | Remote and plan |
 |---|---|---|
-| Core | `~/Projects/Signalbox/signalbox-core` | [remote](https://gitlab.com/tools5921030/signalbox/signalbox-core), [S-01..S-08](../SLICES.md) |
-| Control | `~/Projects/Signalbox/signalbox-control` | [remote](https://gitlab.com/tools5921030/signalbox/signalbox-control), [local slices](https://gitlab.com/tools5921030/signalbox/signalbox-control/-/blob/master/SLICES.md) |
-| Worker | `~/Projects/Signalbox/signalbox-worker` | [remote](https://gitlab.com/tools5921030/signalbox/signalbox-worker), [local slices](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/SLICES.md) |
+| Core | `~/Projects/Signalbox/signalbox-core` | [remote](https://github.com/Pipe-Nightmare/signalbox-core), [S-01..S-08](../SLICES.md) |
+| Control | `~/Projects/Signalbox/signalbox-control` | [remote](https://github.com/Pipe-Nightmare/signalbox-control), [local slices](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/SLICES.md) |
+| Worker | `~/Projects/Signalbox/signalbox-worker` | [remote](https://github.com/Pipe-Nightmare/signalbox-worker), [local slices](https://github.com/Pipe-Nightmare/signalbox-worker/blob/master/SLICES.md) |
 | Shared scripts | `~/.claude` (`claude-config`) | Existing `scripts/verify-app.sh`, leases and UI gates; proposed `scripts/verification-fleet.py` and `scripts/verification_fleet/` |
 
 ## System lanes
@@ -24,8 +24,8 @@ Control or Worker lane IDs. Lanes do not relax dependencies or enable duplicate 
 | Repository | Lane plan | Semantic ownership and contention boundary |
 |---|---|---|
 | Core | [LANES.md](../LANES.md) | Shared package skeleton, identity/protocol/trust, manifests, authority/results, projections and versioned fixtures. S-01..S-08 remain serial because of their graph and shared fixture command. |
-| Control | [LANES.md](https://gitlab.com/tools5921030/signalbox/signalbox-control/-/blob/master/LANES.md) | Studio native app/service, read-only overview, pairing/coordination, durable jobs and aggregate-verifier integration. Its lanes consume exact landed core contracts. |
-| Worker | [LANES.md](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/LANES.md) | Menu app/service, global one-slot admission, artifact cache/execution, recovery and native lifecycle. Its lanes consume exact landed core contracts. |
+| Control | [LANES.md](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/LANES.md) | Studio native app/service, read-only overview, pairing/coordination, durable jobs and aggregate-verifier integration. Its lanes consume exact landed core contracts. |
+| Worker | [LANES.md](https://github.com/Pipe-Nightmare/signalbox-worker/blob/master/LANES.md) | Menu app/service, global one-slot admission, artifact cache/execution, recovery and native lifecycle. Its lanes consume exact landed core contracts. |
 | Shared integration | Existing `claude-config` integration owner, not a fourth new repository | One writer at a time for `scripts/verification-fleet.py`, `scripts/verification_fleet/`, `scripts/verify-app.sh`, shared lease and UI-gate integration. Reserve exact files before either native lane edits them. Queue-specific source stays with its existing repo owner. |
 
 Land prerequisite core contracts, then compatible native fixture/local paths. Control and
