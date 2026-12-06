@@ -77,34 +77,10 @@ only one core slice may be active; lane names do not create parallel eligibility
 | ~~S-02~~ | ~~A source identifies its exact job~~ | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 | 2026-12-06 | CORE-FOUNDATION |
 | ~~S-03~~ | ~~Only declared operations decode~~ | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 | 2026-12-06 | CORE-PROTOCOL |
 | ~~S-04~~ | ~~An artifact names one eligible product~~ | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 | 2026-12-06 | CORE-PROTOCOL |
-| S-05 | An old attempt loses authority | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 |  | CORE-AUTHORITY |
+| ~~S-05~~ | ~~An old attempt loses authority~~ | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 | 2026-12-06 | CORE-AUTHORITY |
 | S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 |  | CORE-AUTHORITY |
 | S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
 | S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-05 — An old attempt loses authority
-
-**Feature** F-04 — Fenced attempt authority, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new `Sources/SignalboxCore/AttemptState.swift`, `Authority.swift`,
-`Tests/SignalboxCoreTests/AttemptStateTests.swift`; extend transition transcript.
-
-**Context** [attempt authority](SPEC.md#attempt-authority-and-recovery). Reuse S-01 monotonic clock
-and S-02/S-03 epoch identities. Test product time thresholds by advancing the clock, not elapsed timings.
-Pure cleanup-unconfirmed state never claims an owned process stopped or resource became free.
-
-**Tests** Swift Testing in `Tests/SignalboxCoreTests/AttemptStateTests.swift`:
-- heartbeat/stale/unavailable and 90-second authorization boundaries follow the injected clock;
-- controller epoch change/new generation rejects delayed success and duplicate assignment;
-- pause/drain blocks new admission while current work remains represented;
-- lost/unconfirmed cleanup quarantines; only confirmed ownership cleanup permits reuse;
-- real test failure is not retried as infrastructure; valid unrelated receipts survive loss.
-No transition cancels a normal local resource ticket or imposes a new build wait deadline.
-
-**Demonstrate** replay disconnect, expiry, reassignment, delayed success and cleanup confirmation;
-inspect immutable attempt history with the leased S-01 fixture command.
-
-**Out of scope** Actual journal/process cancellation/lease release belongs to services. Receipt checks are S-06.
 
 ### S-06 — Incomplete results cannot satisfy a gate
 

@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "controller": {
+    "machine": {
+      "installationID": "00000000-0000-0000-0000-000000000001"
+    },
+    "instanceID": "00000000-0000-0000-0000-000000000004",
+    "epoch": 1
+  },
+  "policy": {
+    "heartbeatIntervalNanoseconds": 10000000000,
+    "staleAfterNanoseconds": 30000000000,
+    "unavailableAfterNanoseconds": 60000000000,
+    "authorizationNanoseconds": 90000000000
+  },
+  "events": [
+    {
+      "atNanoseconds": 0,
+      "action": {
+        "heartbeat": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 0,
+      "action": {
+        "heartbeat": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000003"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 0,
+      "action": {
+        "assign": {
+          "_0": {
+            "identity": {
+              "run": {
+                "controller": {
+                  "machine": {
+                    "installationID": "00000000-0000-0000-0000-000000000001"
+                  },
+                  "instanceID": "00000000-0000-0000-0000-000000000004",
+                  "epoch": 1
+                },
+                "runID": "00000000-0000-0000-0000-000000000006"
+              },
+              "partitionID": "units",
+              "generation": 1
+            },
+            "owner": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000002"
+              },
+              "bootGeneration": "00000000-0000-0000-0000-000000000006",
+              "processID": 42,
+              "startNanoseconds": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 0,
+      "action": {
+        "start": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 1
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 10000000000,
+      "action": {
+        "disconnect": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 10000000000,
+      "action": {
+        "heartbeat": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000003"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 10000000000,
+      "action": {
+        "assign": {
+          "_0": {
+            "identity": {
+              "run": {
+                "controller": {
+                  "machine": {
+                    "installationID": "00000000-0000-0000-0000-000000000001"
+                  },
+                  "instanceID": "00000000-0000-0000-0000-000000000004",
+                  "epoch": 1
+                },
+                "runID": "00000000-0000-0000-0000-000000000006"
+              },
+              "partitionID": "units",
+              "generation": 2
+            },
+            "owner": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000003"
+              },
+              "bootGeneration": "00000000-0000-0000-0000-000000000006",
+              "processID": 42,
+              "startNanoseconds": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 10000000000,
+      "action": {
+        "start": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 2
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 11000000000,
+      "action": {
+        "complete": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 1
+          },
+          "_1": "succeeded"
+        }
+      }
+    },
+    {
+      "atNanoseconds": 11000000000,
+      "action": {
+        "heartbeat": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 11000000000,
+      "action": {
+        "assign": {
+          "_0": {
+            "identity": {
+              "run": {
+                "controller": {
+                  "machine": {
+                    "installationID": "00000000-0000-0000-0000-000000000001"
+                  },
+                  "instanceID": "00000000-0000-0000-0000-000000000004",
+                  "epoch": 1
+                },
+                "runID": "00000000-0000-0000-0000-000000000006"
+              },
+              "partitionID": "other",
+              "generation": 1
+            },
+            "owner": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000002"
+              },
+              "bootGeneration": "00000000-0000-0000-0000-000000000006",
+              "processID": 42,
+              "startNanoseconds": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 12000000000,
+      "action": {
+        "cleanupUnconfirmed": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 1
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 13000000000,
+      "action": {
+        "cleanupConfirmed": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 1
+          },
+          "_1": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 13000000000,
+      "action": {
+        "assign": {
+          "_0": {
+            "identity": {
+              "run": {
+                "controller": {
+                  "machine": {
+                    "installationID": "00000000-0000-0000-0000-000000000001"
+                  },
+                  "instanceID": "00000000-0000-0000-0000-000000000004",
+                  "epoch": 1
+                },
+                "runID": "00000000-0000-0000-0000-000000000006"
+              },
+              "partitionID": "other",
+              "generation": 1
+            },
+            "owner": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000002"
+              },
+              "bootGeneration": "00000000-0000-0000-0000-000000000006",
+              "processID": 42,
+              "startNanoseconds": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 13000000000,
+      "action": {
+        "start": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "other",
+            "generation": 1
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 14000000000,
+      "action": {
+        "admission": {
+          "_0": "paused"
+        }
+      }
+    },
+    {
+      "atNanoseconds": 14000000000,
+      "action": {
+        "assign": {
+          "_0": {
+            "identity": {
+              "run": {
+                "controller": {
+                  "machine": {
+                    "installationID": "00000000-0000-0000-0000-000000000001"
+                  },
+                  "instanceID": "00000000-0000-0000-0000-000000000004",
+                  "epoch": 1
+                },
+                "runID": "00000000-0000-0000-0000-000000000006"
+              },
+              "partitionID": "blocked",
+              "generation": 1
+            },
+            "owner": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000002"
+              },
+              "bootGeneration": "00000000-0000-0000-0000-000000000006",
+              "processID": 42,
+              "startNanoseconds": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 14000000000,
+      "action": {
+        "admission": {
+          "_0": "draining"
+        }
+      }
+    },
+    {
+      "atNanoseconds": 20000000000,
+      "action": {
+        "complete": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 2
+          },
+          "_1": "succeeded"
+        }
+      }
+    },
+    {
+      "atNanoseconds": 20000000000,
+      "action": {
+        "cleanupConfirmed": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units",
+            "generation": 2
+          },
+          "_1": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000003"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 43000000000,
+      "action": {
+        "tick": {}
+      }
+    },
+    {
+      "atNanoseconds": 73000000000,
+      "action": {
+        "tick": {}
+      }
+    },
+    {
+      "atNanoseconds": 102000000000,
+      "action": {
+        "tick": {}
+      }
+    },
+    {
+      "atNanoseconds": 103000000000,
+      "action": {
+        "tick": {}
+      }
+    },
+    {
+      "atNanoseconds": 103000000000,
+      "action": {
+        "complete": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "other",
+            "generation": 1
+          },
+          "_1": "succeeded"
+        }
+      }
+    },
+    {
+      "atNanoseconds": 104000000000,
+      "action": {
+        "heartbeat": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 104000000000,
+      "action": {
+        "cleanupConfirmed": {
+          "_0": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "other",
+            "generation": 1
+          },
+          "_1": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 104000000000,
+      "action": {
+        "reconcile": {
+          "_0": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          }
+        }
+      }
+    },
+    {
+      "atNanoseconds": 104000000000,
+      "action": {
+        "admission": {
+          "_0": "accepting"
+        }
+      }
+    }
+  ]
+}

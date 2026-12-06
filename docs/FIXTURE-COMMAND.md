@@ -18,7 +18,7 @@ contains only JSON; admission/build diagnostics go to stderr. Build products
 stay under `~/BuildDrive/scratch/signalbox-core/<worktree-name>`; set an absolute
 `SIGNALBOX_BUILD_PATH` to use another configured arena. It requires the existing
 `~/.claude/scripts/build-lease.sh` and Swift 6 or newer plus Python 3 for command checks; it installs neither. The test
-entrypoint runs actual Swift Testing tests plus eleven executable integration tests and
+entrypoint runs actual Swift Testing tests plus thirteen executable integration tests and
 propagates failures. The latter launch only the built fixture product. No CI is introduced.
 
 The replay clock is explicit, in nanoseconds in the fixture's own monotonic domain.
@@ -204,3 +204,48 @@ missing entry; changed content digest; wrong runtime and architecture; unsafe pa
 escaping link; and separate UI/pointer/device/path-sensitive/hardware restrictions.
 F-03 is 1/2 construction slices after S-04: S-08 and real product/environment acceptance
 remain pending. Existing fixture modes and the S-03 opaque artifact reference are unchanged.
+
+## Attempt authority replay (S-05)
+
+```sh
+./test/run.sh fixture attempts Fixtures/attempt-recovery.json --now-nanoseconds 104000000000
+```
+
+`AttemptFixture` version 1 supplies a controller, explicit `AttemptPolicy` and ordered
+`AttemptEvent` values. Each event carries local monotonic `atNanoseconds` and a typed
+`AttemptAction`; the example documents Swift's tagged-enum JSON representation.
+The `AttemptTranscript` contains each event's immutable snapshot/rejection and a final
+snapshot at the replay clock. Backwards events are rejected without mutation; a fixture
+event after the replay clock reports `clockBeforeObservation`. Unreadable, malformed,
+invalid-policy and unknown-version inputs retain explicit uncertainty. Existing fixture
+modes and protocol operations are unchanged.
+
+`AttemptAuthority` accepts an injected `MonotonicClock` or timestamped events. Each reducer
+uses one local monotonic domain; service owners translate received observations and enforce
+worker-local deadlines separately. Defaults are heartbeat every 10s, stale at 30s,
+unavailable at 60s and renewable authorization expiry at 90s. Positive configurable policy
+values are validated. Expiry precedes the event at its exact deadline; late renewal cannot
+revive work. Heartbeats affect freshness independently of authorization renewal.
+
+An attempt names the exact controller installation/instance/epoch, run UUID, partition and
+increasing generation. Admission requires a fresh unquarantined worker with no unresolved
+owned claim; one machine has at most one such attempt. Duplicate, regressing and active
+assignments are rejected. Automatic retry requires infrastructure-inconclusive or
+never-started work, never success or genuine test failure. Controller invalidation, epoch
+change, disconnect and expiry preserve old records while rejecting their delayed successes.
+Controller changes require a higher epoch on the same installation; trust/re-pairing remains
+separate. Valid completed unrelated partition markers survive another worker's loss.
+
+Pause/drain reject new admission and preserve active work, renewals and results.
+`drainComplete` means no authority-active attempt remains, never cleanup or service shutdown.
+Unavailable workers with unresolved claims and lost/unconfirmed cleanup remain quarantined.
+A fresh heartbeat alone cannot clear quarantine. Supplied cleanup confirmation names the
+exact terminal attempt and full owned process identity (machine, boot, PID and start).
+Old epochs can be cleaned without regaining authority. Idle disconnected workers may
+explicitly reconcile once fresh and free of unresolved claims. Service owners establish
+actual process termination and owned-resource release; Core cannot verify those effects.
+
+`AttemptOutcome.succeeded` is only an authority-eligible completion marker. Receipt validation
+belongs to S-06; it provides no whole-gate proof or landing permission. No local ticket,
+build deadline, journal, cancellation or lease-release API exists here. Replay makes no
+transport/executor calls. Real restart, two-host cleanup and native acceptance remain pending.

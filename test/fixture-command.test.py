@@ -27,6 +27,44 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(result.stderr, b'')
         return result.stdout, json.loads(result.stdout)
 
+    def test_attempt_history_fences_and_quarantines_without_gate_proof(self):
+        args = ('attempts', REPO / 'Fixtures/attempt-recovery.json', '--now-nanoseconds', '104000000000')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stderr, b'')
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'attempt-fixture')
+        self.assertNotIn('issue', value)
+        timeline = value['timeline']
+        self.assertEqual(len(timeline), 29)
+        self.assertEqual(timeline[8]['rejection'], 'staleAttempt')
+        self.assertEqual(timeline[10]['rejection'], 'workerQuarantined')
+        self.assertTrue(timeline[11]['snapshot']['workers'][0]['quarantined'])
+        self.assertFalse(timeline[12]['snapshot']['workers'][0]['quarantined'])
+        self.assertEqual(timeline[15]['snapshot']['admission'], 'paused')
+        self.assertEqual(timeline[16]['rejection'], 'admissionStopped')
+        self.assertEqual(timeline[21]['snapshot']['attempts'][2]['phase'], 'running')
+        self.assertEqual(timeline[22]['snapshot']['attempts'][2]['phase'], 'running')
+        self.assertEqual(timeline[23]['snapshot']['attempts'][2]['endReason'], 'authorizationExpired')
+        self.assertEqual(timeline[24]['rejection'], 'notActive')
+        records = value['snapshot']['attempts']
+        self.assertEqual([a['outcome'] for a in records],
+                         ['infrastructureInconclusive', 'succeeded', 'infrastructureInconclusive'])
+        self.assertEqual([a['cleanup'] for a in records], ['confirmed'] * 3)
+        self.assertEqual(timeline[2]['snapshot']['attempts'][0]['phase'], 'assigned')
+        self.assertEqual(timeline[3]['snapshot']['attempts'][0]['phase'], 'running')
+        self.assertFalse(value['snapshot']['workers'][0]['quarantined'])
+        self.assertNotIn('gatePassed', value)
+
+    def test_attempt_fixture_unknown_inputs_remain_inspectable(self):
+        result = self.run_fixture('attempts', REPO / 'Fixtures/absent-attempts.json', '--now-nanoseconds', '0')
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout)['issue'], 'unreadable')
+        result = self.run_fixture('attempts', REPO / 'Fixtures/attempt-recovery.json', '--now-nanoseconds', '0')
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout)['issue'], 'clockBeforeObservation')
+
     def test_active_replays_identically_and_links_job(self):
         raw, value = self.inspect('active.json')
         self.assertEqual(raw, self.inspect('active.json')[0])

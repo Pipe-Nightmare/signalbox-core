@@ -1,6 +1,6 @@
 # Signalbox Core — agent instructions
 
-This repository contains S-01/S-02 fixtures and identities plus S-03 operation/trust and S-04 artifact/eligibility contracts;
+This repository contains S-01/S-02 fixtures and identities plus S-03 operation/trust and S-04 artifact/eligibility and S-05 pure attempt authority contracts;
 later contracts and native integration remain planned. Read [SPEC.md](SPEC.md), the
 [canonical architecture](docs/ARCHITECTURE.md), [integration map](docs/INTEGRATION.md),
 [lane ownership and handoffs](LANES.md), and the selected brief in [SLICES.md](SLICES.md)
