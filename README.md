@@ -1,38 +1,37 @@
+<div align="center">
+
 # Signalbox Core
 
-Shared contracts let the Studio and worker Macs describe the same job without confusing
-an observed test result with permission to land work.
+**A shared language for distributed verification.**
 
-**Core fixtures, identities, operation/trust, artifact eligibility, attempt authority, receipt completeness, semantic projections and versioned compatibility corpus implemented:** the Swift package, deterministic JSON command and real
-Swift Testing suite are available. Native apps, services and live integration remain
-planned; fixture results supply no product acceptance.
+Swift contracts, state models and deterministic fixtures for a fleet of Macs.
 
-- [SPEC.md](SPEC.md): this repository's scope and observable package behaviour.
-- [Canonical architecture](docs/ARCHITECTURE.md): the complete native product contract.
-- [Integration map](docs/INTEGRATION.md): actual repository owners and historical umbrella scope.
-- [ROADMAP.md](ROADMAP.md), [SLICES.md](SLICES.md), [ROADMAP-LINKS.md](ROADMAP-LINKS.md): planned v1.0.0 construction and separate acceptance.
-- [Compatibility corpus](docs/CONTRACT-COMPATIBILITY.md): frozen contract cases, evolution rules and native handoff.
-- [CLAUDE.md](CLAUDE.md): ownership, verification and landing instructions.
-- [FIX-BACKLOG.md](FIX-BACKLOG.md), [ISSUES.md](ISSUES.md), [DECISIONS.md](DECISIONS.md): standards gaps, local problems and actual direction.
+<p>
+    <img src="https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&amp;labelColor=24292f" alt="Swift 6.0">
+    <img src="https://img.shields.io/badge/macOS-14%2B-59636e?style=flat-square&amp;labelColor=24292f" alt="macOS 14 and later">
+    <img src="https://img.shields.io/badge/status-in%20development-8064b8?style=flat-square&amp;labelColor=24292f" alt="Status: in development">
+</p>
 
-The public repository is [signalbox-core](https://github.com/Pipe-Nightmare/signalbox-core).
-The primary reading checkout is `~/Projects/Signalbox/signalbox-core`; edits belong in an
-agent-owned linked worktree under `~/BuildDrive/codex-worktrees`.
+[Documentation](docs/README.md) · [Design](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
-[Signalbox Control](https://github.com/Pipe-Nightmare/signalbox-control) owns the Studio
-app and control service. [Signalbox Worker](https://github.com/Pipe-Nightmare/signalbox-worker)
-owns the menu app and worker service. Existing Python/shell observers and verifier policy
-remain in `claude-config`; this package does not duplicate them.
+</div>
 
-Run `./test/run.sh test` or replay `./test/run.sh fixture Fixtures/active.json
---now-nanoseconds 125` from this checkout. See [the fixture command](docs/FIXTURE-COMMAND.md)
-for input/output, injected contracts and leased build storage. Live observations, signed apps, two-host execution,
-whole-gate authority, first-look approval and a separate quiet rollout comparison are all
-future acceptance, explicitly retained in the canonical architecture.
+---
 
-## Repository hosting
+Signalbox is being built to share test execution across Macs while one controller keeps the final result. Core gives every component the same view of jobs, machines and evidence.
 
-GitHub under [Pipe Nightmare](https://github.com/Pipe-Nightmare) is the authoritative
-source for Signalbox Core, Control and Worker. The earlier private GitLab repositories
-are retained as migration recovery copies. This is a development preview; publication
-does not establish live integration, real-host acceptance or release readiness.
+- **Identity** — connect each job, machine and attempt.
+- **Trust** — describe pairing, compatible artifacts and authorised work.
+- **Evidence** — keep complete results, failures and missing observations distinct.
+
+### Development preview
+
+The shared package and fixture runner are implemented. Native integration and real two-Mac verification remain in development.
+Setup, implementation notes and current limitations live in the [documentation](docs/README.md).
+
+---
+
+<p align="center">
+  <sub>PART OF SIGNALBOX</sub><br>
+  <a href="https://github.com/Pipe-Nightmare/signalbox-core"><strong>Core</strong></a> · <a href="https://github.com/Pipe-Nightmare/signalbox-control">Control</a> · <a href="https://github.com/Pipe-Nightmare/signalbox-worker">Worker</a>
+</p>
