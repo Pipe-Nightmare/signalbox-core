@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "machine": {
+        "installationID": "00000000-0000-0000-0000-000000000001"
+      },
+      "localSourceID": "leases"
+    },
+    {
+      "machine": {
+        "installationID": "00000000-0000-0000-0000-000000000002"
+      },
+      "localSourceID": "leases"
+    }
+  ],
+  "events": [
+    {
+      "source": {
+        "machine": {
+          "installationID": "00000000-0000-0000-0000-000000000001"
+        },
+        "localSourceID": "leases"
+      },
+      "generation": "10000000-0000-0000-0000-000000000001",
+      "sequence": 1,
+      "observedAtNanoseconds": 9000000000000,
+      "receivedAtNanoseconds": 100,
+      "kind": "full",
+      "values": {
+        "jobs": {
+          "job-1": {
+            "explicit": {
+              "_0": {
+                "version": 1,
+                "identity": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "10000000-0000-0000-0000-000000000001",
+                    "epoch": 1
+                  },
+                  "runID": "20000000-0000-0000-0000-000000000001"
+                },
+                "repository": {
+                  "key": "signalbox-core"
+                },
+                "branch": "slice/source-identity",
+                "submittedCommit": "submitted",
+                "candidateCommit": "candidate",
+                "candidateTree": "tree",
+                "batchMembers": [
+                  {
+                    "repository": {
+                      "key": "signalbox-core"
+                    },
+                    "workItems": [
+                      {
+                        "identity": {
+                          "repository": {
+                            "key": "signalbox-core"
+                          },
+                          "sourceRevision": "tracker-v1",
+                          "kind": "slice",
+                          "id": "S-02"
+                        },
+                        "title": "Core source identity"
+                      },
+                      {
+                        "identity": {
+                          "repository": {
+                            "key": "signalbox-core"
+                          },
+                          "sourceRevision": "tracker-v1",
+                          "kind": "bug",
+                          "id": "B-01"
+                        },
+                        "title": "Preserve the second batch member title"
+                      }
+                    ]
+                  }
+                ],
+                "gate": "verify",
+                "plan": "all",
+                "configuration": "Debug",
+                "stage": "testing",
+                "partitionID": "unit",
+                "attemptGeneration": 1
+              }
+            }
+          },
+          "legacy": {
+            "unknown": {
+              "knownLabel": "Unlinked legacy job"
+            }
+          }
+        },
+        "resources": {
+          "slot-1": {
+            "identity": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000001"
+              },
+              "poolKind": "ios",
+              "localResourceID": "slot-1"
+            },
+            "process": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000001"
+              },
+              "bootGeneration": "10000000-0000-0000-0000-000000000001",
+              "processID": 42,
+              "startNanoseconds": 1
+            },
+            "jobKey": "job-1"
+          }
+        }
+      },
+      "removedJobs": [],
+      "removedResources": []
+    },
+    {
+      "source": {
+        "machine": {
+          "installationID": "00000000-0000-0000-0000-000000000002"
+        },
+        "localSourceID": "leases"
+      },
+      "generation": "10000000-0000-0000-0000-000000000001",
+      "sequence": 1,
+      "observedAtNanoseconds": 1,
+      "receivedAtNanoseconds": 101,
+      "kind": "full",
+      "values": {
+        "jobs": {
+          "job-1": {
+            "inferred": {
+              "_0": {
+                "version": 1,
+                "identity": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000002"
+                    },
+                    "instanceID": "10000000-0000-0000-0000-000000000001",
+                    "epoch": 1
+                  },
+                  "runID": "20000000-0000-0000-0000-000000000001"
+                },
+                "repository": {
+                  "key": "signalbox-control"
+                },
+                "branch": "slice/source-identity",
+                "submittedCommit": "submitted",
+                "candidateCommit": "candidate",
+                "candidateTree": "tree",
+                "batchMembers": [
+                  {
+                    "repository": {
+                      "key": "signalbox-control"
+                    },
+                    "workItems": [
+                      {
+                        "identity": {
+                          "repository": {
+                            "key": "signalbox-control"
+                          },
+                          "sourceRevision": "tracker-v1",
+                          "kind": "slice",
+                          "id": "S-02"
+                        },
+                        "title": "Control source identity"
+                      },
+                      {
+                        "identity": {
+                          "repository": {
+                            "key": "signalbox-control"
+                          },
+                          "sourceRevision": "tracker-v1",
+                          "kind": "bug",
+                          "id": "B-01"
+                        },
+                        "title": "Preserve the second batch member title"
+                      }
+                    ]
+                  }
+                ],
+                "gate": "verify",
+                "plan": "all",
+                "configuration": "Debug",
+                "stage": "testing",
+                "partitionID": "unit",
+                "attemptGeneration": 1
+              }
+            }
+          },
+          "legacy": {
+            "unknown": {
+              "knownLabel": "Unlinked legacy job"
+            }
+          }
+        },
+        "resources": {
+          "slot-1": {
+            "identity": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000002"
+              },
+              "poolKind": "ios",
+              "localResourceID": "slot-1"
+            },
+            "process": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000002"
+              },
+              "bootGeneration": "10000000-0000-0000-0000-000000000001",
+              "processID": 42,
+              "startNanoseconds": 1
+            },
+            "jobKey": "job-1"
+          }
+        }
+      },
+      "removedJobs": [],
+      "removedResources": []
+    },
+    {
+      "source": {
+        "machine": {
+          "installationID": "00000000-0000-0000-0000-000000000001"
+        },
+        "localSourceID": "leases"
+      },
+      "generation": "10000000-0000-0000-0000-000000000001",
+      "sequence": 3,
+      "observedAtNanoseconds": 9000000000000,
+      "receivedAtNanoseconds": 110,
+      "kind": "delta",
+      "values": {
+        "jobs": {},
+        "resources": {}
+      },
+      "removedJobs": [],
+      "removedResources": []
+    },
+    {
+      "source": {
+        "machine": {
+          "installationID": "00000000-0000-0000-0000-000000000001"
+        },
+        "localSourceID": "leases"
+      },
+      "generation": "10000000-0000-0000-0000-000000000001",
+      "sequence": 2,
+      "observedAtNanoseconds": 9000000000000,
+      "receivedAtNanoseconds": 111,
+      "kind": "delta",
+      "values": {
+        "jobs": {},
+        "resources": {}
+      },
+      "removedJobs": [],
+      "removedResources": []
+    }
+  ]
+}

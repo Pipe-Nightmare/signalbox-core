@@ -53,6 +53,60 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertNotIn('observedAtNanoseconds', value['freshness'])
         self.assertNotIn('ageNanoseconds', value['freshness'])
 
+    def test_two_host_snapshots_preserve_identity_and_gap_uncertainty(self):
+        arguments = ('snapshots', REPO / 'Fixtures/identity-two-hosts.json', '--now-nanoseconds', '125')
+        result = self.run_fixture(*arguments)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stdout, self.run_fixture(*arguments).stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'snapshot-fixture')
+        first, second = value['sources']
+        self.assertNotEqual(first['source']['machine'], second['source']['machine'])
+        one = first['values']['resources']['slot-1']
+        two = second['values']['resources']['slot-1']
+        self.assertEqual(one['process']['processID'], two['process']['processID'])
+        self.assertNotEqual(one['process']['machine'], two['process']['machine'])
+        self.assertEqual(first['status'], 'unknown')
+        self.assertTrue(first['snapshotRequired'])
+        self.assertEqual(first['sequence'], 1)
+        self.assertEqual(first['ageNanoseconds'], 25)
+        self.assertEqual(value['timeline'][2]['issue'], 'snapshotRequired')
+        self.assertEqual(value['timeline'][3]['issue'], 'outOfOrder')
+        explicit = first['values']['jobs']['job-1']['explicit']['_0']
+        inferred = second['values']['jobs']['job-1']['inferred']['_0']
+        item = explicit['batchMembers'][0]['workItems'][0]
+        other = inferred['batchMembers'][0]['workItems'][0]
+        self.assertEqual(item['identity']['id'], other['identity']['id'])
+        self.assertNotEqual(item['identity']['repository'], other['identity']['repository'])
+        self.assertEqual(len(explicit['batchMembers'][0]['workItems']), 2)
+        self.assertIn('unknown', first['values']['jobs']['legacy'])
+
+    def test_snapshot_recovery_and_stale_values_remain_visible(self):
+        fixture = REPO / 'Fixtures/snapshot-recovery.json'
+        result = self.run_fixture('snapshots', fixture, '--now-nanoseconds', '31000000114')
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        value = json.loads(result.stdout)
+        first, second = value['sources']
+        self.assertEqual(first['status'], 'stale')
+        self.assertEqual(first['ageNanoseconds'], 31000000000)
+        self.assertFalse(first['snapshotRequired'])
+        self.assertEqual(first['sequence'], 4)
+        self.assertEqual(second['status'], 'unavailable')
+        self.assertEqual(second['issue'], 'unreadable')
+        self.assertTrue(second['values']['resources'])
+        self.assertEqual(value['timeline'][4]['status'], 'partial')
+        self.assertEqual(value['timeline'][5]['status'], 'unavailable')
+        self.assertEqual(value['timeline'][6]['status'], 'current')
+        self.assertEqual(value['timeline'][6]['ageNanoseconds'], 0)
+
+    def test_snapshot_unreadable_is_source_labelled(self):
+        result = self.run_fixture('snapshots', REPO / 'Fixtures/absent.json', '--now-nanoseconds', '125')
+        self.assertEqual(result.returncode, 0)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['issue'], 'unreadable')
+        self.assertEqual(value['sources'], [])
+        self.assertEqual(value['provenance']['path'], str(REPO / 'Fixtures/absent.json'))
+
     def test_bad_arguments_are_usage_errors(self):
         for arguments in [(), ('active.json',), ('active.json', '--wrong', '125'),
                           ('active.json', '--now-nanoseconds', '-1'),

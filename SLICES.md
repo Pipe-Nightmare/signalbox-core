@@ -74,35 +74,13 @@ only one core slice may be active; lane names do not create parallel eligibility
 | ID | Slice | Done when | Depends on | Landed | Lane |
 |---|---|---|---|---|---|
 | ~~S-01~~ | ~~One fixture produces a truthful transcript~~ | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — | 2026-12-06 | CORE-FOUNDATION |
-| S-02 | A source identifies its exact job | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 |  | CORE-FOUNDATION |
+| ~~S-02~~ | ~~A source identifies its exact job~~ | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 | 2026-12-06 | CORE-FOUNDATION |
 | S-03 | Only declared operations decode | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 |  | CORE-PROTOCOL |
 | S-04 | An artifact names one eligible product | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 |  | CORE-PROTOCOL |
 | S-05 | An old attempt loses authority | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 |  | CORE-AUTHORITY |
 | S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 |  | CORE-AUTHORITY |
 | S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
 | S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-02 — A source identifies its exact job
-
-**Feature** F-01 — Observable shared contracts, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new `Sources/SignalboxCore/Identity.swift`, `Snapshot.swift`,
-`Tests/SignalboxCoreTests/IdentitySnapshotTests.swift`; extend S-01 fixture command.
-
-**Context** [correlation and observation](SPEC.md#correlation-and-observation). Reuse S-01 seams.
-Machine UUID, boot/session and process start qualify PIDs; repository scopes every work-item ID.
-Receipt/monotonic time orders observations, not an assumed synchronized remote wall clock.
-
-**Tests** Swift Testing in `Tests/SignalboxCoreTests/IdentitySnapshotTests.swift`:
-- identical PIDs/resource labels/work-item IDs on distinct hosts or repositories do not collide;
-- batch members retain each title; missing metadata stays unknown and inferred links stay labelled;
-- generation/sequence gaps request snapshots; late deltas cannot replace newer state;
-- empty, partial and stale inputs retain known values and explicit source age using S-01 clock.
-
-**Demonstrate** replay two hosts with repeated IDs, then drop/reorder deltas; inspect distinct identities
-and the snapshot-required/unknown output. Use the leased S-01 fixture launcher.
-
-**Out of scope** Actual read-only collectors belong to claude-config/Control. Message framing is S-03.
 
 ### S-03 — Only declared operations decode
 

@@ -1,6 +1,6 @@
 # Signalbox Core — Specification
 
-Status: S-01 deterministic package fixture implemented; later contracts and actual
+Status: S-01/S-02 deterministic fixtures and identity/snapshot contracts implemented; later contracts and actual
 consumer acceptance remain pending. This internal shared Swift package belongs to the
 three-repository Signalbox product. The [canonical architecture](docs/ARCHITECTURE.md)
 wins on product behaviour; this file assigns its contracts to the core owner.

@@ -3,7 +3,7 @@
 Shared contracts let the Studio and worker Macs describe the same job without confusing
 an observed test result with permission to land work.
 
-**Core fixture implemented:** the Swift package, deterministic JSON command and real
+**Core fixtures and identities implemented:** the Swift package, deterministic JSON command and real
 Swift Testing suite are available. Native apps, services and live integration remain
 planned; fixture results supply no product acceptance.
 
