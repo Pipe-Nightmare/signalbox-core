@@ -32,9 +32,11 @@ public enum ControlOperation: Codable, Sendable, Equatable {
     case executePartition(PartitionCommand)
     case cancelAttempt(AttemptReference)
     case pause, drain
+    case readinessContext(ReadinessContext)
+    case readinessSnapshot(ReadinessSnapshot)
 
     public enum Kind: String, Codable, Sendable, CaseIterable {
-        case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain
+        case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot
     }
     public var kind: Kind {
         switch self {
@@ -45,6 +47,8 @@ public enum ControlOperation: Codable, Sendable, Equatable {
         case .cancelAttempt: .cancelAttempt
         case .pause: .pause
         case .drain: .drain
+        case .readinessContext: .readinessContext
+        case .readinessSnapshot: .readinessSnapshot
         }
     }
 }
@@ -59,7 +63,7 @@ public struct ControlFrame: Codable, Sendable, Equatable {
 }
 
 public enum FrameRejection: String, Error, Codable, Sendable {
-    case truncatedHeader, emptyPayload, oversized, lengthMismatch, malformed, unsupportedMajor
+    case truncatedHeader, emptyPayload, oversized, lengthMismatch, malformed, unsupportedMajor, unsupportedMinor
 }
 
 /// One complete control frame: UInt32 big-endian byte length followed by UTF-8 JSON.
@@ -78,6 +82,7 @@ public enum ControlFrameCodec {
 
     public static func encode(_ frame: ControlFrame) throws -> Data {
         guard frame.version.major == 1 else { throw FrameRejection.unsupportedMajor }
+        try validateExtension(frame)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         let payload = try encoder.encode(frame)
@@ -102,7 +107,18 @@ public enum ControlFrameCodec {
             guard original == canonical else { throw FrameRejection.malformed }
         } catch { throw FrameRejection.malformed }
         guard frame.version.major == 1 else { throw FrameRejection.unsupportedMajor }
+        try validateExtension(frame)
         return frame
+    }
+
+    private static func validateExtension(_ frame: ControlFrame) throws {
+        switch frame.operation {
+        case .readinessContext, .readinessSnapshot:
+            guard frame.version.minor >= 1 else { throw FrameRejection.unsupportedMinor }
+        default: break
+        }
+        if case .readinessSnapshot(let snapshot) = frame.operation,
+           snapshot.inReplyTo != nil && snapshot.event.kind != .full { throw FrameRejection.malformed }
     }
 
     /// This checks a supplied controller pin, not attempt freshness or execution eligibility.

@@ -27,6 +27,36 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(result.stderr, b'')
         return result.stdout, json.loads(result.stdout)
 
+    def test_readiness_wire_reports_recover_and_keep_last_known_work(self):
+        args = ('readiness', REPO / 'Fixtures/readiness-recovery.json', '--now-nanoseconds', '65000000010')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stderr, b'')
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        value = json.loads(result.stdout)
+        self.assertNotIn('issue', value)
+        self.assertEqual(value['mode'], 'readiness-fixture')
+        timeline = value['timeline']
+        self.assertEqual([s['accepted'] for s in timeline],
+                         [False, True, True, True, False, False, False, False, True, False, True, False])
+        self.assertEqual(timeline[1]['contact']['requirementsMatch'], 'unknown')
+        self.assertEqual(timeline[2]['contact']['requirementsMatch'], 'matched')
+        self.assertEqual(timeline[3]['contact']['requirementsMatch'], 'mismatched')
+        self.assertEqual(timeline[7]['contact']['source']['status'], 'unavailable')
+        self.assertEqual(timeline[10]['contact']['source']['sequence'], 9)
+        self.assertEqual(timeline[10]['contact']['requirementsMatch'], 'matched')
+        self.assertEqual(value['contact']['source']['status'], 'unavailable')
+        self.assertEqual(value['contact']['source']['receivedAtNanoseconds'], 10)
+        self.assertEqual(value['contact']['source']['ageNanoseconds'], 65000000000)
+        self.assertEqual(value['contact']['source']['values']['jobs']['job']['unknown']['knownLabel'],
+                         'Preserved native work')
+        self.assertNotIn('executionEnabled', result.stdout.decode())
+        self.assertNotIn('fullGateProof', result.stdout.decode())
+        stale = self.run_fixture(*args[:-1], '35000000010')
+        self.assertEqual(json.loads(stale.stdout)['contact']['source']['status'], 'stale')
+        missing = self.run_fixture('readiness', REPO / 'Fixtures/absent.json', '--now-nanoseconds', '10')
+        self.assertEqual(json.loads(missing.stdout)['issue'], 'unreadable')
+
     def test_versioned_corpus_replays_frozen_outputs_and_rejects_future_major(self):
         root = REPO / 'Tests/SignalboxCoreTests/Fixtures/ContractV1'
         args = ('compatibility', root / 'corpus.json', '--now-nanoseconds', '0')

@@ -99,6 +99,10 @@ passed, remotely landed and accepted remain separate states. Only an actual runn
 remote-ancestry observation can supply landed evidence. Presentation emits semantic values
 and string keys; native apps own en/es/de/fr/ja catalog and accessibility rendering.
 
+The [ordered readiness extension](docs/READINESS-CONTRACT.md) closes the missing structured
+report/full-response wire path with pure protocol 1.1 values; actual native routing and
+authoritative observation remain consumer work.
+
 ## Compatibility and acceptance
 
 The [versioned canonical fixture corpus and compatibility rules](docs/CONTRACT-COMPATIBILITY.md)

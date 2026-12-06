@@ -67,7 +67,7 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
             .requestSnapshot(SourceIdentity(machine: controllerMachine, localSourceID: "leases")),
             .executePartition(PartitionCommand(attempt: attempt, artifactID: "sha256:already-built")),
             .cancelAttempt(attempt), .pause, .drain]
-        #expect(operations.map(\.kind) == ControlOperation.Kind.allCases)
+        #expect(operations.map(\.kind) == ControlOperation.Kind.allCases.filter { $0 != .readinessContext && $0 != .readinessSnapshot })
         for operation in operations {
             let input = frame(operation)
             let encoded = try ControlFrameCodec.encode(input)

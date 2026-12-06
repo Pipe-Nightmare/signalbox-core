@@ -348,3 +348,12 @@ outputs. The `unsupported-major.json` companion rejects without replaying. See
 [compatibility rules and exact native handoff](CONTRACT-COMPATIBILITY.md). Transcript
 schema and corpus versions are explicit; authored-against Core revision is supplied
 provenance, never proof of the executing binary or native acceptance.
+
+## Ordered readiness replay (protocol 1.1)
+
+`./test/run.sh fixture readiness Fixtures/readiness-recovery.json --now-nanoseconds 65000000010`
+encodes/decodes bounded typed report frames, preserves last-known work through gaps,
+and applies the correlated full response before aging the source to unavailable.
+See [the public API, version and native handoff](READINESS-CONTRACT.md). Existing modes
+and frozen ContractV1 outputs are unchanged. Fixture values are synthetic, and the
+inspection result supplies no transport, admission or product acceptance.

@@ -1,0 +1,1078 @@
+{
+  "version": 1,
+  "source": {
+    "machine": {
+      "installationID": "11111111-1111-1111-1111-111111111111"
+    },
+    "localSourceID": "worker-readiness"
+  },
+  "requirements": {
+    "identifier": "44444444-4444-4444-4444-444444444444",
+    "environment": {
+      "sdk": "iphonesimulator",
+      "architecture": "arm64",
+      "xcodeVersion": "27.2",
+      "xcodeBuild": "18C99",
+      "runtimeIdentifier": "iOS-27-2",
+      "runtimeBuild": "24C101",
+      "modelIdentifier": "iPhone-17",
+      "verifierVersion": "fixture-verifier",
+      "protocolMajor": 1
+    },
+    "workKind": "simulatorUnit",
+    "minimumStorageBytes": 123
+  },
+  "steps": [
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessContext": {
+            "_0": {
+              "source": {
+                "machine": {
+                  "installationID": "11111111-1111-1111-1111-111111111111"
+                },
+                "localSourceID": "worker-readiness"
+              },
+              "requirements": {
+                "identifier": "44444444-4444-4444-4444-444444444444",
+                "environment": {
+                  "sdk": "iphonesimulator",
+                  "architecture": "arm64",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "runtimeIdentifier": "iOS-27-2",
+                  "runtimeBuild": "24C101",
+                  "modelIdentifier": "iPhone-17",
+                  "verifierVersion": "fixture-verifier",
+                  "protocolMajor": 1
+                },
+                "workKind": "simulatorUnit",
+                "minimumStorageBytes": 123
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 0
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 1,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "full",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "unknown",
+                "blockers": [
+                  "requirementsUnknown",
+                  "leaseUnavailable",
+                  "runtimeInventoryIncomplete"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 1
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 2,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "full",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 2
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 3,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "full",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "other",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 3
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 5,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "delta",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 4
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 4,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "delta",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 5
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 6,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "partial",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 6
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 7,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "unreadable",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              }
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 7
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "requestSnapshot": {
+            "_0": {
+              "machine": {
+                "installationID": "11111111-1111-1111-1111-111111111111"
+              },
+              "localSourceID": "worker-readiness"
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 8
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 8,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "full",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              },
+              "inReplyTo": "55555555-5555-5555-5555-555555555555"
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 9
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 9,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "full",
+                "values": {
+                  "jobs": {
+                    "job": {
+                      "unknown": {
+                        "knownLabel": "Preserved native work"
+                      }
+                    }
+                  },
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              },
+              "inReplyTo": "33333333-3333-3333-3333-333333333333"
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 10
+    },
+    {
+      "frame": {
+        "version": {
+          "major": 1,
+          "minor": 1
+        },
+        "requestID": "33333333-3333-3333-3333-333333333333",
+        "operation": {
+          "readinessSnapshot": {
+            "_0": {
+              "event": {
+                "source": {
+                  "machine": {
+                    "installationID": "11111111-1111-1111-1111-111111111111"
+                  },
+                  "localSourceID": "worker-readiness"
+                },
+                "generation": "22222222-2222-2222-2222-222222222222",
+                "sequence": 10,
+                "observedAtNanoseconds": 18446744073709551615,
+                "receivedAtNanoseconds": 18446744073709551615,
+                "kind": "full",
+                "values": {
+                  "jobs": {},
+                  "resources": {}
+                },
+                "removedJobs": [],
+                "removedResources": []
+              },
+              "report": {
+                "batteryAllowed": false,
+                "lease": "unknown",
+                "advice": "blocked",
+                "blockers": [
+                  "externalPowerRequired",
+                  "leaseUnavailable"
+                ],
+                "requirements": {
+                  "identifier": "44444444-4444-4444-4444-444444444444",
+                  "environment": {
+                    "sdk": "iphonesimulator",
+                    "architecture": "arm64",
+                    "xcodeVersion": "27.2",
+                    "xcodeBuild": "18C99",
+                    "runtimeIdentifier": "iOS-27-2",
+                    "runtimeBuild": "24C101",
+                    "modelIdentifier": "iPhone-17",
+                    "verifierVersion": "fixture-verifier",
+                    "protocolMajor": 1
+                  },
+                  "workKind": "simulatorUnit",
+                  "minimumStorageBytes": 123
+                },
+                "externalPower": false,
+                "capabilities": {
+                  "architecture": "arm64",
+                  "operatingSystemVersion": "27.2",
+                  "operatingSystemBuild": "26C1",
+                  "xcodeVersion": "27.2",
+                  "xcodeBuild": "18C99",
+                  "simulators": [
+                    {
+                      "runtimeIdentifier": "ios-27.2",
+                      "runtimeBuild": "24C101",
+                      "modelIdentifiers": [
+                        "iPhone-17"
+                      ]
+                    }
+                  ],
+                  "verifierVersion": "verify-20261206",
+                  "protocolVersion": {
+                    "major": 1,
+                    "minor": 0
+                  },
+                  "availableStorageBytes": 1000000,
+                  "capacities": [
+                    {
+                      "poolKind": "simulator",
+                      "count": 1
+                    }
+                  ],
+                  "allowedWorkKinds": [
+                    "simulatorUnit",
+                    "simulatorUI",
+                    "localPointerUI",
+                    "attachedPhysicalDevice"
+                  ]
+                },
+                "runtimeInventoryComplete": true,
+                "pressureNormal": true,
+                "awake": true,
+                "executionUserAvailable": true
+              },
+              "inReplyTo": "33333333-3333-3333-3333-333333333333"
+            }
+          }
+        }
+      },
+      "receivedAtNanoseconds": 11
+    }
+  ]
+}

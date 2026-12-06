@@ -80,3 +80,13 @@ Both native gates, signed paired hosts, real artifact/environment checks, failur
 recovery, a real complete mixed gate, unchanged runner authority, lifecycle, visual
 first-look approval and rollout measurements remain pending in the owning plans and
 `ROADMAP-LINKS.md`. They are acceptance evidence, not backward Core construction edges.
+
+## Additive readiness handoff (B-01)
+
+[The ordered readiness extension](READINESS-CONTRACT.md) adds explicit protocol 1.1
+context/report operations and a pure local-receipt receiver. The 1.0 initializers,
+operations and frozen ContractV1 corpus retain their existing meanings. Native consumers
+must update exhaustive enum switches, explicitly enable 1.1 only at upgraded endpoints,
+and pin the actual landed Core revision. Unknown operations/fields fail closed; package
+replay is no consumer or real-host acceptance. See that handoff for the exact mapping
+from the preserved Worker candidate and required Control endpoint work.
