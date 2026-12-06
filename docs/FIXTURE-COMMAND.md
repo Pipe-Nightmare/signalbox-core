@@ -18,7 +18,7 @@ contains only JSON; admission/build diagnostics go to stderr. Build products
 stay under `~/BuildDrive/scratch/signalbox-core/<worktree-name>`; set an absolute
 `SIGNALBOX_BUILD_PATH` to use another configured arena. It requires the existing
 `~/.claude/scripts/build-lease.sh` and Swift 6 or newer plus Python 3 for command checks; it installs neither. The test
-entrypoint runs actual Swift Testing tests plus seven executable integration tests and
+entrypoint runs actual Swift Testing tests plus nine executable integration tests and
 propagates failures. The latter launch only the built fixture product. No CI is introduced.
 
 The replay clock is explicit, in nanoseconds in the fixture's own monotonic domain.
@@ -99,3 +99,53 @@ at the supplied later clock, Core is stale and Control unavailable, both with kn
 The timeline shows current, snapshot-required, late, partial, unreadable and recovered
 states. These JSON outputs prove deterministic contract behaviour, not live collection,
 a service/transport/native gate or human acceptance.
+
+
+## Declared operations and trust replay (S-03)
+
+```sh
+./test/run.sh fixture protocol Fixtures/protocol-trust.json --now-nanoseconds 125
+```
+
+`ProtocolFixture` version 1 supplies ordered `cases`, each with an explicit
+`ControllerApproval`, `PresentedController` and base64 `frame` bytes. The example is
+synthetic public metadata; it contains no private keys. The output has mode
+`protocol-fixture`, fixture provenance and an indexed inspection for each case. It shows
+accepted exact capabilities and heartbeat, revoked/pending/unpaired approval, mismatched
+pin/controller, unsupported major, malformed JSON and an undeclared shell operation.
+Unreadable/malformed/unsupported fixture containers retain an explicit `issue`.
+
+`ControlFrameCodec` encodes one four-byte big-endian unsigned payload length and a UTF-8
+JSON `ControlFrame`. The inclusive payload bound is 1–65,536 bytes. A stream reader must
+call `payloadLength(header:)` on its first four bytes **before allocating** a payload.
+`decode` accepts one complete frame, rejecting truncated headers, empty/oversized lengths,
+short/trailing bytes, malformed values, unknown major and undeclared fields (including
+nested operation payloads). Major 1 supports any minor with this unchanged closed schema.
+Artifacts use a separate service-owned stream, preserving the control channel's bound.
+
+The closed `ControlOperation` vocabulary is capabilities, heartbeat, requestSnapshot,
+executePartition, cancelAttempt, pause and drain. Its typed partition request names an
+`AttemptReference` and opaque artifact ID. It contains no shell command, executable path
+or build recipe. Decode performs no dispatch. Artifact policy, attempt freshness and
+result authority remain separate subsequent contracts; a decodable request proves none.
+
+`WorkerCapabilities` preserves architecture, OS version/build, exact Xcode version/build,
+simulator runtime ID/build and model IDs, verifier/protocol versions, available bytes,
+configured resource capacities and distinct `WorkKind` values. These are reported inputs,
+never a ready state or eligibility inference. Zero capacity remains zero.
+
+`ControllerApproval` is unpaired, pending, approved with exactly one `ControllerPin`, or
+revoked. `authorize` refuses every nonapproved state and mismatched machine, controller
+instance or canonical public SHA-256 fingerprint. Epoch changes leave the durable pin
+valid; run-bearing requests must additionally name the presented full controller identity,
+including epoch. Service owners supply authenticated peer/approval inputs and own actual
+matching-code approval, mutual TLS, worker identity validation, discovery, secure storage,
+revocation persistence and reconnection. Core validates values and performs none of them.
+
+Transcripts expose only case ordinals, accepted operation kinds/capabilities and concrete
+rejection enums. Controller IDs, pins, request/run/partition/artifact/source IDs and raw
+rejected bytes are omitted. A rejected shell payload is never echoed or executed. Public
+capability metadata and the fixture provenance path remain intentionally inspectable.
+Replay never sends transport data or invokes the artifact executor; transport-double
+round-trip tests exercise the frame separately. No native/TLS/real-host acceptance is
+claimed, and F-02 still requires S-08 plus its signed paired-host acceptance.

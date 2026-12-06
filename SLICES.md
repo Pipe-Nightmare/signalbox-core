@@ -75,35 +75,12 @@ only one core slice may be active; lane names do not create parallel eligibility
 |---|---|---|---|---|---|
 | ~~S-01~~ | ~~One fixture produces a truthful transcript~~ | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — | 2026-12-06 | CORE-FOUNDATION |
 | ~~S-02~~ | ~~A source identifies its exact job~~ | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 | 2026-12-06 | CORE-FOUNDATION |
-| S-03 | Only declared operations decode | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 |  | CORE-PROTOCOL |
+| ~~S-03~~ | ~~Only declared operations decode~~ | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 | 2026-12-06 | CORE-PROTOCOL |
 | S-04 | An artifact names one eligible product | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 |  | CORE-PROTOCOL |
 | S-05 | An old attempt loses authority | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 |  | CORE-AUTHORITY |
 | S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 |  | CORE-AUTHORITY |
 | S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
 | S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-03 — Only declared operations decode
-
-**Feature** F-02 — Trusted versioned operations, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new `Sources/SignalboxCore/Protocol.swift`, `Trust.swift`, `Capabilities.swift`,
-`Tests/SignalboxCoreTests/ProtocolTrustTests.swift`; extend fixture operations.
-
-**Context** [trusted operations](SPEC.md#trusted-versioned-operations). Reuse identities from S-02.
-Core models approval, pins and supported operations; it does not perform TLS, discovery or key storage.
-The worker initiates its connection; one worker has one approved controller at a time.
-
-**Tests** Swift Testing in `Tests/SignalboxCoreTests/ProtocolTrustTests.swift`, using S-01 transport double:
-- declared supported frames round-trip with bounds; malformed, oversized and unknown-major input rejects;
-- pending/unpaired/revoked and mismatching controller identity refuse job authorization;
-- accepted capability messages preserve exact Xcode, runtime, architecture, capacity and work kinds;
-- arbitrary shell operations cannot decode; identities/keys never appear as secret material in transcripts.
-Real mutual TLS/XPC/client approval is separately exercised by service owners.
-
-**Demonstrate** replay paired, revoked, wrong-major and malformed frames with the S-01 launcher;
-inspect concrete rejected reasons and the approved operation output.
-
-**Out of scope** Artifact policy is S-04. Secure pairing implementation remains Control/Worker work.
 
 ### S-04 — An artifact names one eligible product
 

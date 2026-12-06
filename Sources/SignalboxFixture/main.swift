@@ -2,12 +2,12 @@ import Foundation
 import SignalboxCore
 
 var arguments = Array(CommandLine.arguments.dropFirst())
-let snapshots = arguments.first == "snapshots"
-if snapshots { arguments.removeFirst() }
+let mode = arguments.first
+if mode == "snapshots" || mode == "protocol" { arguments.removeFirst() }
 guard arguments.count == 3, arguments[1] == "--now-nanoseconds",
       let now = UInt64(arguments[2]) else {
     FileHandle.standardError.write(Data(
-        "usage: signalbox-fixture [snapshots] <fixture.json> --now-nanoseconds <uint64>\n".utf8))
+        "usage: signalbox-fixture [snapshots|protocol] <fixture.json> --now-nanoseconds <uint64>\n".utf8))
     exit(64)
 }
 let url = URL(fileURLWithPath: arguments[0]).standardizedFileURL
@@ -19,5 +19,11 @@ let environment = FixtureEnvironment(
         startNanoseconds: 0),
     transport: FixtureOnlyEffects(), executor: FixtureOnlyEffects(), reader: FileFixtureReader())
 // A readable unknown transcript is an inspection result, never a test/gate verdict.
-FileHandle.standardOutput.write(try snapshots ? environment.replaySnapshots(url).json() : environment.replay(url).json())
+let output: Data
+switch mode {
+case "snapshots": output = try environment.replaySnapshots(url).json()
+case "protocol": output = try environment.replayProtocol(url).json()
+default: output = try environment.replay(url).json()
+}
+FileHandle.standardOutput.write(output)
 FileHandle.standardOutput.write(Data("\n".utf8))

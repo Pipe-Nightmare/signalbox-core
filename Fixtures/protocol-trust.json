@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAACmXsib3BlcmF0aW9uIjp7ImNhcGFiaWxpdGllcyI6eyJfMCI6eyJhbGxvd2VkV29ya0tpbmRzIjpbInNpbXVsYXRvclVuaXQiXSwiYXJjaGl0ZWN0dXJlIjoiYXJtNjQiLCJhdmFpbGFibGVTdG9yYWdlQnl0ZXMiOjEwMDAwMDAwMDAwMCwiY2FwYWNpdGllcyI6W3siY291bnQiOjEsInBvb2xLaW5kIjoic2ltdWxhdG9yIn0seyJjb3VudCI6MCwicG9vbEtpbmQiOiJidWlsZCJ9XSwib3BlcmF0aW5nU3lzdGVtQnVpbGQiOiIyNkIxMTgiLCJvcGVyYXRpbmdTeXN0ZW1WZXJzaW9uIjoiMjcuMiIsInByb3RvY29sVmVyc2lvbiI6eyJtYWpvciI6MSwibWlub3IiOjB9LCJzaW11bGF0b3JzIjpbeyJtb2RlbElkZW50aWZpZXJzIjpbImNvbS5hcHBsZS5Db3JlU2ltdWxhdG9yLlNpbURldmljZVR5cGUuaVBob25lLTE3Il0sInJ1bnRpbWVCdWlsZCI6IjI0QzEwMSIsInJ1bnRpbWVJZGVudGlmaWVyIjoiY29tLmFwcGxlLkNvcmVTaW11bGF0b3IuU2ltUnVudGltZS5pT1MtMjctMiJ9XSwidmVyaWZpZXJWZXJzaW9uIjoidmVyaWZ5LWFwcC0yMDI2MTIwNiIsInhjb2RlQnVpbGQiOiIxOEM5OSIsInhjb2RlVmVyc2lvbiI6IjI3LjIifX19LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "revoked": {}
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoyLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAAXs="
+    },
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAmXsib3BlcmF0aW9uIjp7InNoZWxsIjp7ImNvbW1hbmQiOiJyZWRhY3Rpb24tc2VudGluZWwtbmV2ZXItZXhlY3V0ZSJ9fSwicmVxdWVzdElEIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzMzIiwidmVyc2lvbiI6eyJtYWpvciI6MSwibWlub3IiOjB9fQ=="
+    },
+    {
+      "approval": {
+        "pending": {}
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "unpaired": {}
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "11111111-1111-1111-1111-111111111111"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    },
+    {
+      "approval": {
+        "approved": {
+          "_0": {
+            "machine": {
+              "installationID": "11111111-1111-1111-1111-111111111111"
+            },
+            "instanceID": "22222222-2222-2222-2222-222222222222",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "peer": {
+        "identity": {
+          "machine": {
+            "installationID": "44444444-4444-4444-4444-444444444444"
+          },
+          "instanceID": "22222222-2222-2222-2222-222222222222",
+          "epoch": 5
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "frame": "AAAAfXsib3BlcmF0aW9uIjp7ImhlYXJ0YmVhdCI6eyJzZXF1ZW5jZSI6N319LCJyZXF1ZXN0SUQiOiIzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMiLCJ2ZXJzaW9uIjp7Im1ham9yIjoxLCJtaW5vciI6MH19"
+    }
+  ]
+}

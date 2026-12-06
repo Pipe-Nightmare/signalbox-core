@@ -1,6 +1,6 @@
 # Signalbox — native verification control and remote workers
 
-Status: S-01/S-02 Core deterministic fixtures and identity/snapshot foundation implemented; native/remote
+Status: S-01/S-02 Core fixtures/identities and S-03 bounded operation/trust values implemented; native/remote
 construction and product acceptance remain pending. Product name: **Signalbox**. Requested by Greg,
 2026-12-05. This document incorporates his direction to build native macOS applications,
 with the Mac Studio controlling the system and installable clients on other Macs.

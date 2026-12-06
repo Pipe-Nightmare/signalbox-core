@@ -107,6 +107,39 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(value['sources'], [])
         self.assertEqual(value['provenance']['path'], str(REPO / 'Fixtures/absent.json'))
 
+    def test_protocol_trust_replay_explains_rejections_and_redacts_pins(self):
+        args = ('protocol', REPO / 'Fixtures/protocol-trust.json', '--now-nanoseconds', '125')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        self.assertEqual(result.stderr, b'')
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'protocol-fixture')
+        cases = value['cases']
+        self.assertEqual(cases[0]['operation'], 'capabilities')
+        self.assertEqual(cases[0]['capabilities']['xcodeBuild'], '18C99')
+        self.assertEqual(cases[0]['capabilities']['capacities'][0]['count'], 1)
+        self.assertEqual(cases[0]['capabilities']['allowedWorkKinds'], ['simulatorUnit'])
+        self.assertEqual(cases[1]['trustRejection'], 'revoked')
+        self.assertEqual(cases[2]['frameRejection'], 'unsupportedMajor')
+        self.assertEqual(cases[3]['frameRejection'], 'malformed')
+        self.assertEqual(cases[4]['frameRejection'], 'malformed')
+        self.assertEqual(cases[5]['trustRejection'], 'pendingApproval')
+        self.assertEqual(cases[6]['trustRejection'], 'unpaired')
+        self.assertEqual(cases[7]['trustRejection'], 'pinMismatch')
+        self.assertEqual(cases[8]['operation'], 'heartbeat')
+        self.assertEqual(cases[9]['trustRejection'], 'controllerMismatch')
+        for hidden in (b'redaction-sentinel', b'11111111-1111', b'22222222-2222',
+                       b'33333333-3333', b'a' * 64, b'b' * 64, b'fingerprint'):
+            self.assertNotIn(hidden, result.stdout)
+
+    def test_protocol_unreadable_remains_uncertain(self):
+        result = self.run_fixture('protocol', REPO / 'Fixtures/absent.json', '--now-nanoseconds', '125')
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        value = json.loads(result.stdout)
+        self.assertEqual(value['issue'], 'unreadable')
+        self.assertEqual(value['cases'], [])
+
     def test_bad_arguments_are_usage_errors(self):
         for arguments in [(), ('active.json',), ('active.json', '--wrong', '125'),
                           ('active.json', '--now-nanoseconds', '-1'),
