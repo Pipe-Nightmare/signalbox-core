@@ -249,3 +249,40 @@ actual process termination and owned-resource release; Core cannot verify those 
 belongs to S-06; it provides no whole-gate proof or landing permission. No local ticket,
 build deadline, journal, cancellation or lease-release API exists here. Replay makes no
 transport/executor calls. Real restart, two-host cleanup and native acceptance remain pending.
+
+
+## S-06 result completeness replay (version 1)
+
+Run `./test/run.sh fixture results Fixtures/result-completeness.json --now-nanoseconds 10`.
+The deterministic transcript assesses complete, failing, missing-residual, late-generation
+and partially skipped cases, retaining exact required coverage and diagnostic reasons.
+Its verdict values mean 0 passed structured evidence, 1 actual failure, 2 unable to verify.
+The inspection command itself exits 0 for a readable transcript, including uncertainty;
+it never writes a stamp or authorizes landing.
+
+Studio supplies a trusted `ResultGateRequest`: fixed run/candidate/plan, every required
+partition/configuration manifest and independently known digest, exact resolved test/bundle
+identities, current attempt authority snapshot and append-only receipts. Residual selection
+must be resolved into explicit expected identities even when its manifest uses an empty
+selection. An incomplete required list cannot be detected by Core; the existing verifier
+owns that plan and the raw result parser. Counts or a worker pass boolean cannot replace it.
+
+Receipt validation binds full attempt identity and assigned machine/boot/PID/start,
+manifest digest, candidate, plan, configuration and environment. Only a reported terminal
+success/failure marker can contribute. Old generations/epochs, expired/invalidated/active
+attempts and mismatched environments cannot pass. Trusted real failure history for the same
+run and required partition survives controller restart and a later passing receipt.
+
+Coverage is exact and nonoverlapping within each configuration. Missing, unexpected and
+duplicate partitions/bundles/test identities refuse pass; every required bundle must run
+at least one non-skipped test. Partial skips preserve `verify-app.sh`'s existing policy;
+all-skipped/zero-test bundles remain unable to verify. The external parser maps expected
+failures to passed, skips to skipped, other failures to failed, and reconciles repeated raw
+nodes under existing worst-outcome semantics before emitting unique structured identities.
+A genuine parsed failure narrows the verdict even beside incomplete coverage.
+
+Result values and fixture decoding do not verify raw xcresult bytes, authenticate a worker,
+write final whole-run proof or observe runner remote ancestry. Studio parser integration,
+real mixed-gate evidence, both native consumers and product acceptance remain pending.
+Replay performs no transport/executor calls; unreadable/malformed/unsupported inputs and
+an authority observation later than the supplied clock retain explicit uncertainty.

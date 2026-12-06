@@ -4,6 +4,7 @@ Stable features map to the complete local construction set. Every acceptance sta
 pending; source publication and fixture suites cannot manufacture native or live proof.
 S-01/S-02 supply fixtures/identities; S-03 supplies bounded operations, capabilities and trust values. F-01 still requires S-07; F-02 requires S-08 and signed paired-host acceptance. S-04 supplies exact digest-bound manifest eligibility; F-03 still requires S-08 and actual two-host product/environment acceptance.
 S-05 supplies pure attempt fencing, renewable authorization and cleanup quarantine; F-04 still requires S-08 and real failure/restart/reassignment acceptance.
+S-06 supplies exact structured receipt completeness and persistent failure assessment; F-05 still requires S-08 and actual Studio parser/mixed-gate acceptance.
 Cross-repository acceptance is described here rather than parsed as a local slice ID.
 
 ```json

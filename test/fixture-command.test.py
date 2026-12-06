@@ -209,6 +209,25 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(value['issue'], 'unreadable')
         self.assertEqual(value['cases'], [])
 
+    def test_result_replay_preserves_coverage_verdict_and_authority_boundaries(self):
+        args = ('results', REPO / 'Fixtures/result-completeness.json', '--now-nanoseconds', '10')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stderr, b'')
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'result-fixture')
+        self.assertEqual([case['verdict'] for case in value['cases']], [0, 1, 2, 2, 0])
+        self.assertEqual(len(value['cases'][0]['required']), 3)
+        self.assertEqual(value['cases'][2]['diagnostics'][0], {'issue': 'missingPartition', 'partitionID': 'residual-debug'})
+        self.assertEqual(value['cases'][3]['diagnostics'][0]['issue'], 'staleAttempt')
+        self.assertEqual(value['cases'][4]['skippedTests'], 1)
+        # The inspection process itself succeeds even when an assessed case cannot pass.
+        self.assertNotIn('passStamp', value)
+        unreadable = self.run_fixture('results', REPO / 'Fixtures/absent.json', '--now-nanoseconds', '10')
+        self.assertEqual(unreadable.returncode, 0)
+        self.assertEqual(json.loads(unreadable.stdout)['issue'], 'unreadable')
+
     def test_bad_arguments_are_usage_errors(self):
         for arguments in [(), ('active.json',), ('active.json', '--wrong', '125'),
                           ('active.json', '--now-nanoseconds', '-1'),

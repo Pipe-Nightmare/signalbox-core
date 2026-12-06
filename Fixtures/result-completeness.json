@@ -1,0 +1,3055 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "run": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "runID": "00000000-0000-0000-0000-000000000006"
+      },
+      "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan": "Full",
+      "required": [
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-1",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "residual-debug",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [],
+              "excludedTestIdentifiers": [],
+              "isResidual": true
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Other/c"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Release",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-release",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        }
+      ],
+      "authority": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "atNanoseconds": 10,
+        "admission": "accepting",
+        "attempts": [
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-1",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "residual-debug",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-release",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          }
+        ],
+        "workers": []
+      },
+      "receipts": [
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Other/c"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Release",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "runID": "00000000-0000-0000-0000-000000000006"
+      },
+      "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan": "Full",
+      "required": [
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-1",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "residual-debug",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [],
+              "excludedTestIdentifiers": [],
+              "isResidual": true
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Other/c"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Release",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-release",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        }
+      ],
+      "authority": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "atNanoseconds": 10,
+        "admission": "accepting",
+        "attempts": [
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-1",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "testFailed",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "residual-debug",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-release",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          }
+        ],
+        "workers": []
+      },
+      "receipts": [
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "failed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Other/c"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Release",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "runID": "00000000-0000-0000-0000-000000000006"
+      },
+      "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan": "Full",
+      "required": [
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-1",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "residual-debug",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [],
+              "excludedTestIdentifiers": [],
+              "isResidual": true
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Other/c"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Release",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-release",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        }
+      ],
+      "authority": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "atNanoseconds": 10,
+        "admission": "accepting",
+        "attempts": [
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-1",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "residual-debug",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-release",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          }
+        ],
+        "workers": []
+      },
+      "receipts": [
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Release",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "runID": "00000000-0000-0000-0000-000000000006"
+      },
+      "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan": "Full",
+      "required": [
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-1",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "residual-debug",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [],
+              "excludedTestIdentifiers": [],
+              "isResidual": true
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Other/c"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Release",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-release",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        }
+      ],
+      "authority": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "atNanoseconds": 10,
+        "admission": "accepting",
+        "attempts": [
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-1",
+                "generation": 0
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "residual-debug",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-release",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          }
+        ],
+        "workers": []
+      },
+      "receipts": [
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 0
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Other/c"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Release",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "runID": "00000000-0000-0000-0000-000000000006"
+      },
+      "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan": "Full",
+      "required": [
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-1",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Debug",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "residual-debug",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [],
+              "excludedTestIdentifiers": [],
+              "isResidual": true
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Other/c"
+            }
+          ]
+        },
+        {
+          "manifest": {
+            "version": 1,
+            "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan": "Full",
+            "configuration": "Release",
+            "environment": {
+              "sdk": "iphonesimulator27.2",
+              "architecture": "arm64",
+              "xcodeVersion": "27.2",
+              "xcodeBuild": "18C99",
+              "runtimeIdentifier": "ios-27.2",
+              "runtimeBuild": "24C101",
+              "modelIdentifier": "iPhone-17",
+              "verifierVersion": "verify-20261206",
+              "protocolMajor": 1
+            },
+            "entries": [
+              {
+                "path": "Products",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest",
+                "kind": "directory",
+                "mode": 493
+              },
+              {
+                "path": "Products/Unit.xctest/Tests",
+                "kind": "file",
+                "mode": 493,
+                "digest": {
+                  "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+                }
+              },
+              {
+                "path": "Tests.xctestrun",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+                }
+              },
+              {
+                "path": "Resources.json",
+                "kind": "file",
+                "mode": 420,
+                "digest": {
+                  "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+                }
+              },
+              {
+                "path": "Products/current",
+                "kind": "symbolicLink",
+                "mode": 511,
+                "linkTarget": "Unit.xctest"
+              }
+            ],
+            "xctestrunPath": "Tests.xctestrun",
+            "requiredPaths": [
+              "Resources.json"
+            ],
+            "partition": {
+              "identifier": "units-release",
+              "kind": "simulatorUnit",
+              "bundlePaths": [
+                "Products/Unit.xctest"
+              ],
+              "testIdentifiers": [
+                "Suite/a",
+                "Suite/b"
+              ],
+              "excludedTestIdentifiers": [],
+              "isResidual": false
+            },
+            "pathSensitive": false,
+            "hardwareSpecific": false
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "currentAttempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "expectedTests": [
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/a"
+            },
+            {
+              "bundlePath": "Products/Unit.xctest",
+              "testIdentifier": "Suite/b"
+            }
+          ]
+        }
+      ],
+      "authority": {
+        "controller": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "instanceID": "00000000-0000-0000-0000-000000000004",
+          "epoch": 1
+        },
+        "atNanoseconds": 10,
+        "admission": "accepting",
+        "attempts": [
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-1",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "residual-debug",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          },
+          {
+            "assignment": {
+              "identity": {
+                "run": {
+                  "controller": {
+                    "machine": {
+                      "installationID": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "instanceID": "00000000-0000-0000-0000-000000000004",
+                    "epoch": 1
+                  },
+                  "runID": "00000000-0000-0000-0000-000000000006"
+                },
+                "partitionID": "units-release",
+                "generation": 1
+              },
+              "owner": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "00000000-0000-0000-0000-000000000006",
+                "processID": 42,
+                "startNanoseconds": 1
+              }
+            },
+            "assignedAtNanoseconds": 0,
+            "renewedAtNanoseconds": 0,
+            "phase": "finished",
+            "outcome": "succeeded",
+            "endReason": "reported",
+            "cleanup": "confirmed"
+          }
+        ],
+        "workers": []
+      },
+      "receipts": [
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-1",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "f4d07fd67c8738ff37b05c69bf50c15f5559fb74a594efddf9826a19fcb41c72"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "skipped"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "residual-debug",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "534f5d3876888f2484321c295999ca640ef9c064e5d225e8b717a5c2cbf16b99"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Debug",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Other/c"
+              },
+              "outcome": "passed"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "attempt": {
+            "run": {
+              "controller": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "instanceID": "00000000-0000-0000-0000-000000000004",
+                "epoch": 1
+              },
+              "runID": "00000000-0000-0000-0000-000000000006"
+            },
+            "partitionID": "units-release",
+            "generation": 1
+          },
+          "owner": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000002"
+            },
+            "bootGeneration": "00000000-0000-0000-0000-000000000006",
+            "processID": 42,
+            "startNanoseconds": 1
+          },
+          "manifestDigest": {
+            "sha256": "b841bc2efb7d8f8832d2b770428841ad3a1f6c64cc5611365306c1a5a2534ed9"
+          },
+          "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan": "Full",
+          "configuration": "Release",
+          "environment": {
+            "sdk": "iphonesimulator27.2",
+            "architecture": "arm64",
+            "xcodeVersion": "27.2",
+            "xcodeBuild": "18C99",
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifier": "iPhone-17",
+            "verifierVersion": "verify-20261206",
+            "protocolMajor": 1
+          },
+          "parseState": "parsed",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "tests": [
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/a"
+              },
+              "outcome": "passed"
+            },
+            {
+              "identity": {
+                "bundlePath": "Products/Unit.xctest",
+                "testIdentifier": "Suite/b"
+              },
+              "outcome": "passed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
