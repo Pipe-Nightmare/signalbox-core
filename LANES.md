@@ -2,7 +2,7 @@
 
 Every v1.0.0 roadmap promise has its full construction slice set. These lanes assign
 responsibility for those slices; they do not change scope, dependencies or acceptance.
-S-01/S-02 establish fixtures/identities; S-03 adds bounded operations, exact capabilities and trust values. Remaining construction is pending. Read the selected brief in [SLICES.md](SLICES.md), then its
+S-01/S-02 establish fixtures/identities; S-03 adds bounded operations, exact capabilities and trust values; S-04 adds digest-bound manifests and pure eligibility. Remaining construction is pending. Read the selected brief in [SLICES.md](SLICES.md), then its
 [feature mapping](ROADMAP-LINKS.md), before starting. Source paths for incomplete slices below remain planned.
 
 ## Lane ownership

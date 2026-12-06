@@ -140,6 +140,37 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(value['issue'], 'unreadable')
         self.assertEqual(value['cases'], [])
 
+    def test_artifact_replay_binds_exact_manifest_and_explains_rejections(self):
+        import hashlib
+        args = ('artifacts', REPO / 'Fixtures/artifact-eligibility.json', '--now-nanoseconds', '125')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stderr, b'')
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'artifact-fixture')
+        self.assertEqual(value['receivedAtNanoseconds'], 125)
+        cases = value['cases']
+        self.assertTrue(cases[0]['eligible'])
+        manifest = json.loads((REPO / 'Fixtures/artifact-eligibility.json').read_text())['cases'][0]['manifest']
+        canonical = json.dumps(manifest, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+        self.assertEqual(cases[0]['manifestDigest']['sha256'], hashlib.sha256(canonical).hexdigest())
+        expected = ['manifestDigestMismatch', 'xcodeMismatch', 'missingEntry', 'entryDigestMismatch',
+                    'runtimeMismatch', 'architectureMismatch', 'unsafePath', 'escapingLink',
+                    'simulatorUIUnverified', 'remotePointerUI', 'remotePhysicalDevice',
+                    'pathSensitivityUnverified', 'hardwareUnverified']
+        self.assertEqual([case['rejection'] for case in cases[1:]], expected)
+        self.assertTrue(all(not case['eligible'] for case in cases[1:]))
+        self.assertEqual(cases[3]['path'], 'Products/current')
+        self.assertEqual(cases[4]['path'], 'Products/Unit.xctest/Tests')
+
+    def test_artifact_unreadable_is_explicit_uncertainty(self):
+        result = self.run_fixture('artifacts', REPO / 'Fixtures/absent.json', '--now-nanoseconds', '125')
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        value = json.loads(result.stdout)
+        self.assertEqual(value['issue'], 'unreadable')
+        self.assertEqual(value['cases'], [])
+
     def test_bad_arguments_are_usage_errors(self):
         for arguments in [(), ('active.json',), ('active.json', '--wrong', '125'),
                           ('active.json', '--now-nanoseconds', '-1'),

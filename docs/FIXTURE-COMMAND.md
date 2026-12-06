@@ -18,7 +18,7 @@ contains only JSON; admission/build diagnostics go to stderr. Build products
 stay under `~/BuildDrive/scratch/signalbox-core/<worktree-name>`; set an absolute
 `SIGNALBOX_BUILD_PATH` to use another configured arena. It requires the existing
 `~/.claude/scripts/build-lease.sh` and Swift 6 or newer plus Python 3 for command checks; it installs neither. The test
-entrypoint runs actual Swift Testing tests plus nine executable integration tests and
+entrypoint runs actual Swift Testing tests plus eleven executable integration tests and
 propagates failures. The latter launch only the built fixture product. No CI is introduced.
 
 The replay clock is explicit, in nanoseconds in the fixture's own monotonic domain.
@@ -149,3 +149,58 @@ capability metadata and the fixture provenance path remain intentionally inspect
 Replay never sends transport data or invokes the artifact executor; transport-double
 round-trip tests exercise the frame separately. No native/TLS/real-host acceptance is
 claimed, and F-02 still requires S-08 plus its signed paired-host acceptance.
+
+## Artifact binding and eligibility replay (S-04)
+
+```sh
+./test/run.sh fixture artifacts Fixtures/artifact-eligibility.json --now-nanoseconds 125
+```
+
+`ArtifactFixture` version 1 supplies ordered cases containing an immutable manifest,
+observed inventory, trusted eligibility request and exact S-03 worker capabilities.
+Output mode is `artifact-fixture`: each case exposes the computed manifest digest,
+partition ID, eligibility and a concrete rejection plus declared relative path where
+relevant. The supplied clock is recorded as receipt time; unreadable/malformed/unsupported
+fixture containers retain an explicit issue. No transport or executor is invoked.
+
+`ArtifactManifest.digest()` hashes UTF-8 sorted-key JSON with unescaped slashes using
+SHA-256. All encoded fields are bound, including the manifest version, exact candidate
+tree, plan/configuration, environment, xctestrun and required paths, file hashes/modes,
+link targets, bundle paths, include/exclude selection, residual flag and sensitivity flags.
+Arrays preserve order. File digests hash actual content bytes; link targets/modes are
+separate bound metadata. The checked-in ASCII example is also hashed independently in
+Python by the permanent executable test. Its valid manifest digest is
+`ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189`.
+A controller must supply the expected digest and candidate/plan/configuration/selection
+from its trusted run state. Deriving the expected digest from an incoming artifact would
+remove the binding check. A content hash supplies integrity, not authentication/signing.
+
+`ArtifactEligibilityPolicy.evaluate` validates declared file/directory/link shapes and
+required xctestrun, bundles and resources, then compares every observed entry. Missing,
+unverified, changed and unexpected inventory entries refuse eligibility. The pure path
+policy rejects absolute/traversing/ambiguous paths, escaping link targets, undeclared
+link targets, cycles and descendants beneath files or links. Safe relative link chains
+are allowed. It resolves no actual filesystem link. Worker still owns rooted extraction,
+on-disk link/alias validation, signatures, relocatability, atomic immutable cache admission,
+active pinning, disk capacity and cleanup. Supplied inventory is not proof of those effects.
+
+The supplied actual execution environment must exactly match the bound SDK, architecture,
+Xcode version/build, runtime build/model, verifier version and protocol major. Reported
+worker capabilities must match every corresponding field; SDK is checked through the
+separately supplied actual environment because S-03 capabilities have no SDK field.
+Simulator runtime/model, allowed work kind and a positive configured simulator capacity
+are checked explicitly. This is pure compatibility policy, not admission or availability;
+actual leases, OS support checks, free space, power and pressure remain native concerns.
+
+Remote unit execution requires supplied relocation evidence bound to the same manifest.
+Remote simulator UI additionally needs its explicit phase-two verification claim.
+Path-sensitive and hardware-specific simulator jobs remain local until the corresponding
+manifest-bound evidence is supplied. Pointer UI and attached physical-device work always
+stay local even with all evidence flags true. Native owners establish evidence truth;
+these values cannot manufacture real two-host or signing acceptance.
+
+The fourteen-case example shows valid unit eligibility; tampered manifest; wrong Xcode;
+missing entry; changed content digest; wrong runtime and architecture; unsafe path;
+escaping link; and separate UI/pointer/device/path-sensitive/hardware restrictions.
+F-03 is 1/2 construction slices after S-04: S-08 and real product/environment acceptance
+remain pending. Existing fixture modes and the S-03 opaque artifact reference are unchanged.

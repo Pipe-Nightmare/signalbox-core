@@ -1,0 +1,2743 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C100",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "wrong",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "x86_64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "ee1d0580d507f35abe98988492db4f924c07a1f6b61aadd0537414671abbc189"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "../undeclared",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "../undeclared",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "2eb65e3ae07b8cb336344de1706b2b30fa20bef5e3a79f152e6ee41559bcddbb"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "2eb65e3ae07b8cb336344de1706b2b30fa20bef5e3a79f152e6ee41559bcddbb"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "../../outside"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "../../outside"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "8ad1ea199bbf644e6021af08e75c1719a0d73cc681897b83250d2cb161a02537"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "8ad1ea199bbf644e6021af08e75c1719a0d73cc681897b83250d2cb161a02537"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUI",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "4cb70b32eda3ac4a2410473ce948f1f6f150878ec127cf7a747e69f7d9d56a0d"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUI",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "4cb70b32eda3ac4a2410473ce948f1f6f150878ec127cf7a747e69f7d9d56a0d"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "localPointerUI",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "3300983a49504ef8924945cdbd4b19c8633b946c2f0913cf721419a2acf58407"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "localPointerUI",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "3300983a49504ef8924945cdbd4b19c8633b946c2f0913cf721419a2acf58407"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "attachedPhysicalDevice",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "a253ba90ab43b796aeedbc7040f7c6f0f90a852e8d65bdf70c82b45c8e394463"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "attachedPhysicalDevice",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "a253ba90ab43b796aeedbc7040f7c6f0f90a852e8d65bdf70c82b45c8e394463"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": true,
+        "hardwareSpecific": false
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "9f8d6e3dc1a4b5995de90f961c0ac17a736b904efd7777e7438562d98e592d1f"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "9f8d6e3dc1a4b5995de90f961c0ac17a736b904efd7777e7438562d98e592d1f"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    },
+    {
+      "manifest": {
+        "version": 1,
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "entries": [
+          {
+            "path": "Products",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest",
+            "kind": "directory",
+            "mode": 493
+          },
+          {
+            "path": "Products/Unit.xctest/Tests",
+            "kind": "file",
+            "mode": 493,
+            "digest": {
+              "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+            }
+          },
+          {
+            "path": "Tests.xctestrun",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+            }
+          },
+          {
+            "path": "Resources.json",
+            "kind": "file",
+            "mode": 420,
+            "digest": {
+              "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+            }
+          },
+          {
+            "path": "Products/current",
+            "kind": "symbolicLink",
+            "mode": 511,
+            "linkTarget": "Unit.xctest"
+          }
+        ],
+        "xctestrunPath": "Tests.xctestrun",
+        "requiredPaths": [
+          "Resources.json"
+        ],
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "pathSensitive": false,
+        "hardwareSpecific": true
+      },
+      "inventory": [
+        {
+          "path": "Products",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest",
+          "kind": "directory",
+          "mode": 493
+        },
+        {
+          "path": "Products/Unit.xctest/Tests",
+          "kind": "file",
+          "mode": 493,
+          "digest": {
+            "sha256": "a00be2940dc8f90ae7a3c9b21995c72cb7a21619de139102655bb9db723ce5c4"
+          }
+        },
+        {
+          "path": "Tests.xctestrun",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "fbe49b5f9c6cb1e1dfffad4d58067da106eabbf6782aa9dc17d1a828bf0e69e3"
+          }
+        },
+        {
+          "path": "Resources.json",
+          "kind": "file",
+          "mode": 420,
+          "digest": {
+            "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+          }
+        },
+        {
+          "path": "Products/current",
+          "kind": "symbolicLink",
+          "mode": 511,
+          "linkTarget": "Unit.xctest"
+        }
+      ],
+      "capabilities": {
+        "architecture": "arm64",
+        "operatingSystemVersion": "27.2",
+        "operatingSystemBuild": "26C1",
+        "xcodeVersion": "27.2",
+        "xcodeBuild": "18C99",
+        "simulators": [
+          {
+            "runtimeIdentifier": "ios-27.2",
+            "runtimeBuild": "24C101",
+            "modelIdentifiers": [
+              "iPhone-17"
+            ]
+          }
+        ],
+        "verifierVersion": "verify-20261206",
+        "protocolVersion": {
+          "major": 1,
+          "minor": 0
+        },
+        "availableStorageBytes": 1000000,
+        "capacities": [
+          {
+            "poolKind": "simulator",
+            "count": 1
+          }
+        ],
+        "allowedWorkKinds": [
+          "simulatorUnit",
+          "simulatorUI",
+          "localPointerUI",
+          "attachedPhysicalDevice"
+        ]
+      },
+      "request": {
+        "manifestDigest": {
+          "sha256": "0531cf1cd5192cf2e4f3e1c355f05b9e8f43031573b771970cd4019b43967c42"
+        },
+        "candidateTree": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan": "Full",
+        "configuration": "Debug",
+        "partition": {
+          "identifier": "units-1",
+          "kind": "simulatorUnit",
+          "bundlePaths": [
+            "Products/Unit.xctest"
+          ],
+          "testIdentifiers": [
+            "UnitTests/Suite"
+          ],
+          "excludedTestIdentifiers": [],
+          "isResidual": false
+        },
+        "environment": {
+          "sdk": "iphonesimulator27.2",
+          "architecture": "arm64",
+          "xcodeVersion": "27.2",
+          "xcodeBuild": "18C99",
+          "runtimeIdentifier": "ios-27.2",
+          "runtimeBuild": "24C101",
+          "modelIdentifier": "iPhone-17",
+          "verifierVersion": "verify-20261206",
+          "protocolMajor": 1
+        },
+        "location": "remote",
+        "remoteEvidence": {
+          "manifestDigest": {
+            "sha256": "0531cf1cd5192cf2e4f3e1c355f05b9e8f43031573b771970cd4019b43967c42"
+          },
+          "relocationVerified": true,
+          "simulatorUIVerified": false,
+          "pathSensitivityVerified": false,
+          "hardwareVerified": false
+        }
+      }
+    }
+  ]
+}

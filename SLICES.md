@@ -76,34 +76,11 @@ only one core slice may be active; lane names do not create parallel eligibility
 | ~~S-01~~ | ~~One fixture produces a truthful transcript~~ | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — | 2026-12-06 | CORE-FOUNDATION |
 | ~~S-02~~ | ~~A source identifies its exact job~~ | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 | 2026-12-06 | CORE-FOUNDATION |
 | ~~S-03~~ | ~~Only declared operations decode~~ | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 | 2026-12-06 | CORE-PROTOCOL |
-| S-04 | An artifact names one eligible product | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 |  | CORE-PROTOCOL |
+| ~~S-04~~ | ~~An artifact names one eligible product~~ | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 | 2026-12-06 | CORE-PROTOCOL |
 | S-05 | An old attempt loses authority | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 |  | CORE-AUTHORITY |
 | S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 |  | CORE-AUTHORITY |
 | S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
 | S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-04 — An artifact names one eligible product
-
-**Feature** F-03 — Exact artifact eligibility, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new `Sources/SignalboxCore/ArtifactManifest.swift`, `Eligibility.swift`,
-`Tests/SignalboxCoreTests/ArtifactEligibilityTests.swift`; extend fixture manifest replay.
-
-**Context** [artifact eligibility](SPEC.md#artifact-and-eligibility-contracts), reusing S-03 capabilities.
-Manifest binds exact tree/plan/configuration/products and selection; workers cannot rebuild.
-Pure declared-path policy is not a substitute for Worker extraction and on-disk link validation.
-
-**Tests** Swift Testing in `Tests/SignalboxCoreTests/ArtifactEligibilityTests.swift` with S-01 roots:
-- declared complete fixture matches hashes/tree/plan/configuration and exact environment;
-- missing entry, digest mismatch, wrong Xcode/runtime/architecture reject with specific reasons;
-- traversal, absolute undeclared path and escaping symlink targets reject;
-- unit/UI eligibility differs; pointer UI/device/path-sensitive jobs remain local until explicitly proved.
-Real relocatable products/signatures/cache admission remain Worker acceptance.
-
-**Demonstrate** replay valid, tampered and incompatible fixture manifests; inspect the digest binding
-and each eligibility reason through the S-01 fixture command.
-
-**Out of scope** Cache/transfer/extraction and disk cleanup belong to Worker. Attempt authority is S-05.
 
 ### S-05 — An old attempt loses authority
 
