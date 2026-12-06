@@ -90,3 +90,14 @@ must update exhaustive enum switches, explicitly enable 1.1 only at upgraded end
 and pin the actual landed Core revision. Unknown operations/fields fail closed; package
 replay is no consumer or real-host acceptance. See that handoff for the exact mapping
 from the preserved Worker candidate and required Control endpoint work.
+
+## Additive admission handoff (B-02)
+
+[Stable admission exchanges](ADMISSION-CONTRACT.md) add explicit protocol 1.2 request/reply
+values and a pure bounded response correlator. The 1.0 default and operations, 1.1 readiness
+traffic and frozen ContractV1 corpus are unchanged. Consumers update exhaustive switches,
+explicitly enable 1.2 at both authenticated endpoints, pin the actual landed Core revision
+and run their native gates. Unknown extensions fail closed. Visible tickets are opaque
+correlation handles, never private backend tokens or execution/cleanup authority. The
+handoff records exact backend mapping, replay/freshness rules and pending consumer/host
+acceptance. No version queue, native effect or acceptance change is introduced.

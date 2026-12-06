@@ -103,6 +103,10 @@ The [ordered readiness extension](docs/READINESS-CONTRACT.md) closes the missing
 report/full-response wire path with pure protocol 1.1 values; actual native routing and
 authoritative observation remain consumer work.
 
+The [stable admission extension](docs/ADMISSION-CONTRACT.md) supplies pure protocol 1.2
+acquire/poll/cancel-reservation/release exchanges with exact attempt/resource correlation;
+actual authenticated routing, durable ownership and lease effects remain native/backend work.
+
 ## Compatibility and acceptance
 
 The [versioned canonical fixture corpus and compatibility rules](docs/CONTRACT-COMPATIBILITY.md)

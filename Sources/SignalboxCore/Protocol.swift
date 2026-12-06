@@ -34,9 +34,11 @@ public enum ControlOperation: Codable, Sendable, Equatable {
     case pause, drain
     case readinessContext(ReadinessContext)
     case readinessSnapshot(ReadinessSnapshot)
+    case admissionRequest(AdmissionRequest)
+    case admissionResponse(AdmissionResponse)
 
     public enum Kind: String, Codable, Sendable, CaseIterable {
-        case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot
+        case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot, admissionRequest, admissionResponse
     }
     public var kind: Kind {
         switch self {
@@ -49,6 +51,8 @@ public enum ControlOperation: Codable, Sendable, Equatable {
         case .drain: .drain
         case .readinessContext: .readinessContext
         case .readinessSnapshot: .readinessSnapshot
+        case .admissionRequest: .admissionRequest
+        case .admissionResponse: .admissionResponse
         }
     }
 }
@@ -115,6 +119,12 @@ public enum ControlFrameCodec {
         switch frame.operation {
         case .readinessContext, .readinessSnapshot:
             guard frame.version.minor >= 1 else { throw FrameRejection.unsupportedMinor }
+        case .admissionRequest(let request):
+            guard frame.version.minor >= 2 else { throw FrameRejection.unsupportedMinor }
+            try request.validate()
+        case .admissionResponse(let response):
+            guard frame.version.minor >= 2 else { throw FrameRejection.unsupportedMinor }
+            try response.validate()
         default: break
         }
         if case .readinessSnapshot(let snapshot) = frame.operation,
@@ -131,6 +141,7 @@ public enum ControlFrameCodec {
         switch frame.operation {
         case .executePartition(let command): controller = command.attempt.run.controller
         case .cancelAttempt(let attempt): controller = attempt.run.controller
+        case .admissionRequest(let request): controller = request.binding.attempt.run.controller
         default: controller = nil
         }
         if let controller, controller != peer.identity { throw TrustRejection.controllerMismatch }
