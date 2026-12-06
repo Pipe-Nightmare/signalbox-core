@@ -11,6 +11,6 @@ let package = Package(
     targets: [
         .target(name: "SignalboxCore"),
         .executableTarget(name: "SignalboxFixture", dependencies: ["SignalboxCore"]),
-        .testTarget(name: "SignalboxCoreTests", dependencies: ["SignalboxCore"])
+        .testTarget(name: "SignalboxCoreTests", dependencies: ["SignalboxCore"], resources: [.copy("Fixtures")])
     ]
 )

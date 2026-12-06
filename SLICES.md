@@ -80,35 +80,7 @@ only one core slice may be active; lane names do not create parallel eligibility
 | ~~S-05~~ | ~~An old attempt loses authority~~ | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 | 2026-12-06 | CORE-AUTHORITY |
 | ~~S-06~~ | ~~Incomplete results cannot satisfy a gate~~ | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 | 2026-12-06 | CORE-AUTHORITY |
 | ~~S-07~~ | ~~One gate has truthful resource rows~~ | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 | 2026-12-06 | CORE-PRESENTATION |
-| S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-08 — Consumers share one versioned corpus
-
-**Feature** F-02 — Trusted versioned operations; F-03 — Exact artifact eligibility;
-F-04 — Fenced attempt authority; F-05 — Complete whole-gate evidence;
-F-06 — Compatible native consumers, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new `Tests/SignalboxCoreTests/Fixtures/ContractV1/`,
-`Tests/SignalboxCoreTests/CompatibilityTests.swift`, `docs/CONTRACT-COMPATIBILITY.md`.
-
-**Context** [compatibility and acceptance](SPEC.md#compatibility-and-acceptance). Reuse S-01..S-07.
-Fixture versions are committed package inputs, not copied consumer schemas or fake gate receipts.
-Core construction has no dependency on consumers; actual consumer gates remain separate pending acceptance.
-
-**Tests** Swift Testing in `Tests/SignalboxCoreTests/CompatibilityTests.swift`:
-- canonical fixture corpus decodes/replays under its declared supported contract version;
-- unknown major rejects and supported optional-field evolution retains existing meanings;
-- compatibility replay retains artifact binding, authority fencing and complete verdict semantics;
-- corpus output records schema/core revision provenance without secret identity material.
-Real Control/Worker builds against the landed pinned revision remain explicitly pending until run.
-
-**Demonstrate** run the versioned corpus through the leased S-01 fixture command; inspect its
-version/provenance plus valid and rejected outputs. Record actual consumer commands once available.
-
-**Out of scope** Consumer implementation and real two-host/UI/lifecycle acceptance belong to their owners.
-No release, upload or scheduled benchmark is included.
-
----
+| ~~S-08~~ | ~~Consumers share one versioned corpus~~ | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 | 2026-12-06 | CORE-COMPATIBILITY |
 
 ## Parked
 

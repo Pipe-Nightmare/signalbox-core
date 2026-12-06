@@ -2,10 +2,9 @@
 
 Stable features map to the complete local construction set. Every acceptance state is
 pending; source publication and fixture suites cannot manufacture native or live proof.
-S-01/S-02 supply fixtures/identities; S-03 supplies bounded operations, capabilities and trust values. S-07 supplies semantic projections; F-01 construction is 3/3 with actual native/source correlation acceptance pending; F-02 requires S-08 and signed paired-host acceptance. S-04 supplies exact digest-bound manifest eligibility; F-03 still requires S-08 and actual two-host product/environment acceptance.
-S-05 supplies pure attempt fencing, renewable authorization and cleanup quarantine; F-04 still requires S-08 and real failure/restart/reassignment acceptance.
-S-06 supplies exact structured receipt completeness and persistent failure assessment; F-05 still requires S-08 and actual Studio parser/mixed-gate acceptance.
-Cross-repository acceptance is described here rather than parsed as a local slice ID.
+S-01..S-08 contract construction is complete. The versioned corpus preserves earlier
+fixture semantics; every native, real-machine and product acceptance requirement below
+remains pending. No feature or milestone is complete from construction alone.
 
 ```json
 {

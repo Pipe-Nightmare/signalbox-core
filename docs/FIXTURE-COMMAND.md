@@ -18,7 +18,7 @@ contains only JSON; admission/build diagnostics go to stderr. Build products
 stay under `~/BuildDrive/scratch/signalbox-core/<worktree-name>`; set an absolute
 `SIGNALBOX_BUILD_PATH` to use another configured arena. It requires the existing
 `~/.claude/scripts/build-lease.sh` and Swift 6 or newer plus Python 3 for command checks; it installs neither. The test
-entrypoint runs actual Swift Testing tests plus fifteen executable integration tests and
+entrypoint runs actual Swift Testing tests plus sixteen executable integration tests and
 propagates failures. The latter launch only the built fixture product. No CI is introduced.
 
 The replay clock is explicit, in nanoseconds in the fixture's own monotonic domain.
@@ -339,3 +339,12 @@ physical occupancy, and identical local simulator IDs on another host remain dis
 reserved/numbered/device/UI/arena queue lanes and an unavailable source's values/age. The attached iPad
 is lease-available but locked. Supplied tests passed; full gate, ancestry and acceptance are absent.
 Fixture inspection proves no native view, live source, signed service or actual device readiness.
+
+## S-08 versioned compatibility replay
+
+`./test/run.sh fixture compatibility Tests/SignalboxCoreTests/Fixtures/ContractV1/corpus.json --now-nanoseconds 0`
+replays the shared typed version-1 corpus with per-case clocks and frozen prior-revision
+outputs. The `unsupported-major.json` companion rejects without replaying. See
+[compatibility rules and exact native handoff](CONTRACT-COMPATIBILITY.md). Transcript
+schema and corpus versions are explicit; authored-against Core revision is supplied
+provenance, never proof of the executing binary or native acceptance.

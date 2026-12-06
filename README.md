@@ -3,7 +3,7 @@
 Shared contracts let the Studio and worker Macs describe the same job without confusing
 an observed test result with permission to land work.
 
-**Core fixtures, identities, operation/trust, artifact eligibility, attempt authority, receipt completeness and semantic projections implemented:** the Swift package, deterministic JSON command and real
+**Core fixtures, identities, operation/trust, artifact eligibility, attempt authority, receipt completeness, semantic projections and versioned compatibility corpus implemented:** the Swift package, deterministic JSON command and real
 Swift Testing suite are available. Native apps, services and live integration remain
 planned; fixture results supply no product acceptance.
 
@@ -11,6 +11,7 @@ planned; fixture results supply no product acceptance.
 - [Canonical architecture](docs/ARCHITECTURE.md): the complete native product contract.
 - [Integration map](docs/INTEGRATION.md): actual repository owners and historical umbrella scope.
 - [ROADMAP.md](ROADMAP.md), [SLICES.md](SLICES.md), [ROADMAP-LINKS.md](ROADMAP-LINKS.md): planned v1.0.0 construction and separate acceptance.
+- [Compatibility corpus](docs/CONTRACT-COMPATIBILITY.md): frozen contract cases, evolution rules and native handoff.
 - [CLAUDE.md](CLAUDE.md): ownership, verification and landing instructions.
 - [FIX-BACKLOG.md](FIX-BACKLOG.md), [ISSUES.md](ISSUES.md), [DECISIONS.md](DECISIONS.md): standards gaps, local problems and actual direction.
 

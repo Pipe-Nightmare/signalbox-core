@@ -1,7 +1,7 @@
 # Signalbox Core — Specification
 
-Status: S-01/S-02 fixtures/identities and S-03 operation/trust and S-04 artifact/eligibility plus S-05 attempt authority contracts implemented; S-05 attempt authority, S-06 receipt completeness and S-07 semantic projections are implemented; later contracts and actual
-consumer acceptance remain pending. This internal shared Swift package belongs to the
+Status: S-01..S-08 shared contracts and versioned corpus implemented; actual consumer
+and product acceptance remain pending. This internal shared Swift package belongs to the
 three-repository Signalbox product. The [canonical architecture](docs/ARCHITECTURE.md)
 wins on product behaviour; this file assigns its contracts to the core owner.
 
@@ -101,7 +101,8 @@ and string keys; native apps own en/es/de/fr/ja catalog and accessibility render
 
 ## Compatibility and acceptance
 
-Retain a versioned canonical fixture corpus and compatibility rules. Consumers pin an
+The [versioned canonical fixture corpus and compatibility rules](docs/CONTRACT-COMPATIBILITY.md)
+are implemented by S-08. Consumers pin an
 actual committed core revision and reuse the same contracts rather than copy types.
 Breaking public changes require compatible evolution or coordinated consumer landings
 and explicit outstanding consumers. A core suite passing is not a consumer build pass.

@@ -27,6 +27,30 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(result.stderr, b'')
         return result.stdout, json.loads(result.stdout)
 
+    def test_versioned_corpus_replays_frozen_outputs_and_rejects_future_major(self):
+        root = REPO / 'Tests/SignalboxCoreTests/Fixtures/ContractV1'
+        args = ('compatibility', root / 'corpus.json', '--now-nanoseconds', '0')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stderr, b'')
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'compatibility-fixture')
+        self.assertEqual(value['corpusRevision'], 'contract-v1.0.0')
+        self.assertEqual(value['supportedMajor'], 1)
+        self.assertEqual(value['authoredAgainstCoreRevision'], '4b9d449e6f9de4c06caa5d7ac65bbccff2aa322d')
+        self.assertNotIn('issue', value)
+        self.assertEqual(value['cases'], json.loads((root / 'expected.json').read_text()))
+        self.assertNotIn(b'redaction-sentinel', result.stdout)
+        self.assertNotIn(b'"frame"', result.stdout)
+        rejected = self.run_fixture('compatibility', root / 'unsupported-major.json', '--now-nanoseconds', '0')
+        self.assertEqual(rejected.returncode, 0)
+        self.assertEqual(json.loads(rejected.stdout)['issue'], 'unsupportedVersion')
+        self.assertEqual(json.loads(rejected.stdout)['cases'], [])
+        missing = self.run_fixture('compatibility', root / 'absent.json', '--now-nanoseconds', '0')
+        self.assertEqual(missing.returncode, 0)
+        self.assertEqual(json.loads(missing.stdout)['issue'], 'unreadable')
+
     def test_attempt_history_fences_and_quarantines_without_gate_proof(self):
         args = ('attempts', REPO / 'Fixtures/attempt-recovery.json', '--now-nanoseconds', '104000000000')
         result = self.run_fixture(*args)

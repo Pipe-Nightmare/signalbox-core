@@ -1,6 +1,6 @@
 # Signalbox — native verification control and remote workers
 
-Status: S-01/S-02 Core fixtures/identities and S-03 operation/trust and S-04 artifact/eligibility plus S-05 pure attempt authority values implemented; S-05 attempt authority, S-06 receipt completeness and S-07 semantic projections are implemented; native/remote
+Status: S-01..S-08 shared contracts and versioned compatibility corpus implemented; native/remote
 construction and product acceptance remain pending. Product name: **Signalbox**. Requested by Greg,
 2026-12-05. This document incorporates his direction to build native macOS applications,
 with the Mac Studio controlling the system and installable clients on other Macs.
@@ -542,5 +542,5 @@ The implementation plans are the components' v1.0.0 milestones:
 [Control slices](https://gitlab.com/tools5921030/signalbox/signalbox-control/-/blob/master/SLICES.md)
 and [Worker slices](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/SLICES.md).
 The historical claude-config v1.10.0 S-68..S-83 mapping is in [INTEGRATION.md](INTEGRATION.md).
-Construction beyond Core S-02, installation, real remote tests, visual approval and
+Construction beyond Core contracts, installation, real remote tests, visual approval and
 acceptance remain pending. A future release or external upload needs its own authorization.
