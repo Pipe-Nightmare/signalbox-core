@@ -6,6 +6,7 @@ Swift contracts, state models and deterministic fixtures for a fleet of Macs.
 
 | Guide | What it covers |
 | --- | --- |
+| [Brand artwork](brand/README.md) | Approved light and dark logo masters. |
 | [Development guide](DEVELOPMENT.md) | Setup requirements, commands and current implementation. |
 | [System architecture](ARCHITECTURE.md) | The complete Signalbox design and boundaries. |
 | [Contract compatibility](CONTRACT-COMPATIBILITY.md) | Versioned fixtures and evolution rules. |
