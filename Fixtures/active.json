@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "observedAtNanoseconds": 100,
+  "resources": [{"machine": "Studio", "label": "simulator-1", "jobID": "fixture-job-1"}],
+  "jobs": [{"id": "fixture-job-1", "title": "Verify Signalbox fixture", "stage": "testing"}]
+}

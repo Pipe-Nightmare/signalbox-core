@@ -5,7 +5,7 @@ Open findings against [app-standards](https://gitlab.com/tools5921030/app-standa
 and the primary registry-path checkout. The audit passed REPO-01/02/03/04/07 and failed
 REPO-05 with exact evidence: `no test/run.sh at the repo root`. No native build or tests ran.
 Durable audit evidence: `~/BuildDrive/evidence/signalbox-onboarding-20261205/audit.json`.
-Only the open failure is recorded below; passing checks are not backlog items.
+This paragraph preserves the initial audit observation; current open findings follow.
 
 Applicable rulebooks are `standards/repo.md` and internal-tool scope in the registry.
 `standards/app.md` describes the native App Store utility pipeline; Core is a shared tool
@@ -23,18 +23,9 @@ Passing/not-applicable rules are omitted. Product construction stays in the road
 
 ## P2 — Correctness and reproducibility
 
-### 1. `REPO-05` · A real executable test entrypoint is absent
-
-**Evidence:** `test/run.sh`, `Package.swift`, `Sources/` and `Tests/` do not exist in this
-planning repository. No suite or CI pipeline has run. This is an expected open failure,
-not a skipped pass. S-01 owns the real package and meaningful test harness; no dummy suite
-or CI file is created merely to change the status.
-
-**Fix:** implement S-01's fixture behaviour and tests, establish executable `test/run.sh`;
-if a GitLab pipeline is introduced, make it invoke that entrypoint.
-
-**Done when:** `test/run.sh` exists at the repo root, is executable, and when
-`.gitlab-ci.yml` exists its `script` section references `test/run.sh`.
+No open rows. S-01 establishes the executable `test/run.sh` with 11 real Swift Testing
+tests and four built-command checks, all passed on 2026-12-06. No CI is introduced.
+This closes the local missing-entrypoint finding; portfolio re-audit remains separate.
 
 ## P3 — Hygiene
 

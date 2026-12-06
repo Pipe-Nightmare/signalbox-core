@@ -1,9 +1,9 @@
 # Signalbox Core — Slices
 
-These eight planned slices build v1.0.0 shared verification contracts. The stream ends in
+These eight slices build v1.0.0 shared verification contracts. The stream ends in
 an observable, fixture-backed Swift package and committed compatibility corpus, not a
-native application or enabled remote fleet. [SPEC.md](SPEC.md) wins. All paths are planned;
-no source, test target, framework convention or injection seam exists before S-01.
+native application or enabled remote fleet. [SPEC.md](SPEC.md) wins. S-01 establishes
+the package, tests, command and injection seams; uncompleted slice paths remain planned.
 Real consumer and product acceptance remain pending in [ROADMAP-LINKS.md](ROADMAP-LINKS.md).
 There is no cost report/whole-scene benchmark and no per-slice timing obligation.
 
@@ -73,7 +73,7 @@ only one core slice may be active; lane names do not create parallel eligibility
 
 | ID | Slice | Done when | Depends on | Landed | Lane |
 |---|---|---|---|---|---|
-| S-01 | One fixture produces a truthful transcript | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — |  | CORE-FOUNDATION |
+| ~~S-01~~ | ~~One fixture produces a truthful transcript~~ | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — | 2026-12-06 | CORE-FOUNDATION |
 | S-02 | A source identifies its exact job | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 |  | CORE-FOUNDATION |
 | S-03 | Only declared operations decode | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 |  | CORE-PROTOCOL |
 | S-04 | An artifact names one eligible product | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 |  | CORE-PROTOCOL |
@@ -81,29 +81,6 @@ only one core slice may be active; lane names do not create parallel eligibility
 | S-06 | Incomplete results cannot satisfy a gate | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 |  | CORE-AUTHORITY |
 | S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
 | S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-01 — One fixture produces a truthful transcript
-
-**Feature** F-01 — Observable shared contracts, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new root `Package.swift`, `Sources/SignalboxCore/FixtureContracts.swift`,
-`Sources/SignalboxFixture/main.swift`, `Tests/SignalboxCoreTests/FixtureTests.swift`, executable `test/run.sh`.
-
-**Context** [observable skeleton](SPEC.md#observable-skeleton-and-seams). No package or tests exist.
-Establish Swift Testing and injected monotonic clock, roots, process identity, transport and executor seams.
-The permanent JSON inspection command must work without a network, service or Xcode job.
-
-**Tests** planned Swift Testing in `Tests/SignalboxCoreTests/FixtureTests.swift`:
-- supplied Studio/job fixture emits stable JSON; repeated replay has identical semantic output;
-- empty fixture reports empty; unreadable fixture reports unknown with provenance;
-- injected doubles observe no lease writes, Git fetch, process execution or simulator actions.
-The harness must run these real checks; no placeholder suite or CI is part of this cut.
-
-**Demonstrate** after implementation, run the fixture executable through the leased package launcher
-established in this slice; replay active, empty and unreadable inputs and inspect their JSON.
-
-**Out of scope** Correlated production records are S-02. Native app skeletons belong to Control/Worker.
-The fixture command is permanent tooling, not temporary scaffolding.
 
 ### S-02 — A source identifies its exact job
 

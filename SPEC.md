@@ -1,6 +1,7 @@
 # Signalbox Core — Specification
 
-Status: specified, not implemented. This internal shared Swift package belongs to the
+Status: S-01 deterministic package fixture implemented; later contracts and actual
+consumer acceptance remain pending. This internal shared Swift package belongs to the
 three-repository Signalbox product. The [canonical architecture](docs/ARCHITECTURE.md)
 wins on product behaviour; this file assigns its contracts to the core owner.
 
@@ -12,10 +13,10 @@ native window, persistent service, transport connection, secure key storage, fil
 collector, artifact transfer/cache, process launcher or lease acquisition. Those effects
 belong to the native services or the existing `claude-config` integration.
 
-All source paths in the slice briefs are **planned**, including root `Package.swift`,
-`Sources/SignalboxCore/`, `Sources/SignalboxFixture/` and `Tests/SignalboxCoreTests/`.
-There is currently no code, framework convention, launcher or test seam to reuse.
-Swift Testing is the planned package test framework; the first slice establishes it.
+S-01 establishes root `Package.swift`, `Sources/SignalboxCore/`,
+`Sources/SignalboxFixture/`, `Tests/SignalboxCoreTests/` and the leased `test/run.sh`
+launcher. Later uncompleted slice paths remain planned. Swift Testing is the package
+test framework; [the fixture command](docs/FIXTURE-COMMAND.md) documents its stable seams.
 The fixture command is a permanent developer inspection tool, not temporary app wiring.
 
 ## Observable skeleton and seams
@@ -111,5 +112,6 @@ a real source-to-card correlation/freshness journey, signed paired hosts, matchi
 hashes, one-worker admission, real mixed local/remote complete gate, old-attempt rejection
 and unchanged runner landing authority. Native UI first-look approval, service lifecycle
 and the quiet rollout experiment remain separately required product acceptance under the
-canonical architecture. No source, tests, app installation, live machine change, external
-upload or release is authorized by this planning cut.
+canonical architecture. The original onboarding cut authorized plans only; the subsequent construction task
+authorizes local implementation and verified remote landing. App/service installation,
+live remote enablement, external uploads and releases require their own scope.

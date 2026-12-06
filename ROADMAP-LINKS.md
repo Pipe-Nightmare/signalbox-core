@@ -2,6 +2,7 @@
 
 Stable features map to the complete local construction set. Every acceptance state is
 pending; source publication and fixture suites cannot manufacture native or live proof.
+S-01 supplies the deterministic package foundation; F-01 still requires S-02 and S-07.
 Cross-repository acceptance is described here rather than parsed as a local slice ID.
 
 ```json

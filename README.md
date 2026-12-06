@@ -3,8 +3,9 @@
 Shared contracts let the Studio and worker Macs describe the same job without confusing
 an observed test result with permission to land work.
 
-**Planning only:** no Swift package, command, tests, app or service has been implemented.
-Onboarding and a slice cut do not supply construction or acceptance evidence.
+**Core fixture implemented:** the Swift package, deterministic JSON command and real
+Swift Testing suite are available. Native apps, services and live integration remain
+planned; fixture results supply no product acceptance.
 
 - [SPEC.md](SPEC.md): this repository's scope and observable package behaviour.
 - [Canonical architecture](docs/ARCHITECTURE.md): the complete native product contract.
@@ -22,7 +23,8 @@ app and control service. [Signalbox Worker](https://gitlab.com/tools5921030/sign
 owns the menu app and worker service. Existing Python/shell observers and verifier policy
 remain in `claude-config`; this package does not duplicate them.
 
-The first planned slice creates a deterministic JSON fixture transcript and test seams.
-There is no runnable command today. Live observations, signed apps, two-host execution,
+Run `./test/run.sh test` or replay `./test/run.sh fixture Fixtures/active.json
+--now-nanoseconds 125` from this checkout. See [the fixture command](docs/FIXTURE-COMMAND.md)
+for input/output, injected contracts and leased build storage. Live observations, signed apps, two-host execution,
 whole-gate authority, first-look approval and a separate quiet rollout comparison are all
 future acceptance, explicitly retained in the canonical architecture.

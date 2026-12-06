@@ -2,8 +2,8 @@
 
 Every v1.0.0 roadmap promise has its full construction slice set. These lanes assign
 responsibility for those slices; they do not change scope, dependencies or acceptance.
-All construction is pending. Read the selected brief in [SLICES.md](SLICES.md), then its
-[feature mapping](ROADMAP-LINKS.md), before starting. All source paths below are planned.
+S-01 establishes the fixture foundation; remaining construction is pending. Read the selected brief in [SLICES.md](SLICES.md), then its
+[feature mapping](ROADMAP-LINKS.md), before starting. Source paths for incomplete slices below remain planned.
 
 ## Lane ownership
 

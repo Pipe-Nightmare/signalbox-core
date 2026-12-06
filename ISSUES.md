@@ -6,7 +6,7 @@ work belongs in [ROADMAP.md](ROADMAP.md). A repeated issue in another repo is a 
 promotion candidate, not a second local copy. Remove completed rows; Git is the record.
 Priority: P1 loses data or blocks required delivery; P2 correctness/reproducibility; P3 hygiene.
 
-No implementation exists and no local defects have been demonstrated by onboarding.
+S-01 supplies the fixture implementation. No additional local defect is currently open.
 
 ## Bugs
 

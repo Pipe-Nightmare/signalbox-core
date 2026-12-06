@@ -1,6 +1,7 @@
 # Signalbox — native verification control and remote workers
 
-Status: specified, not implemented. Product name: **Signalbox**. Requested by Greg,
+Status: S-01 Core deterministic fixture foundation implemented; native/remote
+construction and product acceptance remain pending. Product name: **Signalbox**. Requested by Greg,
 2026-12-05. This document incorporates his direction to build native macOS applications,
 with the Mac Studio controlling the system and installable clients on other Macs.
 
@@ -92,8 +93,8 @@ from onboarding alone. The core repository owns this canonical product architect
 | Worker | [signalbox-worker](https://gitlab.com/tools5921030/signalbox/signalbox-worker), `~/Projects/Signalbox/signalbox-worker` | `SignalboxWorker.xcodeproj`, `Apps/Worker/`, `Services/WorkerService/`, native UI/service tests and launcher. Menu app, installation, worker admission, artifact cache and executor. |
 | Shared verifier | `claude-config` (`~/.claude`) | Proposed `scripts/verification-fleet.py`, `scripts/verification_fleet/` observation/integration adapters and changes to existing lease/verifier scripts. |
 
-All implementation paths above are **planned new paths**, not existing targets or test
-seams. Both native repositories consume a committed compatible core revision; record the
+The ownership table began as planned paths. Core S-01 now supplies the package,
+tests and permanent [fixture command](FIXTURE-COMMAND.md); native paths remain planned. Both native repositories consume a committed compatible core revision; record the
 actual dependency mechanism and exact revision when their skeletons are implemented. The
 core's contract fixtures can land before consumers; actual consumer and whole-system
 acceptance remain separate evidence, never cyclic construction prerequisites.
@@ -541,5 +542,5 @@ The implementation plans are the components' v1.0.0 milestones:
 [Control slices](https://gitlab.com/tools5921030/signalbox/signalbox-control/-/blob/master/SLICES.md)
 and [Worker slices](https://gitlab.com/tools5921030/signalbox/signalbox-worker/-/blob/master/SLICES.md).
 The historical claude-config v1.10.0 S-68..S-83 mapping is in [INTEGRATION.md](INTEGRATION.md).
-All construction, installation, real remote tests, visual approval and acceptance remain
-pending. A future release or external upload needs its own authorization.
+Construction beyond Core S-01, installation, real remote tests, visual approval and
+acceptance remain pending. A future release or external upload needs its own authorization.
