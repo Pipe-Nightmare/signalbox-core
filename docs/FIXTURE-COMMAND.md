@@ -18,7 +18,7 @@ contains only JSON; admission/build diagnostics go to stderr. Build products
 stay under `~/BuildDrive/scratch/signalbox-core/<worktree-name>`; set an absolute
 `SIGNALBOX_BUILD_PATH` to use another configured arena. It requires the existing
 `~/.claude/scripts/build-lease.sh` and Swift 6 or newer plus Python 3 for command checks; it installs neither. The test
-entrypoint runs actual Swift Testing tests plus thirteen executable integration tests and
+entrypoint runs actual Swift Testing tests plus fifteen executable integration tests and
 propagates failures. The latter launch only the built fixture product. No CI is introduced.
 
 The replay clock is explicit, in nanoseconds in the fixture's own monotonic domain.
@@ -286,3 +286,56 @@ write final whole-run proof or observe runner remote ancestry. Studio parser int
 real mixed-gate evidence, both native consumers and product acceptance remain pending.
 Replay performs no transport/executor calls; unreadable/malformed/unsupported inputs and
 an authority observation later than the supplied clock retain explicit uncertainty.
+
+## S-07 semantic presentation replay (version 1)
+
+Run `./test/run.sh fixture presentation Fixtures/presentation-mixed-hosts.json --now-nanoseconds 125`.
+`PresentationFixture` version 1 supplies `PresentationSource` values: each holds a last-accepted
+`SourceSnapshot` plus resource semantics, queue observations, device observations and independently
+supplied gate evidence. Output `PresentationTranscript` version 1 has `mode: presentation-fixture`,
+input provenance, replay receipt time, the semantic projection and two explicit counts.
+Unreadable/malformed/unsupported containers and a receipt after the replay clock remain explicit issues.
+
+`PresentationPolicy.project` is the native integration seam. It preserves complete source snapshots,
+including last-known values, local receipt age, status and continuity diagnostics. It does not collect,
+refresh or age snapshots: the native owner runs `SourceSnapshotReducer.snapshot` at its actual receipt
+clock before projecting, retains matching annotations on unreadable/partial reads, and supplies one
+current snapshot per source. A retained occupied claim is known last occupancy, never proof of fresh
+capacity. Consumers must render its source uncertainty, including on independently supplied evidence.
+
+Jobs resolve only within their source's local job dictionary. Qualified `RunIdentity` deduplicates the
+logical gate while all explicit/inferred parent and child envelopes stay visible. Unknown links retain
+`job.unlinked` and their known label; no run or slice is invented. Future envelope versions retain their
+input with `job.unsupported`, unknown stage and no gate association. Semantic labels preserve the first
+structured work reference and additional-item count; complete batch members, titles, revisions and
+identities remain in each correlation. Exact stages testing/building/waiting get semantic keys; unfamiliar
+stages remain unknown. Native owners render localized strings and accessibility, with no truncation here.
+
+Resource rows deduplicate the full `(machine, poolKind, localResourceID)` while retaining every source,
+local key, process owner and resolved job. `ResourceSemantics` distinguishes physical occupancy from a
+logical reservation; only known occupied physical rows contribute to `knownOccupiedResourceCount`.
+`logicalGateCount` counts each qualified run once. Missing semantics stays unknown. Conflicting physical
+states are explicitly conflicting. Numbered and reserved pools stay separate; a reservation is never a
+CPU-utilization claim. Unsupported resource types and capacities are never invented.
+
+`QueueObservation` preserves merge/resource kind and explicit owning machine, lane ID, ticket, job,
+resource, repository/branch, known age, blocker and opaque runner state. A lane is identified by
+`(machine, kind, laneID)`, independent of the observer's host. Rows retain source order; they form no
+global FIFO and imply no ETA. `QueueProjection.position` contains only a supplied positive position;
+invalid positions remain in the observation with a diagnostic and no displayed position. Native owners
+use the projection position. `DeviceObservation` separately preserves attachment, readiness, lease and
+blocker: attached or lease-available does not imply ready, and unavailable observation is not idle.
+
+`GateEvidenceObservation` is scoped to the exact run, with separate optional structured test assessment,
+full-gate proof reference, `RunnerAncestryObservation` and acceptance reference. `SourcedGateEvidence`
+preserves source identity. No evidence field creates another; a runner's displayed state, including
+landed, creates no remote ancestry. Runner observations retain candidate, remote commit, actual verified
+ancestry result and proof location. Proof references are opaque owner inputs, not authenticated, opened
+or issued by Core. Presentation supplies no whole-run proof or landing authority.
+
+The mixed-host example shows one gate, two linked partitions, six distinct resource rows and four known
+occupied physical resources. Nested simulator owners count once, the logical reservation counts no
+physical occupancy, and identical local simulator IDs on another host remain distinct. It preserves
+reserved/numbered/device/UI/arena queue lanes and an unavailable source's values/age. The attached iPad
+is lease-available but locked. Supplied tests passed; full gate, ancestry and acceptance are absent.
+Fixture inspection proves no native view, live source, signed service or actual device readiness.

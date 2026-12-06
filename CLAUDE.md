@@ -1,7 +1,7 @@
 # Signalbox Core — agent instructions
 
 This repository contains S-01/S-02 fixtures and identities plus S-03 operation/trust and S-04 artifact/eligibility and S-05 pure attempt authority contracts;
-S-05 attempt authority and S-06 receipt completeness are implemented; later contracts and native integration remain planned. Read [SPEC.md](SPEC.md), the
+S-05 attempt authority, S-06 receipt completeness and S-07 semantic projections are implemented; later contracts and native integration remain planned. Read [SPEC.md](SPEC.md), the
 [canonical architecture](docs/ARCHITECTURE.md), [integration map](docs/INTEGRATION.md),
 [lane ownership and handoffs](LANES.md), and the selected brief in [SLICES.md](SLICES.md)
 before claiming work or editing. One worker owns each active lane; core construction is

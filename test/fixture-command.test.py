@@ -228,6 +228,40 @@ class FixtureCommandTests(unittest.TestCase):
         self.assertEqual(unreadable.returncode, 0)
         self.assertEqual(json.loads(unreadable.stdout)['issue'], 'unreadable')
 
+    def test_presentation_replay_retains_counts_lanes_uncertainty_and_separate_evidence(self):
+        args = ('presentation', REPO / 'Fixtures/presentation-mixed-hosts.json', '--now-nanoseconds', '125')
+        result = self.run_fixture(*args)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stdout, self.run_fixture(*args).stdout)
+        value = json.loads(result.stdout)
+        self.assertEqual(value['mode'], 'presentation-fixture')
+        self.assertEqual(value['logicalGateCount'], 1)
+        self.assertEqual(value['knownOccupiedResourceCount'], 4)
+        projection = value['projection']
+        self.assertEqual(len(projection['resources']), 6)
+        source = projection['sources'][0]
+        self.assertEqual((source['status'], source['ageNanoseconds']), ('unavailable', 25))
+        self.assertTrue(source['values']['resources'])
+        simulator = next(row for row in projection['resources'] if len(row['claims']) == 2)
+        self.assertTrue(simulator['hasPhysicalOccupancy'])
+        self.assertEqual(len(projection['gates'][0]['jobs']), 2)
+        queue = projection['queues']
+        self.assertEqual(queue[0]['observation']['kind'], 'merge')
+        self.assertEqual([q['observation']['laneID'] for q in queue[1:]],
+                         ['numbered', 'landing-reserved', 'device-exclusive', 'arena', 'ios-ui', 'numbered'])
+        self.assertNotIn('position', queue[3])
+        self.assertEqual(queue[3]['observation']['blocker'], 'Held by another gate')
+        device = projection['devices'][0]['observation']
+        self.assertEqual((device['connection'], device['readiness'], device['lease']), ('attached', 'locked', 'available'))
+        evidence = projection['gates'][0]['evidence'][0]['observation']
+        self.assertEqual(evidence['tests']['verdict'], 0)
+        self.assertNotIn('fullGateProof', evidence)
+        self.assertNotIn('remoteAncestry', evidence)
+        self.assertNotIn('acceptance', evidence)
+        missing = self.run_fixture('presentation', REPO / 'Fixtures/absent.json', '--now-nanoseconds', '125')
+        self.assertEqual(missing.returncode, 0)
+        self.assertEqual(json.loads(missing.stdout)['issue'], 'unreadable')
+
     def test_bad_arguments_are_usage_errors(self):
         for arguments in [(), ('active.json',), ('active.json', '--wrong', '125'),
                           ('active.json', '--now-nanoseconds', '-1'),

@@ -79,32 +79,8 @@ only one core slice may be active; lane names do not create parallel eligibility
 | ~~S-04~~ | ~~An artifact names one eligible product~~ | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 | 2026-12-06 | CORE-PROTOCOL |
 | ~~S-05~~ | ~~An old attempt loses authority~~ | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 | 2026-12-06 | CORE-AUTHORITY |
 | ~~S-06~~ | ~~Incomplete results cannot satisfy a gate~~ | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 | 2026-12-06 | CORE-AUTHORITY |
-| S-07 | One gate has truthful resource rows | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 |  | CORE-PRESENTATION |
+| ~~S-07~~ | ~~One gate has truthful resource rows~~ | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 | 2026-12-06 | CORE-PRESENTATION |
 | S-08 | Consumers share one versioned corpus | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 |  | CORE-COMPATIBILITY |
-
-### S-07 — One gate has truthful resource rows
-
-**Feature** F-01 — Observable shared contracts, mapped in `ROADMAP-LINKS.md`.
-
-**Owns** new `Sources/SignalboxCore/Presentation.swift`,
-`Tests/SignalboxCoreTests/PresentationTests.swift`; extend fixture projections.
-
-**Context** [results and presentation](SPEC.md#results-and-presentation), reusing S-02 identity and S-06 evidence.
-Count logical gates once; actual machine-qualified claims separately. Never flatten resource lanes
-into a global FIFO, infer readiness from connectivity, or infer landed from a test result.
-
-**Tests** Swift Testing in `Tests/SignalboxCoreTests/PresentationTests.swift`:
-- nested duplicate claim records count one physical resource; one gate may have several claims;
-- merge/resource queues retain distinct lanes, blocker and defined ticket position only;
-- unavailable source retains age/value; physical-device lease and readiness remain separate;
-- tests passed, gate passed, landed and accepted require distinct supplied evidence;
-- empty/batched/long-title/unlinked inputs preserve semantic labels without losing identity.
-Native apps own five-locale catalogs, accessibility and visual review; no UI is rendered here.
-
-**Demonstrate** replay mixed hosts, reserved pools, device waits and unavailable sources; inspect
-the projection JSON with the leased S-01 fixture command.
-
-**Out of scope** Native lists/inspectors/captures remain Control/Worker work. Versioned corpus compatibility is S-08.
 
 ### S-08 — Consumers share one versioned corpus
 

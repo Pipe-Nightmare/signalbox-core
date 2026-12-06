@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "snapshot": {
+        "source": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          },
+          "localSourceID": "leases"
+        },
+        "generation": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "observedAtNanoseconds": 9000000000000,
+        "receivedAtNanoseconds": 100,
+        "values": {
+          "jobs": {
+            "job-1": {
+              "explicit": {
+                "_0": {
+                  "version": 1,
+                  "identity": {
+                    "controller": {
+                      "machine": {
+                        "installationID": "00000000-0000-0000-0000-000000000001"
+                      },
+                      "instanceID": "10000000-0000-0000-0000-000000000001",
+                      "epoch": 1
+                    },
+                    "runID": "20000000-0000-0000-0000-000000000001"
+                  },
+                  "repository": {
+                    "key": "signalbox-core"
+                  },
+                  "branch": "slice/source-identity",
+                  "submittedCommit": "submitted",
+                  "candidateCommit": "candidate",
+                  "candidateTree": "tree",
+                  "batchMembers": [
+                    {
+                      "repository": {
+                        "key": "signalbox-core"
+                      },
+                      "workItems": [
+                        {
+                          "identity": {
+                            "repository": {
+                              "key": "signalbox-core"
+                            },
+                            "sourceRevision": "tracker-v1",
+                            "kind": "slice",
+                            "id": "S-02"
+                          },
+                          "title": "One logical gate keeps every long readable title, child partition and qualified resource claim intact"
+                        },
+                        {
+                          "identity": {
+                            "repository": {
+                              "key": "signalbox-core"
+                            },
+                            "sourceRevision": "tracker-v1",
+                            "kind": "bug",
+                            "id": "B-01"
+                          },
+                          "title": "Preserve the second batch member title"
+                        }
+                      ]
+                    }
+                  ],
+                  "gate": "verify",
+                  "plan": "all",
+                  "configuration": "Debug",
+                  "stage": "testing",
+                  "partitionID": "unit",
+                  "attemptGeneration": 1
+                }
+              }
+            },
+            "legacy": {
+              "unknown": {
+                "knownLabel": "Unlinked legacy job"
+              }
+            }
+          },
+          "resources": {
+            "slot-1": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "poolKind": "ios",
+                "localResourceID": "slot-1"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            },
+            "nested-slot": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "poolKind": "ios",
+                "localResourceID": "slot-1"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            },
+            "reservation": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "poolKind": "gate-reservation",
+                "localResourceID": "01"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            },
+            "build-01": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "poolKind": "build-numbered",
+                "localResourceID": "01"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            },
+            "landing-01": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "poolKind": "build-landing-reserved",
+                "localResourceID": "01"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            },
+            "ui": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "poolKind": "ios-ui-gate",
+                "localResourceID": "01"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000001"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            }
+          }
+        },
+        "ageNanoseconds": 25,
+        "status": "unavailable",
+        "snapshotRequired": true,
+        "issue": "unreadable"
+      },
+      "resources": {
+        "slot-1": {
+          "kind": "physical",
+          "lease": "occupied"
+        },
+        "nested-slot": {
+          "kind": "physical",
+          "lease": "occupied"
+        },
+        "reservation": {
+          "kind": "logicalReservation",
+          "lease": "occupied"
+        },
+        "build-01": {
+          "kind": "physical",
+          "lease": "available"
+        },
+        "landing-01": {
+          "kind": "physical",
+          "lease": "occupied"
+        },
+        "ui": {
+          "kind": "physical",
+          "lease": "occupied"
+        }
+      },
+      "queues": [
+        {
+          "kind": "merge",
+          "laneID": "core-runner",
+          "ticketID": "branch-7",
+          "jobKey": "job-1",
+          "repository": {
+            "key": "signalbox-core"
+          },
+          "branch": "slice/source-identity",
+          "runnerState": "gating",
+          "ageNanoseconds": 400,
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          }
+        },
+        {
+          "kind": "resource",
+          "laneID": "numbered",
+          "ticketID": "build-ticket",
+          "jobKey": "job-1",
+          "position": 2,
+          "blocker": "Held by build 01",
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          }
+        },
+        {
+          "kind": "resource",
+          "laneID": "landing-reserved",
+          "ticketID": "landing-ticket",
+          "jobKey": "job-1",
+          "position": 1,
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          }
+        },
+        {
+          "kind": "resource",
+          "laneID": "device-exclusive",
+          "ticketID": "ipad-ticket",
+          "resource": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000001"
+            },
+            "poolKind": "physical-device",
+            "localResourceID": "studio-ipad"
+          },
+          "jobKey": "job-1",
+          "blocker": "Held by another gate",
+          "ageNanoseconds": 240,
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          }
+        },
+        {
+          "kind": "resource",
+          "laneID": "arena",
+          "ticketID": "arena-ticket",
+          "blocker": "Candidate arena is held",
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          }
+        },
+        {
+          "kind": "resource",
+          "laneID": "ios-ui",
+          "ticketID": "ui-ticket",
+          "blocker": "UI gate held",
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000001"
+          }
+        }
+      ],
+      "devices": [
+        {
+          "resource": {
+            "machine": {
+              "installationID": "00000000-0000-0000-0000-000000000001"
+            },
+            "poolKind": "physical-device",
+            "localResourceID": "studio-ipad"
+          },
+          "connection": "attached",
+          "readiness": "locked",
+          "lease": "available",
+          "blocker": "Unlock required"
+        }
+      ],
+      "evidence": [
+        {
+          "run": {
+            "controller": {
+              "machine": {
+                "installationID": "00000000-0000-0000-0000-000000000001"
+              },
+              "instanceID": "10000000-0000-0000-0000-000000000001",
+              "epoch": 1
+            },
+            "runID": "20000000-0000-0000-0000-000000000001"
+          },
+          "tests": {
+            "verdict": 0,
+            "diagnostics": [],
+            "required": [],
+            "executedTests": 2,
+            "skippedTests": 0
+          }
+        }
+      ]
+    },
+    {
+      "snapshot": {
+        "source": {
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          },
+          "localSourceID": "leases"
+        },
+        "generation": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "observedAtNanoseconds": 1,
+        "receivedAtNanoseconds": 101,
+        "values": {
+          "jobs": {
+            "job-1": {
+              "inferred": {
+                "_0": {
+                  "version": 1,
+                  "identity": {
+                    "controller": {
+                      "machine": {
+                        "installationID": "00000000-0000-0000-0000-000000000001"
+                      },
+                      "instanceID": "10000000-0000-0000-0000-000000000001",
+                      "epoch": 1
+                    },
+                    "runID": "20000000-0000-0000-0000-000000000001"
+                  },
+                  "repository": {
+                    "key": "signalbox-core"
+                  },
+                  "branch": "slice/source-identity",
+                  "submittedCommit": "submitted",
+                  "candidateCommit": "candidate",
+                  "candidateTree": "tree",
+                  "batchMembers": [
+                    {
+                      "repository": {
+                        "key": "signalbox-core"
+                      },
+                      "workItems": [
+                        {
+                          "identity": {
+                            "repository": {
+                              "key": "signalbox-core"
+                            },
+                            "sourceRevision": "tracker-v1",
+                            "kind": "slice",
+                            "id": "S-02"
+                          },
+                          "title": "One logical gate keeps every long readable title, child partition and qualified resource claim intact"
+                        },
+                        {
+                          "identity": {
+                            "repository": {
+                              "key": "signalbox-core"
+                            },
+                            "sourceRevision": "tracker-v1",
+                            "kind": "bug",
+                            "id": "B-01"
+                          },
+                          "title": "Preserve the second batch member title"
+                        }
+                      ]
+                    }
+                  ],
+                  "gate": "verify",
+                  "plan": "all",
+                  "configuration": "Debug",
+                  "stage": "testing",
+                  "partitionID": "remote-1",
+                  "attemptGeneration": 1
+                }
+              }
+            }
+          },
+          "resources": {
+            "slot-1": {
+              "identity": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "poolKind": "ios",
+                "localResourceID": "slot-1"
+              },
+              "process": {
+                "machine": {
+                  "installationID": "00000000-0000-0000-0000-000000000002"
+                },
+                "bootGeneration": "10000000-0000-0000-0000-000000000001",
+                "processID": 42,
+                "startNanoseconds": 1
+              },
+              "jobKey": "job-1"
+            }
+          }
+        },
+        "ageNanoseconds": 25,
+        "status": "current",
+        "snapshotRequired": false
+      },
+      "resources": {
+        "slot-1": {
+          "kind": "physical",
+          "lease": "occupied"
+        }
+      },
+      "queues": [
+        {
+          "kind": "resource",
+          "laneID": "numbered",
+          "ticketID": "worker-ticket",
+          "position": 1,
+          "machine": {
+            "installationID": "00000000-0000-0000-0000-000000000002"
+          }
+        }
+      ],
+      "devices": [],
+      "evidence": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Signalbox Core — Specification
 
-Status: S-01/S-02 fixtures/identities and S-03 operation/trust and S-04 artifact/eligibility plus S-05 attempt authority contracts implemented; S-05 attempt authority and S-06 receipt completeness are implemented; later contracts and actual
+Status: S-01/S-02 fixtures/identities and S-03 operation/trust and S-04 artifact/eligibility plus S-05 attempt authority contracts implemented; S-05 attempt authority, S-06 receipt completeness and S-07 semantic projections are implemented; later contracts and actual
 consumer acceptance remain pending. This internal shared Swift package belongs to the
 three-repository Signalbox product. The [canonical architecture](docs/ARCHITECTURE.md)
 wins on product behaviour; this file assigns its contracts to the core owner.
