@@ -1,5 +1,7 @@
 # Signalbox Core — agent instructions
 
+Outside contributors and their agents: start with [CONTRIBUTING.md](CONTRIBUTING.md). The lease, BuildDrive, `~/.claude/scripts` and push-to-`master` rules below are the maintainer's machine rules; `test/run.sh` runs without them, and outside work lands by pull request.
+
 This repository implements S-01..S-08 shared contracts, semantic projections and the
 versioned compatibility corpus. Native integration and product acceptance remain pending. Read [SPEC.md](SPEC.md), the
 [canonical architecture](docs/ARCHITECTURE.md), [integration map](docs/INTEGRATION.md),
@@ -25,8 +27,8 @@ Use executable `./test/run.sh test` for the real Swift Testing package suite and
 See [fixture command and seams](docs/FIXTURE-COMMAND.md). The launcher wraps Swift
 commands with the configured build lease and BuildDrive arena; do not bypass it.
 Use the touched suite while developing; one real full package gate precedes code landing.
-Enable code coverage to verify new source is exercised. If CI is introduced, it must
-invoke the same executable test entrypoint and obey its runner's build-resource contract.
+Enable code coverage to verify new source is exercised. GitHub Actions
+(`.github/workflows/ci.yml`) runs this same `test/run.sh` on pull requests: a filter, not the gate.
 Run canonical roadmap reconciliation and mechanical ID/brief/link/dependency checks.
 Docs-only ranges run no build gate. No native launcher, cost report or benchmark exists.
 Native consumers separately use `~/.claude/scripts/verify-app.sh --repo <owned-worktree>`;
@@ -51,3 +53,4 @@ commit only owned paths in the worktree, fetch, rebase onto `origin/master`, the
 Fetch again and verify `git rev-list --count origin/master..HEAD` prints `0`.
 Docs-only ranges need no build gate. Reconcile ROADMAP/SLICES/ROADMAP-LINKS together before
 landing. Remote publication does not complete any planned feature or acceptance check.
+An outside pull request lands the same way: fetch its branch into an owned worktree, gate, and push its commits unrebased where they apply cleanly so GitHub records it merged.
