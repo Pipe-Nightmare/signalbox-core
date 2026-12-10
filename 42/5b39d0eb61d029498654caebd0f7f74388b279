@@ -1,0 +1,20 @@
+LANES.md
+  s_4a58767bd5eee5::t_351b0329ac9d0e 5-8,12-14,29-35
+  s_4a58767bd5eee5::t_ead0b86a04a070 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "425b39d0eb61d029498654caebd0f7f74388b279",
+  "prompts": {},
+  "sessions": {
+    "s_4a58767bd5eee5": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_e693de85-1cb9-44c0-9901-a695694bb904",
+        "model": "amazon-bedrock/global.anthropic.claude-opus-5-5"
+      },
+      "human_author": "engine-turning <11393323+engine-turning@users.noreply.github.com>"
+    }
+  }
+}
