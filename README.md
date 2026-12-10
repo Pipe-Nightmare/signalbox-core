@@ -8,8 +8,6 @@
 
 # Signalbox Core
 
-**A shared language for distributed verification.**
-
 Swift contracts, state models and deterministic fixtures for a fleet of Macs.
 
 <p>
@@ -24,11 +22,13 @@ Swift contracts, state models and deterministic fixtures for a fleet of Macs.
 
 ---
 
-Signalbox is being built to share test execution across Macs while one controller keeps the final result. Core gives every component the same view of jobs, machines and evidence.
+Signalbox is being built to share test execution across Macs while one controller keeps the final result. Core is the Swift package that Control and Worker both use to describe jobs, machines and evidence.
 
-- **Identity** — connect each job, machine and attempt.
-- **Trust** — describe pairing, compatible artifacts and authorised work.
-- **Evidence** — keep complete results, failures and missing observations distinct.
+It defines:
+
+- identifiers that link each job, machine and attempt
+- pairing, artifact compatibility and which work a machine is authorised to run
+- result records that keep complete results, failures and missing observations separate
 
 ### Development preview
 
