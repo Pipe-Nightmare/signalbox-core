@@ -2,15 +2,16 @@
 
 Every v1.0.0 roadmap promise has its full construction slice set. These lanes assign
 responsibility for those slices; they do not change scope, dependencies or acceptance.
-S-01..S-08 shared contract construction is complete; all native acceptance remains pending. Read the selected brief in [SLICES.md](SLICES.md), then its
-[feature mapping](ROADMAP-LINKS.md), before starting. Source paths for incomplete slices below remain planned.
+S-01..S-08 have landed, so every core lane's construction is complete and no slice or
+issue is pending. All native acceptance remains pending. Before starting new work, read
+its brief in [SLICES.md](SLICES.md) or its row in [ISSUES.md](ISSUES.md), then its
+[feature mapping](ROADMAP-LINKS.md).
 
 ## Lane ownership
 
-One assigned worker owns each active lane in its own worktree. The current core graph is
-serial: S-01 → S-02 → S-03 → S-04 → S-05 → S-06 → S-07 → S-08. Only one core slice is eligible
-at a time. No two core lanes may implement concurrently under this cut; the shared fixture
-command and prerequisite types make additional core workers wait rather than create work.
+One assigned worker owns each active lane in its own worktree. The v1.0.0 core graph was
+serial, S-01 → S-02 → S-03 → S-04 → S-05 → S-06 → S-07 → S-08, and every lane in it has
+landed. The table keeps each lane's exclusive paths so future items can be assigned.
 
 | Lane | Slices in order | Exclusive source and test ownership | Entry and handoff |
 |---|---|---|---|
@@ -24,6 +25,14 @@ The definitive file ownership for each slice remains its unchanged **Owns** brie
 Cross-lane imports consume landed versions. A later lane does not edit an earlier lane's
 files silently: record a scoped handoff with the exact paths, owning worker and prerequisite
 commit, finish that change serially, then resume. Never use another worker's branch or stash.
+
+## Future items
+
+Pending items: none. A new issue (`B-NN`/`H-NN`) or slice carries one explicit lane: the
+lane that owns, in the table above, the paths its fix touches. An issue writes it as a
+leading `Lane <NAME>.` in its evidence cell; a slice uses its Lane column. List each pending
+item under its lane here, replacing "none". Core contracts and shared fixture edits stay
+serial: one such item active at a time, with a scoped handoff for any other lane's paths.
 
 ## Shared paths and freeze points
 
