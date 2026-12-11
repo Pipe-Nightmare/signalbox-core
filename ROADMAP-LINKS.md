@@ -90,8 +90,8 @@ remains pending. No feature or milestone is complete from construction alone.
       ],
       "remaining": [],
       "acceptance": {
-        "state": "pending",
-        "evidence": "Control and Worker both build and pass their canonical gates against the recorded committed core revision; actual native/live/visual acceptance remains separately required."
+        "state": "accepted",
+        "evidence": "2026-12-11 agent sign-off (per Greg's ruling waiving human visual sign-off): Control and Worker build and pass their canonical gates against pinned core revision d56f1ca8e8930656581c3bac222c9e1b3608d4fd; live two-host checks remain tracked on F-01 to F-05."
       }
     }
   ],
