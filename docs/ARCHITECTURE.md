@@ -44,15 +44,15 @@ These are source observations, not measured performance claims. Recheck them whe
 | `scripts/ui-test-gate.sh`, arena locking | Preserve local resource ordering, exclusivity and ownership checks. Show these waits distinctly. |
 | `scripts/queue-log.sh` | Existing twelve-column event log. Preserve old readers and missing-value semantics. New correlation metadata is versioned separately rather than silently changing columns. |
 | `scripts/scoreboard.py` and its fixtures | Existing historical delivery aggregation and queue-format adapters. Reuse proven parsing; do not rerun historical Git/log aggregation on each live refresh. |
-| LVLA/Exodrive/Moon Cola queue JSONL, Matter's queue, YIELD queue records | Separate adapters and capabilities. LVLA's gate enters through `Tools/verify-queue.sh`; YIELD has its own verifier. Support is explicit per adapter, never inferred from a similar script name. |
+| LVLA/Exodrive/Moon Cola queue JSONL, Matter's queue, YIELD queue records | Separate adapters and capabilities. LVLA's gate enters through `Tools/verify-queue.sh`; YIELD has its own verifier. Support is explicit per adapter, never inferred from a similar script name. Since 2026-12-11 their queue records are no longer observed ([D-04](../DECISIONS.md)); their gates still matter to remote execution until each queue moves to Lockkeeper. |
+| Lockkeeper `queue-observation-v2.json` (`lockkeeper-observation/v2`) | The only merge-queue source ([D-04](../DECISIONS.md)). Lockkeeper is the one merge-queue runner every queue is moving to; each runner writes this file under its repository's git common directory every cycle and while a gate runs. Read the file; never call Lockkeeper or read its code. Its fixtures may be copied into these public repositories (example names only). |
 
 Resolve each clone's common Git directory before finding state; `.git` can be a worktree
-pointer file. LVLA, Exodrive and Moon Cola keep their queue event journals under their
-named queue directories. Matter uses `<git-common-dir>/matter-delivery/events.jsonl`,
-which a `*-queue` glob misses. YIELD uses its configured queue log, conventionally
-`~/Library/Logs/yield-merge-queue.tsv`. Discover configuration rather than assuming these
-defaults. Observe all five formats; initially opt only one proven shared-verifier queue
-into remote execution. Local refs without a fresh runner observation are labelled with
+pointer file. Merge queues are observed only through Lockkeeper's status file
+([D-04](../DECISIONS.md)): a queue still on its old runner is not shown until it moves, and the
+old runners' journals, Matter's `matter-delivery/events.jsonl` and YIELD's queue log are no
+longer read for queues. Which runner files Control reads is its caller's configuration, never
+assumed or discovered. Initially opt only one proven shared-verifier queue into remote execution. Local refs without a fresh runner observation are labelled with
 their age, not presented as a freshly fetched remote queue. Observation initiates no fetch.
 
 Current Studio configuration is machine-local and must be discovered, not copied into
@@ -189,6 +189,12 @@ branch, submission age, effective plan, runner state, current batch and returns.
 each runner's states, including batching/settling, conflicting, rejected, blocked,
 needs intervention, gating, push failed, landed and unknown. A test pass is not a
 landing; landed requires the runner's verified remote-ancestry result.
+
+Since 2026-12-11 Control draws merge queues as their Lockkeeper runners, the machine view:
+each runner's state, its batch and tier, the gate's stage and elapsed time, the lease slot the
+gate holds (labelled `lockkeeper <repo-key> <batch-id>`), the members waiting and held, the
+last red with its failing test ids, and the prose lane. An item's journey to master is drawn
+by Croisquessein, a separate application, not by Signalbox ([D-04](../DECISIONS.md)).
 
 **Resource queues** show requests waiting for a machine resource: resource kind,
 request/ticket identity, age, job, actual admission lane and known blocker. The UI must

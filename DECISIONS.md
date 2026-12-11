@@ -32,3 +32,20 @@ owners and their existing histories. GitHub becomes authoritative; the private G
 repositories remain recovery copies. Local Git operations use the authorised SSH account.
 This supersedes the earlier private-hosting direction without changing construction,
 verification, installation or product-acceptance requirements.
+
+## D-04 · Where do merge queues come from, and which app draws an item's way to master? — RESOLVED
+
+**RESOLVED 2026-12-11 by Greg:** Signalbox reads only Lockkeeper's status file,
+`queue-observation-v2.json` (`lockkeeper-observation/v2`), which each Lockkeeper runner writes
+under its repository's git common directory, with no backwards compatibility: no old
+`queue-owner-observation/v1` file and no claude-config queue report is read, and a queue still on
+its old runner is not shown until it moves. Signalbox Control shows the runners; Croisquessein
+shows each item's journey to master. In his words: "we haven't started using either of these
+tools yet so let's not put too much work into making them backwards compatible."
+
+**Superseded alternative:** the architecture's five explicit queue adapters (LVLA, Exodrive,
+Moon Cola, Matter, YIELD), and reading old and new formats side by side until the last queue
+moves. Recorded in full, with what each ruling rejected, as Control's
+[D-38 and D-39](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/DECISIONS.md);
+Control builds it (its S-75 to S-82). No Core contract changes: merge queues keep Core's
+`merge` queue kind, and no shared type models the Lockkeeper file.
