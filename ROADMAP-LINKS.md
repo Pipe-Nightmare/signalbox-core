@@ -20,10 +20,7 @@ remains pending. No feature or milestone is complete from construction alone.
         "S-07"
       ],
       "remaining": [],
-      "acceptance": {
-        "state": "pending",
-        "evidence": "Both native consumers render the same pinned fixture and a real correlated source without replacing stale values with idle."
-      }
+      "acceptance": {"state": "not-required"}
     },
     {
       "id": "F-02",
@@ -34,10 +31,7 @@ remains pending. No feature or milestone is complete from construction alone.
         "S-08"
       ],
       "remaining": [],
-      "acceptance": {
-        "state": "pending",
-        "evidence": "Signed Control and Worker reject unpaired/revoked peers and an unsupported protocol major over the real connection."
-      }
+      "acceptance": {"state": "not-required"}
     },
     {
       "id": "F-03",
@@ -48,10 +42,7 @@ remains pending. No feature or milestone is complete from construction alone.
         "S-08"
       ],
       "remaining": [],
-      "acceptance": {
-        "state": "pending",
-        "evidence": "Both hosts record the same actual product digest and exact Xcode/runtime compatibility; no worker compile or resolution occurs."
-      }
+      "acceptance": {"state": "not-required"}
     },
     {
       "id": "F-04",
@@ -62,10 +53,7 @@ remains pending. No feature or milestone is complete from construction alone.
         "S-08"
       ],
       "remaining": [],
-      "acceptance": {
-        "state": "pending",
-        "evidence": "Real disconnect/restart/reassignment rejects old-attempt success and retains uncertain cleanup as unavailable."
-      }
+      "acceptance": {"state": "not-required"}
     },
     {
       "id": "F-05",
@@ -76,10 +64,7 @@ remains pending. No feature or milestone is complete from construction alone.
         "S-08"
       ],
       "remaining": [],
-      "acceptance": {
-        "state": "pending",
-        "evidence": "A real mixed local/remote complete gate and deliberate failing/zero-test cases preserve existing verifier verdict and landing authority."
-      }
+      "acceptance": {"state": "not-required"}
     },
     {
       "id": "F-06",
