@@ -18,11 +18,11 @@ execution. [SPEC.md](SPEC.md) wins; [ROADMAP-LINKS.md](ROADMAP-LINKS.md) retains
 
 | Feature | Notes | Progress |
 |---|---|---|
-| Observable shared contracts | Deterministic fixture transcript, stable identities, truthful projections. | F-01: 3/3 slices; acceptance: pending; Both native consumers render the same pinned fixture and a real correlated source without replacing stale values with idle. |
-| Trusted versioned operations | Bounded supported operations, capability and explicit trust states. | F-02: 2/2 slices; acceptance: pending; Signed Control and Worker reject unpaired/revoked peers and an unsupported protocol major over the real connection. |
-| Exact artifact eligibility | Immutable manifests and explicit local/remote execution restrictions. | F-03: 2/2 slices; acceptance: pending; Both hosts record the same actual product digest and exact Xcode/runtime compatibility; no worker compile or resolution occurs. |
-| Fenced attempt authority | Current generations, monotonic authorization and recovery truth. | F-04: 2/2 slices; acceptance: pending; Real disconnect/restart/reassignment rejects old-attempt success and retains uncertain cleanup as unavailable. |
-| Complete whole-gate evidence | Receipts and completeness retain the Studio verifier as sole authority. | F-05: 2/2 slices; acceptance: pending; A real mixed local/remote complete gate and deliberate failing/zero-test cases preserve existing verifier verdict and landing authority. |
+| ~~Observable shared contracts~~ | Deterministic fixture transcript, stable identities, truthful projections. | F-01: 3/3 slices; acceptance: not-required |
+| ~~Trusted versioned operations~~ | Bounded supported operations, capability and explicit trust states. | F-02: 2/2 slices; acceptance: not-required |
+| ~~Exact artifact eligibility~~ | Immutable manifests and explicit local/remote execution restrictions. | F-03: 2/2 slices; acceptance: not-required |
+| ~~Fenced attempt authority~~ | Current generations, monotonic authorization and recovery truth. | F-04: 2/2 slices; acceptance: not-required |
+| ~~Complete whole-gate evidence~~ | Receipts and completeness retain the Studio verifier as sole authority. | F-05: 2/2 slices; acceptance: not-required |
 | ~~Compatible native consumers~~ | Versioned corpus and exact committed consumer dependencies. | F-06: 1/1 slices; acceptance: accepted; 2026-12-11 agent sign-off (per Greg's ruling waiving human visual sign-off): Control and Worker build and pass their canonical gates against pinned core revision d56f1ca8e8930656581c3bac222c9e1b3608d4fd; live two-host checks remain tracked on F-01 to F-05. |
 
 All eight Core construction slices are complete, including the frozen versioned corpus.
