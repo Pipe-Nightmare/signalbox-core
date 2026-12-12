@@ -41,6 +41,14 @@ public enum ResultCompletenessPolicy {
               request.authority.controller == request.run.controller else {
             note(.invalidRequirements); return result()
         }
+        // D-05: a partition's current attempt may be a result kept from an earlier epoch of the same
+        // controller (machine and instance) and run ID; it never names a later epoch than the gate.
+        let run = request.run
+        func sameRun(_ attempt: RunIdentity) -> Bool {
+            attempt.runID == run.runID && attempt.controller.machine == run.controller.machine &&
+                attempt.controller.instanceID == run.controller.instanceID &&
+                attempt.controller.epoch <= run.controller.epoch
+        }
         var partitions: Set<String> = []
         // Configuration scopes coverage: the same test must run independently in every configuration.
         var coverage: [String: Set<ResultTestIdentity>] = [:]
@@ -50,7 +58,7 @@ public enum ResultCompletenessPolicy {
             let bundles = Set(p.bundlePaths)
             guard partitions.insert(id).inserted, m.version == 1, m.candidateTree == request.candidateTree,
                   m.plan == request.plan, !m.configuration.isEmpty, !id.isEmpty,
-                  required.currentAttempt.run == request.run, required.currentAttempt.partitionID == id,
+                  sameRun(required.currentAttempt.run), required.currentAttempt.partitionID == id,
                   required.currentAttempt.generation > 0, (try? m.digest()) == required.manifestDigest,
                   !expected.isEmpty, expected.count == required.expectedTests.count,
                   !bundles.isEmpty, bundles.count == p.bundlePaths.count,
@@ -94,10 +102,12 @@ public enum ResultCompletenessPolicy {
                 let records = request.authority.attempts.filter { $0.assignment.identity == receipt.attempt }
                 guard records.count == 1, let record = records.first, record.phase == .finished,
                       record.endReason == .reported, record.outcome == .succeeded || record.outcome == .testFailed,
+                      // A newer generation or a later epoch of this partition supersedes a kept result.
                       !request.authority.attempts.contains(where: {
                           $0.assignment.identity.run.runID == request.run.runID &&
                           $0.assignment.identity.partitionID == id &&
-                          $0.assignment.identity.generation > receipt.attempt.generation
+                          ($0.assignment.identity.generation > receipt.attempt.generation ||
+                           $0.assignment.identity.run.controller.epoch > receipt.attempt.run.controller.epoch)
                       }) else { note(.unauthorizedAttempt, id); continue }
                 guard receipt.owner == record.assignment.owner else { note(.ownerMismatch, id); continue }
                 switch receipt.parseState {

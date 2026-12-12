@@ -366,7 +366,10 @@ waits retain their tickets; worker availability bounds do not create new build d
 The control service journals jobs and attempt generations durably before dispatch.
 After restart it reconciles existing run owners, current candidate, worker state and
 artifacts before resuming; controller epochs reject delayed responses from a prior
-instance. If the application service disappears, existing runners and local leases
+instance. A result the same controller already reported for the same run before the
+restart is kept: it still counts toward that run's gate unless a newer attempt of its
+partition exists, and the partition is not rerun ([D-05](../DECISIONS.md)). If the
+application service disappears, existing runners and local leases
 continue. Opt-in remote gates either recover valid results or become inconclusive through
 the integration wrapper; the app crashing must not manufacture a pass or stop other queues.
 
