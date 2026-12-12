@@ -28,7 +28,7 @@ commit, finish that change serially, then resume. Never use another worker's bra
 
 ## Future items
 
-Pending items: none. A new issue (`B-NN`/`H-NN`) or slice carries one explicit lane: the
+Pending items: CORE-AUTHORITY, B-03. A new issue (`B-NN`/`H-NN`) or slice carries one explicit lane: the
 lane that owns, in the table above, the paths its fix touches. An issue writes it as a
 leading `Lane <NAME>.` in its evidence cell; a slice uses its Lane column. List each pending
 item under its lane here, replacing "none". Core contracts and shared fixture edits stay

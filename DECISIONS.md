@@ -49,3 +49,25 @@ moves. Recorded in full, with what each ruling rejected, as Control's
 [D-38 and D-39](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/DECISIONS.md);
 Control builds it (its S-75 to S-82). No Core contract changes: merge queues keep Core's
 `merge` queue kind, and no shared type models the Lockkeeper file.
+
+## D-05 · Does result completeness accept kept results from an earlier controller restart? — RESOLVED
+
+**RESOLVED 2026-12-11 by Greg**, in chat, on the question raised by
+[signalbox-control:B-01](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/ISSUES.md).
+Asked "A: Core accepts kept results from an earlier restart of the same machine and the same
+run. B: keep the current rule.", he answered: "A". Until then `ResultCompletenessPolicy`
+required every partition's current attempt to carry the gate's own run, epoch included, and
+Core refuses to re-assign a partition that already succeeded (`retryNotAllowed`), so a gate
+interrupted by a Control restart could never complete. Core builds it as B-03.
+
+**Superseded alternative:** B, keeping the rule that every counted attempt carries the gate's
+current epoch, which leaves a restarted gate unable to verify for good.
+
+**Unattended agent decision (2026-12-12, not Greg's ruling):** "the same machine and the same
+run" means the attempt's controller has the gate's machine identity and instance ID, its run
+has the gate's run ID, and only the epoch differs, and it is not later than the gate's epoch.
+Such an attempt counts only through the existing receipt checks: it must be the partition's
+named current attempt, its record must be a reported success or test failure, and no attempt
+for that partition and run may have a higher generation or a later epoch. A different machine,
+instance or run ID is still refused, and the attempt reducer's fencing is unchanged: work still
+running when the controller changes ends inconclusive and its late success is refused.
