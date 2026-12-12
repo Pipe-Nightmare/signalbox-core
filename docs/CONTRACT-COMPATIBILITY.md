@@ -101,3 +101,16 @@ and run their native gates. Unknown extensions fail closed. Visible tickets are 
 correlation handles, never private backend tokens or execution/cleanup authority. The
 handoff records exact backend mapping, replay/freshness rules and pending consumer/host
 acceptance. No version queue, native effect or acceptance change is introduced.
+
+## Kept results across controller restarts (B-03)
+
+[D-05](../DECISIONS.md) lets `ResultCompletenessPolicy` count a partition whose current
+attempt is a reported result kept from an earlier epoch of the gate's own controller machine,
+instance and run ID, so a gate interrupted by a Control restart can complete. Earlier revisions
+refused such a request as `invalidRequirements`. The attempt must still be the partition's
+named current attempt with a matching receipt and a single reported record, and no attempt of
+that partition may have a newer generation or a later epoch. Another machine, instance or run
+ID, or an epoch after the gate's, is still refused, and `AttemptAuthority` fencing is
+unchanged. No public declaration, receipt field or fixture version changed, and every frozen
+ContractV1 input keeps its expected output, since none of them names an earlier epoch.
+Consumers that keep results across a restart pin the landed Core revision.

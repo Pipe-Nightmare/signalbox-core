@@ -269,8 +269,11 @@ owns that plan and the raw result parser. Counts or a worker pass boolean cannot
 
 Receipt validation binds full attempt identity and assigned machine/boot/PID/start,
 manifest digest, candidate, plan, configuration and environment. Only a reported terminal
-success/failure marker can contribute. Old generations/epochs, expired/invalidated/active
-attempts and mismatched environments cannot pass. Trusted real failure history for the same
+success/failure marker can contribute. Old generations, expired/invalidated/active
+attempts and mismatched environments cannot pass. A current attempt may be one kept from an
+earlier epoch of the same controller machine, instance and run ID ([D-05](../DECISIONS.md)):
+it counts unless that partition has a newer generation or a later epoch, and an attempt from
+another machine, instance or run, or from an epoch after the gate's, is refused. Trusted real failure history for the same
 run and required partition survives controller restart and a later passing receipt.
 
 Coverage is exact and nonoverlapping within each configuration. Missing, unexpected and

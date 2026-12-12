@@ -188,6 +188,94 @@ private func env(_ data: Data?, now: UInt64 = 10, effects: ResultEffects = Resul
         _ = authority.apply(AttemptEvent(atNanoseconds: 90_000_000_000, action: .tick))
         #expect(ResultCompletenessPolicy.evaluate(request()).verdict == .unableToVerify)
     }
+    /// B-03 / D-05: Control restarts mid-gate; the success it kept from the earlier epoch still counts.
+    private func restartedGate() throws -> (request: ResultGateRequest, interrupted: AttemptIdentity) {
+        let base = try corpus().cases[0], owner = base.receipts[0].owner
+        let before = base.run.controller
+        let after = ControllerIdentity(machine: before.machine, instanceID: before.instanceID, epoch: before.epoch + 1)
+        let oldRun = base.run, newRun = RunIdentity(controller: after, runID: base.run.runID)
+        let kept = AttemptIdentity(run: oldRun, partitionID: "units-1", generation: 1)
+        let interrupted = AttemptIdentity(run: oldRun, partitionID: "residual-debug", generation: 1)
+        let retried = AttemptIdentity(run: newRun, partitionID: "residual-debug", generation: 2)
+        let fresh = AttemptIdentity(run: newRun, partitionID: "units-release", generation: 1)
+        var authority = try AttemptAuthority(controller: before)
+        func apply(_ action: AttemptAction) -> AttemptRejection? {
+            authority.apply(AttemptEvent(atNanoseconds: 0, action: action)).rejection
+        }
+        func run(_ id: AttemptIdentity) {
+            #expect(apply(.assign(AttemptAssignment(identity: id, owner: owner))) == nil)
+            #expect(apply(.start(id)) == nil)
+            #expect(apply(.complete(id, .succeeded)) == nil)
+            #expect(apply(.cleanupConfirmed(id, owner)) == nil)
+        }
+        #expect(apply(.heartbeat(owner.machine)) == nil)
+        run(kept)
+        #expect(apply(.assign(AttemptAssignment(identity: interrupted, owner: owner))) == nil)
+        #expect(apply(.start(interrupted)) == nil)
+        #expect(apply(.controllerChanged(after)) == nil)
+        // Fencing is unchanged: the interrupted attempt's delayed success is refused,
+        // and the kept success cannot be re-assigned in the new epoch.
+        #expect(apply(.complete(interrupted, .succeeded)) == .wrongController)
+        #expect(apply(.cleanupConfirmed(interrupted, owner)) == nil)
+        #expect(apply(.assign(AttemptAssignment(identity: AttemptIdentity(run: newRun, partitionID: "units-1",
+            generation: 2), owner: owner))) == .retryNotAllowed)
+        run(retried); run(fresh)
+        let current = [kept, retried, fresh]
+        let required = zip(base.required, current).map { item, id in
+            RequiredResultPartition(manifest: item.manifest, manifestDigest: item.manifestDigest,
+                currentAttempt: id, expectedTests: item.expectedTests)
+        }
+        let receipts = zip(base.receipts, current).map { r, id in
+            ResultReceipt(attempt: id, owner: r.owner, manifestDigest: r.manifestDigest, candidateTree: r.candidateTree,
+                plan: r.plan, configuration: r.configuration, environment: r.environment,
+                bundlePaths: r.bundlePaths, tests: r.tests)
+        }
+        return (ResultGateRequest(run: newRun, candidateTree: base.candidateTree, plan: base.plan,
+            required: required, authority: authority.snapshot, receipts: receipts), interrupted)
+    }
+    @Test func keptSuccessFromAnEarlierEpochOfTheSameMachineAndRunCompletesTheGate() throws {
+        let (request, _) = try restartedGate()
+        let result = ResultCompletenessPolicy.evaluate(request)
+        #expect(result.verdict == .passed, "\(result.diagnostics)")
+        #expect(result.executedTests == 5)
+        #expect(!result.authorizesWholeRunProof && !result.authorizesRemoteLanding)
+    }
+    @Test func keptResultsFromAnotherMachineInstanceRunOrLaterEpochAreRefused() throws {
+        let (request, _) = try restartedGate()
+        let probes: [(String, Any)] = [
+            ("required.0.currentAttempt.run.controller.machine.installationID", UUID().uuidString),
+            ("required.0.currentAttempt.run.controller.instanceID", UUID().uuidString),
+            ("required.0.currentAttempt.run.runID", UUID().uuidString),
+            ("required.0.currentAttempt.run.controller.epoch", Int(request.run.controller.epoch) + 1)
+        ]
+        for (path, value) in probes {
+            let receipt = "receipts.0.attempt" + path.dropFirst("required.0.currentAttempt".count)
+            let result = try assess(request, [(path, value), (receipt, value)])
+            #expect(result.verdict == .unableToVerify, "\(path)")
+            #expect(result.diagnostics.contains { $0.issue == .invalidRequirements && $0.partitionID == "units-1" },
+                "\(path)")
+        }
+    }
+    @Test func supersededOrFencedAttemptsFromAnEarlierEpochAreRefused() throws {
+        let (request, interrupted) = try restartedGate()
+        let encoder = JSONEncoder()
+        // The attempt cut off by the restart cannot be named as the partition's current result.
+        let named = try assess(request, [
+            ("required.1.currentAttempt", try JSONSerialization.jsonObject(with: encoder.encode(interrupted))),
+            ("receipts.1.attempt", try JSONSerialization.jsonObject(with: encoder.encode(interrupted)))])
+        #expect(named.verdict == .unableToVerify)
+        #expect(named.diagnostics.contains { $0.issue == .unauthorizedAttempt && $0.partitionID == "residual-debug" })
+        // A later epoch's attempt for the kept partition supersedes it, whatever its generation.
+        let records = try JSONSerialization.jsonObject(with: encoder.encode(request.authority.attempts)) as! [[String: Any]]
+        let later = replacing(records[0], ["assignment", "identity", "run", "controller", "epoch"][...],
+            Int(request.run.controller.epoch)) as! [String: Any]
+        let superseded = try assess(request, [("authority.attempts", records + [later])])
+        #expect(superseded.verdict == .unableToVerify)
+        #expect(superseded.diagnostics.contains { $0.issue == .unauthorizedAttempt && $0.partitionID == "units-1" })
+        // A receipt for the kept partition that names the new epoch is stale.
+        let stale = try assess(request, [("receipts.0.attempt.run.controller.epoch", Int(request.run.controller.epoch))])
+        #expect(stale.diagnostics.contains { $0.issue == .staleAttempt && $0.partitionID == "units-1" })
+    }
     @Test func duplicateAndNewerAuthorityAndInvalidSelectionRefusePass() throws {
         let base = try corpus().cases[0]
         let records = try JSONSerialization.jsonObject(with: JSONEncoder().encode(base.authority.attempts)) as! [[String: Any]]
