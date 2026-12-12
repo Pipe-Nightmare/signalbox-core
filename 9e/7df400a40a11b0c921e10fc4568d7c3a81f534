@@ -1,0 +1,29 @@
+LANES.md
+  s_cc237b279a3929::t_b9ff84499e2c52 31
+docs/ARCHITECTURE.md
+  s_cc237b279a3929::t_b9ff84499e2c52 369-372
+docs/CONTRACT-COMPATIBILITY.md
+  s_cc237b279a3929::t_b9ff84499e2c52 104-116
+docs/FIXTURE-COMMAND.md
+  s_cc237b279a3929::t_b9ff84499e2c52 272-276
+Tests/SignalboxCoreTests/ResultCompletenessTests.swift
+  s_cc237b279a3929::t_b9ff84499e2c52 191-278
+Sources/SignalboxCore/Completeness.swift
+  s_cc237b279a3929::t_b9ff84499e2c52 44-51,61,105,109-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9e7df400a40a11b0c921e10fc4568d7c3a81f534",
+  "prompts": {},
+  "sessions": {
+    "s_cc237b279a3929": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "fix/b-03-kept-results-across-epochs",
+        "model": "claude-opus-4-1"
+      },
+      "human_author": "engine-turning <11393323+engine-turning@users.noreply.github.com>"
+    }
+  }
+}
