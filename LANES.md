@@ -1,5 +1,7 @@
 # Signalbox Core — implementation lanes
 
+[Lane records](docs/lanes/) define ownership alongside the shared rules below. Readiness lists here record the state at the layout change. For current work, read the live slice and issue records.
+
 Every v1.0.0 roadmap promise has its full construction slice set. These lanes assign
 responsibility for those slices; they do not change scope, dependencies or acceptance.
 S-01..S-08 have landed, so every core lane's construction is complete and no slice or
@@ -15,11 +17,11 @@ landed. The table keeps each lane's exclusive paths so future items can be assig
 
 | Lane | Slices in order | Exclusive source and test ownership | Entry and handoff |
 |---|---|---|---|
-| CORE-FOUNDATION | S-01, S-02 | `Package.swift`, `Sources/SignalboxCore/FixtureContracts.swift`, `Sources/SignalboxCore/Identity.swift`, `Sources/SignalboxCore/Snapshot.swift`; `Tests/SignalboxCoreTests/FixtureTests.swift`, `Tests/SignalboxCoreTests/IdentitySnapshotTests.swift`; `test/run.sh` | S-01 starts without a prerequisite. Land S-01's seams before S-02; land S-02's identities/snapshots before CORE-PROTOCOL. |
-| CORE-PROTOCOL | S-03, S-04 | `Sources/SignalboxCore/Protocol.swift`, `Sources/SignalboxCore/Trust.swift`, `Sources/SignalboxCore/Capabilities.swift`, `Sources/SignalboxCore/ArtifactManifest.swift`, `Sources/SignalboxCore/Eligibility.swift`; `Tests/SignalboxCoreTests/ProtocolTrustTests.swift`, `Tests/SignalboxCoreTests/ArtifactEligibilityTests.swift` | Requires landed S-02. Land S-03's operations/capabilities before S-04; land S-04's manifests before CORE-AUTHORITY. |
-| CORE-AUTHORITY | S-05, S-06 | `Sources/SignalboxCore/AttemptState.swift`, `Sources/SignalboxCore/Authority.swift`, `Sources/SignalboxCore/ResultReceipt.swift`, `Sources/SignalboxCore/Completeness.swift`; `Tests/SignalboxCoreTests/AttemptStateTests.swift`, `Tests/SignalboxCoreTests/ResultCompletenessTests.swift` | Requires landed S-04. Land S-05's fencing before S-06; land S-06's evidence contract before CORE-PRESENTATION. |
-| CORE-PRESENTATION | S-07 | `Sources/SignalboxCore/Presentation.swift`; `Tests/SignalboxCoreTests/PresentationTests.swift` | Requires landed S-06. Hand off semantic projections and golden transcript changes at landed S-07. |
-| CORE-COMPATIBILITY | S-08 | `Tests/SignalboxCoreTests/Fixtures/ContractV1/`, `Tests/SignalboxCoreTests/CompatibilityTests.swift`; `docs/CONTRACT-COMPATIBILITY.md` | Requires landed S-03/S-04/S-05/S-06/S-07. Freeze the versioned corpus for pinned native consumers; actual consumer acceptance remains pending evidence. |
+| [CORE-FOUNDATION](docs/lanes/CORE-FOUNDATION.md) | — | — | — |
+| [CORE-PROTOCOL](docs/lanes/CORE-PROTOCOL.md) | — | — | — |
+| [CORE-AUTHORITY](docs/lanes/CORE-AUTHORITY.md) | — | — | — |
+| [CORE-PRESENTATION](docs/lanes/CORE-PRESENTATION.md) | — | — | — |
+| [CORE-COMPATIBILITY](docs/lanes/CORE-COMPATIBILITY.md) | — | — | — |
 
 The definitive file ownership for each slice remains its unchanged **Owns** brief.
 Cross-lane imports consume landed versions. A later lane does not edit an earlier lane's
@@ -48,12 +50,7 @@ serial: one such item active at a time, with a scoped handoff for any other lane
   owns the committed `Fixtures/ContractV1/` corpus in S-08. Thereafter treat corpus inputs and
   expected outputs as versioned contracts. Changes need one owner, compatibility review and
   downstream revision updates, never an unreviewed golden-file refresh to hide a failure.
-- **Tracker exception and package API:** tracker files are not frozen against required
-  completion bookkeeping. The current slice owner may update its own SLICES completion row,
-  archive its brief and reconcile its existing ROADMAP/ROADMAP-LINKS records in the same
-  change; preserve every other row and mapping. Serialize these shared tracker edits rather
-  than grant concurrent whole-file ownership. Source, manifest and fixture freezes above
-  still apply. Public contracts freeze at each verified landing; consumers name exact revisions.
+- **Tracker records:** Workers update their own item records. Shared package API changes follow the existing ownership and freeze rules.
 
 At every handoff, record completed slice, exact core commit, touched public declarations,
 fixture version, checks actually run and remaining acceptance. The next worker checks current

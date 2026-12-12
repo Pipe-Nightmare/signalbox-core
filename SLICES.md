@@ -1,5 +1,7 @@
 # Signalbox Core — Slices
 
+The version directories below hold the live queue. Links under **Moved briefs** preserve existing references.
+
 These eight slices build v1.0.0 shared verification contracts. The stream ends in
 an observable, fixture-backed Swift package and committed compatibility corpus, not a
 native application or enabled remote fleet. [SPEC.md](SPEC.md) wins. S-01 establishes
@@ -67,22 +69,19 @@ briefs; `git grep -n 'S-NN' -- SLICES.md docs/slices/` finds a brief in either.
 
 ## v1.0.0 — Shared verification contracts
 
+[Slice records](docs/slices/v1.0.0/). Each slice carries its status, lane and dependencies.
+
 Read [LANES.md](LANES.md) before claiming a slice. The Lane column assigns path ownership;
 `Depends on` still determines readiness. Core's current dependency chain is serial, so
 only one core slice may be active; lane names do not create parallel eligibility.
 
 | ID | Slice | Done when | Depends on | Landed | Lane |
 |---|---|---|---|---|---|
-| ~~S-01~~ | ~~One fixture produces a truthful transcript~~ | A deterministic fixture command emits one Studio job or an explicit empty/unreadable state | — | 2026-12-06 | CORE-FOUNDATION |
-| ~~S-02~~ | ~~A source identifies its exact job~~ | Reused PIDs and slice IDs remain distinct across machines while stale snapshots retain their last values | S-01 | 2026-12-06 | CORE-FOUNDATION |
-| ~~S-03~~ | ~~Only declared operations decode~~ | The fixture transcript accepts a paired supported message and explains each rejected peer/version/frame | S-02 | 2026-12-06 | CORE-PROTOCOL |
-| ~~S-04~~ | ~~An artifact names one eligible product~~ | A manifest fixture yields eligible or a concrete path/hash/environment rejection for its selected partition | S-03 | 2026-12-06 | CORE-PROTOCOL |
-| ~~S-05~~ | ~~An old attempt loses authority~~ | A replay fences an expired generation and rejects its late success without freeing uncertain claims | S-04 | 2026-12-06 | CORE-AUTHORITY |
-| ~~S-06~~ | ~~Incomplete results cannot satisfy a gate~~ | A receipt replay reports passed, failed or unable to verify from exact current required coverage | S-05 | 2026-12-06 | CORE-AUTHORITY |
-| ~~S-07~~ | ~~One gate has truthful resource rows~~ | A projection transcript counts one parent gate while preserving separate queues, claims and source uncertainty | S-06 | 2026-12-06 | CORE-PRESENTATION |
-| ~~S-08~~ | ~~Consumers share one versioned corpus~~ | The compatibility transcript names the contract version and rejects incompatible corpus revisions | S-03, S-04, S-05, S-06, S-07 | 2026-12-06 | CORE-COMPATIBILITY |
+<!-- tracker-records: docs/slices/v1.0.0/S-*.md rows -->
 
 ## Parked
 
 No parked slices. Remote simulator UI is phase-two product work in the consumer/integration
 owners, admitted only after actual unit-path acceptance; it is not hidden core construction.
+
+## Moved briefs

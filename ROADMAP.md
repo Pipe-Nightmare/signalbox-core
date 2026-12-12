@@ -9,6 +9,8 @@ roadmap:
 
 # Signalbox Core — Roadmap
 
+Progress below records the state at the tracker layout change. Run the canonical roadmap check with `--render` for current progress.
+
 All eight shared-contract construction slices are complete, including the versioned
 corpus; all product acceptance remains pending. No date is committed. This milestone builds
 the shared package's observable contract path; it neither releases apps nor enables remote
