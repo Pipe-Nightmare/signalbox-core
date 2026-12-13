@@ -71,7 +71,7 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
         let extensions: [ControlOperation.Kind] = [
             .readinessContext, .readinessSnapshot, .admissionRequest, .admissionResponse,
             .presentController, .renewAttempt, .invalidateAttempt,
-            .productOffer, .productAcknowledgement
+            .productOffer, .productAcknowledgement, .unitOrder
         ]
         #expect(operations.map(\.kind) + extensions == ControlOperation.Kind.allCases)
         for operation in operations {

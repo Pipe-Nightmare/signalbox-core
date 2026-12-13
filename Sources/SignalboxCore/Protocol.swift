@@ -41,11 +41,12 @@ public enum ControlOperation: Codable, Sendable, Equatable {
     case invalidateAttempt(AttemptIdentity)
     case productOffer(ProductOffer)
     case productAcknowledgement(ProductAcknowledgement)
+    case unitOrder(UnitOrder)
 
     public enum Kind: String, Codable, Sendable, CaseIterable {
         case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot, admissionRequest, admissionResponse
         case presentController, renewAttempt, invalidateAttempt
-        case productOffer, productAcknowledgement
+        case productOffer, productAcknowledgement, unitOrder
     }
     public var kind: Kind {
         switch self {
@@ -65,6 +66,7 @@ public enum ControlOperation: Codable, Sendable, Equatable {
         case .invalidateAttempt: .invalidateAttempt
         case .productOffer: .productOffer
         case .productAcknowledgement: .productAcknowledgement
+        case .unitOrder: .unitOrder
         }
     }
 }
@@ -137,6 +139,9 @@ public enum ControlFrameCodec {
         case .admissionResponse(let response):
             guard frame.version.minor >= 2 else { throw FrameRejection.unsupportedMinor }
             try response.validate()
+        case .unitOrder(let order):
+            guard frame.version.minor >= 5 else { throw FrameRejection.unsupportedMinor }
+            try order.validate()
         case .productOffer(let offer):
             guard frame.version.minor >= 4 else { throw FrameRejection.unsupportedMinor }
             try offer.validate()
@@ -168,6 +173,7 @@ public enum ControlFrameCodec {
         case .cancelAttempt(let attempt): controller = attempt.run.controller
         case .admissionRequest(let request): controller = request.binding.attempt.run.controller
         case .presentController(let identity): controller = identity
+        case .unitOrder(let order): controller = order.binding.attempt.run.controller
         case .productOffer(let offer): controller = offer.session.controller
         case .productAcknowledgement(let reply): controller = reply.session.controller
         case .renewAttempt(let attempt, _), .invalidateAttempt(let attempt): controller = attempt.run.controller

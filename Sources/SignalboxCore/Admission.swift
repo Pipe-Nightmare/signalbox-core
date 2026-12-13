@@ -9,7 +9,7 @@ public struct AdmissionBinding: Codable, Sendable, Equatable {
     public init(attempt: AttemptIdentity, backendAttemptID: UUID, resource: ResourceIdentity) {
         self.attempt = attempt; self.backendAttemptID = backendAttemptID; self.resource = resource
     }
-    fileprivate var isValid: Bool {
+    var isValid: Bool {
         admissionText(attempt.partitionID, limit: 256) && resource.poolKind == "simulator" &&
             UUID(uuidString: resource.localResourceID)?.uuidString == resource.localResourceID
     }
