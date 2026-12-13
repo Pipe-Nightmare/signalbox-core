@@ -78,6 +78,16 @@ only one core slice may be active; lane names do not create parallel eligibility
 |---|---|---|---|---|---|
 <!-- tracker-records: docs/slices/v1.0.0/S-*.md rows -->
 
+## v1.1.0 — Verification observations
+
+[Slice records](docs/slices/v1.1.0/) follow the paired exchanges. One lane at a time
+extends the frozen package, then hands off the [consumer vectors](docs/INTEGRATION.md#verification-observations).
+A printed example proves package behaviour only.
+
+| ID | Slice | Done when | Depends on | Landed | Lane |
+|---|---|---|---|---|---|
+<!-- tracker-records: docs/slices/v1.1.0/S-*.md rows -->
+
 ## Parked
 
 No parked slices. Remote simulator UI is phase-two product work in the consumer/integration

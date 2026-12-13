@@ -31,6 +31,25 @@ The [protocol lane](docs/lanes/CORE-PROTOCOL.md) owns all four extensions. Contr
 construction lands before consumer implementations. Consumer builds and real-machine
 acceptance are evidence requirements, not backward construction edges into Core.
 
+## v1.1.0 — Verification observations
+
+A waiting job can look stuck when all we know is that its worker is connected.
+Expose what changed, how recently it was observed and which evidence is still missing.
+
+| Feature | Notes | Progress |
+|---|---|---|
+| Advisory capacity by source | A resource shows its last observation, age, eligibility and blockers even when current availability is unknown. | F-07: 0/1 slices; open: S-13; acceptance: not-required |
+| Ordered partition progress | Each attempt distinguishes a new phase or completed test from mere contact, replay and missing updates. | F-08: 0/1 slices; open: S-14; acceptance: not-required |
+| Whole-gate evidence projection | Required and executed work sit beside the reported Studio outcome for the exact candidate and destination. | F-09: 0/1 slices; open: S-15; acceptance: not-required |
+| Observation compatibility corpus | Both consumers can replay the same versioned examples of current, older and invalid reports. | F-10: 0/1 slices; open: S-16; acceptance: not-required |
+
+After S-12, [the observation handoff](docs/INTEGRATION.md#verification-observations)
+takes S-13 through S-16 from one resource to one complete replay. Worker S-40 through
+S-42 supply live facts and Control v1.2.0 (from S-99) assembles the Studio view.
+Both pin a landed Core revision and check the corpus before integration. Core needs
+neither native app to replay fixtures. Observation is optional and cannot reserve
+capacity, interrupt a wait, skip a check or certify a run.
+
 ## Deliberately not doing
 
 Native UI/services, network connections, key storage, collectors, leases, execution,

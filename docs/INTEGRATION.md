@@ -10,7 +10,7 @@ the umbrella cut and these component plans as duplicate construction queues.
 
 | Owner | Primary checkout | Remote and plan |
 |---|---|---|
-| Core | `~/Projects/Signalbox/signalbox-core` | [remote](https://github.com/Pipe-Nightmare/signalbox-core), [S-01..S-12](../SLICES.md) |
+| Core | `~/Projects/Signalbox/signalbox-core` | [remote](https://github.com/Pipe-Nightmare/signalbox-core), [S-01..S-16](../SLICES.md) |
 | Control | `~/Projects/Signalbox/signalbox-control` | [remote](https://github.com/Pipe-Nightmare/signalbox-control), [local slices](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/SLICES.md) |
 | Worker | `~/Projects/Signalbox/signalbox-worker` | [remote](https://github.com/Pipe-Nightmare/signalbox-worker), [local slices](https://github.com/Pipe-Nightmare/signalbox-worker/blob/master/SLICES.md) |
 | Shared scripts | `~/.claude` (`claude-config`) | Existing `scripts/verify-app.sh`, leases and UI gates; proposed `scripts/verification-fleet.py` and `scripts/verification_fleet/` |
@@ -60,6 +60,26 @@ The Studio tooling owner supplies the actual prepared product, relocation proof 
 verifier intake. Only the native owners can prove live delivery and recovery.
 Core fixtures grant no pilot authorization.
 
+## Verification observations
+
+Core v1.1.0 follows the paired messages. Each owner can rehearse its side with synthetic
+inputs before connecting machines. Worker v1.1.0 and Control v1.2.0 (from S-99) import
+the landed types and record the exact dependency commit, negotiated protocol support,
+corpus revision and actual replay result. Require a pin containing S-16 and matching
+expected outputs before integrating the live path. Verify both pins against fetched
+Core master. A plan commit, fixture authorship hash or version label cannot prove that.
+
+| Core input | Worker producer | Control consumer |
+|---|---|---|
+| S-13 source age and eligibility | S-40 readiness for the requested environment | Keep local resources distinct from aged paired advice |
+| S-14 ordered progress | S-41 updates for an admitted order | Separate worker contact, phase changes and real progress |
+| S-15 exact coverage and reported outcome | S-42 terminal partition evidence via S-12 | Join Studio requirements and verifier result, retain missing evidence |
+| S-16 compatibility examples | Replay send, restart and older-peer cases | Replay receive, recovery and incomplete-gate cases |
+
+The existing local verifier runs without observers. Missing optional reports lower
+what can be shown. They never change admission, authorize a retry or replace results.
+Real paired recovery and native checks remain separate in each consumer.
+
 ## Historical umbrella allocation
 
 These are prospective integration responsibilities, not completion claims. IDs are qualified
@@ -90,7 +110,7 @@ than inventing nonexistent consumer rows. Every row is pending.
 
 1. Land the relevant compatible core contracts first. Core's construction graph has only
    local dependencies: S-01 → S-02 → S-03 → S-04 → S-05 → S-06 → S-07, then S-08 corpus,
-   followed by S-09 → S-10 → S-11 → S-12.
+   followed by S-09 → S-10 → S-11 → S-12, then S-13 → S-14 → S-15 → S-16.
 2. Implement native fixture/local skeletons against exact committed contract revisions.
    Existing script read-only adapter changes land before live observation consumers.
 3. Pair the real services; prove one laptop slot and exact artifact validation before
