@@ -36,9 +36,13 @@ public enum ControlOperation: Codable, Sendable, Equatable {
     case readinessSnapshot(ReadinessSnapshot)
     case admissionRequest(AdmissionRequest)
     case admissionResponse(AdmissionResponse)
+    case presentController(ControllerIdentity)
+    case renewAttempt(AttemptIdentity, sequence: UInt64)
+    case invalidateAttempt(AttemptIdentity)
 
     public enum Kind: String, Codable, Sendable, CaseIterable {
         case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot, admissionRequest, admissionResponse
+        case presentController, renewAttempt, invalidateAttempt
     }
     public var kind: Kind {
         switch self {
@@ -53,6 +57,9 @@ public enum ControlOperation: Codable, Sendable, Equatable {
         case .readinessSnapshot: .readinessSnapshot
         case .admissionRequest: .admissionRequest
         case .admissionResponse: .admissionResponse
+        case .presentController: .presentController
+        case .renewAttempt: .renewAttempt
+        case .invalidateAttempt: .invalidateAttempt
         }
     }
 }
@@ -125,6 +132,14 @@ public enum ControlFrameCodec {
         case .admissionResponse(let response):
             guard frame.version.minor >= 2 else { throw FrameRejection.unsupportedMinor }
             try response.validate()
+        case .presentController, .renewAttempt, .invalidateAttempt:
+            guard frame.version.minor >= 3 else { throw FrameRejection.unsupportedMinor }
+            if case .renewAttempt(_, sequence: 0) = frame.operation { throw FrameRejection.malformed }
+            switch frame.operation {
+            case .renewAttempt(let attempt, _), .invalidateAttempt(let attempt):
+                guard attempt.generation > 0, !attempt.partitionID.isEmpty else { throw FrameRejection.malformed }
+            default: break
+            }
         default: break
         }
         if case .readinessSnapshot(let snapshot) = frame.operation,
@@ -142,6 +157,8 @@ public enum ControlFrameCodec {
         case .executePartition(let command): controller = command.attempt.run.controller
         case .cancelAttempt(let attempt): controller = attempt.run.controller
         case .admissionRequest(let request): controller = request.binding.attempt.run.controller
+        case .presentController(let identity): controller = identity
+        case .renewAttempt(let attempt, _), .invalidateAttempt(let attempt): controller = attempt.run.controller
         default: controller = nil
         }
         if let controller, controller != peer.identity { throw TrustRejection.controllerMismatch }
