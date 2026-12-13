@@ -4,16 +4,16 @@
 
 Every v1.0.0 roadmap promise has its full construction slice set. These lanes assign
 responsibility for those slices; they do not change scope, dependencies or acceptance.
-S-01..S-08 have landed, so every core lane's construction is complete and no slice or
-issue is pending. All native acceptance remains pending. Before starting new work, read
+S-01 through S-08 have landed. The paired exchanges share the same codec.
+Before starting new work, read
 its brief in [SLICES.md](SLICES.md) or its row in [ISSUES.md](ISSUES.md), then its
 [feature mapping](ROADMAP-LINKS.md).
 
 ## Lane ownership
 
-One assigned worker owns each active lane in its own worktree. The v1.0.0 core graph was
-serial, S-01 → S-02 → S-03 → S-04 → S-05 → S-06 → S-07 → S-08, and every lane in it has
-landed. The table keeps each lane's exclusive paths so future items can be assigned.
+One assigned worker owns each active lane in its own worktree. After S-08,
+CORE-PROTOCOL takes S-09 → S-10 → S-11 → S-12 serially. Each uses the preceding
+landed protocol revision. Follow the [consumer handoffs](docs/INTEGRATION.md#paired-exchanges).
 
 | Lane | Slices in order | Exclusive source and test ownership | Entry and handoff |
 |---|---|---|---|
@@ -30,11 +30,9 @@ commit, finish that change serially, then resume. Never use another worker's bra
 
 ## Future items
 
-Pending items: none. A new issue (`B-NN`/`H-NN`) or slice carries one explicit lane: the
-lane that owns, in the table above, the paths its fix touches. An issue writes it as a
-leading `Lane <NAME>.` in its evidence cell; a slice uses its Lane column. List each pending
-item under its lane here, replacing "none". Core contracts and shared fixture edits stay
-serial: one such item active at a time, with a scoped handoff for any other lane's paths.
+Assign each new slice to its source owner in the Lane column. Start an issue’s evidence
+cell with `Lane <NAME>.` Read current membership and readiness from item records.
+Keep shared contract and fixture edits serial.
 
 ## Shared paths and freeze points
 
@@ -59,19 +57,8 @@ gate merely because ownership changed. Use the repo's existing verification and 
 
 ## Complete roadmap coverage
 
-| Feature | Complete local construction set | Unsliced construction | Acceptance |
-|---|---|---|---|
-| F-01 — Observable shared contracts | S-01, S-02, S-07 | none | pending actual native/source correlation |
-| F-02 — Trusted versioned operations | S-03, S-08 | none | pending signed paired-host rejection checks |
-| F-03 — Exact artifact eligibility | S-04, S-08 | none | pending real product/environment evidence |
-| F-04 — Fenced attempt authority | S-05, S-08 | none | pending actual failure/restart/reassignment |
-| F-05 — Complete whole-gate evidence | S-06, S-08 | none | pending real mixed gate and failure cases |
-| F-06 — Compatible native consumers | S-08 | none | pending both native gates at the pinned core revision |
-
-All six mappings have `remaining: []`; every core slice belongs to a feature and exactly
-one lane. Empty remaining construction is a statement about the plan, not completion.
-Actual consumer builds and two-host acceptance never become backward construction edges
-into Core; they stay separately pending in ROADMAP-LINKS. No release/upload slice is added.
+The [feature records](docs/features/) list all required slices. Native builds and live
+two-host checks stay with the consumers. Neither is a prerequisite for pure Core work.
 
 ## System coordination
 

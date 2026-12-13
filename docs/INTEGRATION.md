@@ -10,7 +10,7 @@ the umbrella cut and these component plans as duplicate construction queues.
 
 | Owner | Primary checkout | Remote and plan |
 |---|---|---|
-| Core | `~/Projects/Signalbox/signalbox-core` | [remote](https://github.com/Pipe-Nightmare/signalbox-core), [S-01..S-08](../SLICES.md) |
+| Core | `~/Projects/Signalbox/signalbox-core` | [remote](https://github.com/Pipe-Nightmare/signalbox-core), [S-01..S-12](../SLICES.md) |
 | Control | `~/Projects/Signalbox/signalbox-control` | [remote](https://github.com/Pipe-Nightmare/signalbox-control), [local slices](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/SLICES.md) |
 | Worker | `~/Projects/Signalbox/signalbox-worker` | [remote](https://github.com/Pipe-Nightmare/signalbox-worker), [local slices](https://github.com/Pipe-Nightmare/signalbox-worker/blob/master/SLICES.md) |
 | Shared scripts | `~/.claude` (`claude-config`) | Existing `scripts/verify-app.sh`, leases and UI gates; proposed `scripts/verification-fleet.py` and `scripts/verification_fleet/` |
@@ -23,7 +23,7 @@ Control or Worker lane IDs. Lanes do not relax dependencies or enable duplicate 
 
 | Repository | Lane plan | Semantic ownership and contention boundary |
 |---|---|---|
-| Core | [LANES.md](../LANES.md) | Shared package skeleton, identity/protocol/trust, manifests, authority/results, projections and versioned fixtures. S-01..S-08 remain serial because of their graph and shared fixture command. |
+| Core | [LANES.md](../LANES.md) | Shared package skeleton, identity/protocol/trust, manifests, authority/results, projections and versioned fixtures. S-01 through S-12 run serially across shared contracts and fixtures. |
 | Control | [LANES.md](https://github.com/Pipe-Nightmare/signalbox-control/blob/master/LANES.md) | Studio native app/service, read-only overview, pairing/coordination, durable jobs and aggregate-verifier integration. Its lanes consume exact landed core contracts. |
 | Worker | [LANES.md](https://github.com/Pipe-Nightmare/signalbox-worker/blob/master/LANES.md) | Menu app/service, global one-slot admission, artifact cache/execution, recovery and native lifecycle. Its lanes consume exact landed core contracts. |
 | Shared integration | Existing `claude-config` integration owner, not a fourth new repository | One writer at a time for `scripts/verification-fleet.py`, `scripts/verification_fleet/`, `scripts/verify-app.sh`, shared lease and UI-gate integration. Reserve exact files before either native lane edits them. Queue-specific source stays with its existing repo owner. |
@@ -41,6 +41,24 @@ then native lifecycle/live/visual acceptance completes in the owning plans. Actu
 compatibility remains separate acceptance, so it introduces no cycle into core construction.
 Shared-script and pilot integration still land serially. Existing UI/device gates and build
 leases remain exclusive even when repository path ownership permits parallel editing.
+
+## Paired exchanges
+
+The existing [readiness](READINESS-CONTRACT.md) and [admission](ADMISSION-CONTRACT.md)
+messages stop short of ordering work. Each row below hands pure values and test vectors
+to both native owners. Pin the landed revision and check exhaustive switches in both apps
+before exercising the exchange. Neither consumer has to wait for the other to test vectors.
+
+| Core prerequisite | Control | Worker |
+|---|---|---|
+| S-09 paired authority | S-93 paired session and S-94 renewals and invalidations | S-33 supervisor |
+| S-10 product transfer | S-93 sender | S-34 receiver and cache |
+| S-11 unit order | S-94 journaled dispatch | S-35 executor |
+| S-12 receipt and evidence | S-95 collection before S-96 verifier handoff and S-97 recovery | S-36 upload |
+
+The Studio tooling owner supplies the actual prepared product, relocation proof and
+verifier intake. Only the native owners can prove live delivery and recovery.
+Core fixtures grant no pilot authorization.
 
 ## Historical umbrella allocation
 
@@ -71,7 +89,8 @@ than inventing nonexistent consumer rows. Every row is pending.
 ## Acyclic construction and acceptance
 
 1. Land the relevant compatible core contracts first. Core's construction graph has only
-   local dependencies: S-01 → S-02 → S-03 → S-04 → S-05 → S-06 → S-07, then S-08 corpus.
+   local dependencies: S-01 → S-02 → S-03 → S-04 → S-05 → S-06 → S-07, then S-08 corpus,
+   followed by S-09 → S-10 → S-11 → S-12.
 2. Implement native fixture/local skeletons against exact committed contract revisions.
    Existing script read-only adapter changes land before live observation consumers.
 3. Pair the real services; prove one laptop slot and exact artifact validation before
