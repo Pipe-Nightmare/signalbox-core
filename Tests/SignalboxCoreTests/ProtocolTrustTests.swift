@@ -67,7 +67,12 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
             .requestSnapshot(SourceIdentity(machine: controllerMachine, localSourceID: "leases")),
             .executePartition(PartitionCommand(attempt: attempt, artifactID: "sha256:already-built")),
             .cancelAttempt(attempt), .pause, .drain]
-        #expect(operations.map(\.kind) == ControlOperation.Kind.allCases.filter { $0 != .readinessContext && $0 != .readinessSnapshot && $0 != .admissionRequest && $0 != .admissionResponse })
+        // Each newer minor has its own wire vectors and minimum-version checks.
+        let extensions: [ControlOperation.Kind] = [
+            .readinessContext, .readinessSnapshot, .admissionRequest, .admissionResponse,
+            .presentController, .renewAttempt, .invalidateAttempt
+        ]
+        #expect(operations.map(\.kind) + extensions == ControlOperation.Kind.allCases)
         for operation in operations {
             let input = frame(operation)
             let encoded = try ControlFrameCodec.encode(input)
