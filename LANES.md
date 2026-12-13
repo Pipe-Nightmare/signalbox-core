@@ -28,6 +28,15 @@ Cross-lane imports consume landed versions. A later lane does not edit an earlie
 files silently: record a scoped handoff with the exact paths, owning worker and prerequisite
 commit, finish that change serially, then resume. Never use another worker's branch or stash.
 
+## Verification observations
+
+Keep one Core writer through the [handoff](docs/INTEGRATION.md#verification-observations).
+Each step consumes the previous landed public types and redacted examples. Keep the
+shared command and versioned corpus frozen until the compatibility lane takes them.
+Worker S-40 through S-42 and Control v1.2.0 from S-99 may independently replay
+the same pinned S-16 revision before testing live delivery. No native prerequisite
+holds Core open.
+
 ## Future items
 
 Assign each new slice to its source owner in the Lane column. Start an issue’s evidence

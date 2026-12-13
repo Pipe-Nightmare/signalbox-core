@@ -18,3 +18,10 @@ After S-08, one writer extends `Sources/SignalboxCore/Protocol.swift` and
 policies unchanged. Preserve the compatibility corpus and existing operation encodings.
 Hand off the minimum protocol version, redacted vectors and exact landed revision
 [after each exchange](../INTEGRATION.md#paired-exchanges).
+
+## Verification observations
+
+After S-13, take S-14’s `Sources/SignalboxCore/PartitionProgress.swift`,
+`Tests/SignalboxCoreTests/PartitionProgressTests.swift` and the same exclusive
+codec and operation inventory paths as the paired exchanges. Freeze the minimum
+negotiated minor and gap recovery vectors before CORE-PRESENTATION takes S-15.

@@ -3,7 +3,8 @@
 Stable features map to the complete local construction set. S-01 through S-08 are
 complete. S-09 through S-12 extend trusted operations and the corresponding artifact,
 authority and evidence contracts. The existing consumer acceptance records the original
-pinned revision only. Each new revision needs its own consumer checks.
+pinned revision only. F-07 through F-10 cover the v1.1.0 observation contracts
+and replay examples in S-13 through S-16. Each new revision needs its own consumer checks.
 
 ```json
 {
