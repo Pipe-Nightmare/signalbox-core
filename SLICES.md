@@ -2,11 +2,10 @@
 
 The version directories below hold the live queue. Links under **Moved briefs** preserve existing references.
 
-These eight slices build v1.0.0 shared verification contracts. The stream ends in
-an observable, fixture-backed Swift package and committed compatibility corpus, not a
-native application or enabled remote fleet. [SPEC.md](SPEC.md) wins. S-01 establishes
-the package, tests, command and injection seams; uncompleted slice paths remain planned.
-Real consumer and product acceptance remain pending in [ROADMAP-LINKS.md](ROADMAP-LINKS.md).
+S-01 through S-08 built the v1.0.0 shared contracts and compatibility corpus.
+S-09 through S-12 extend the messages exchanged by the paired services, ending in
+a replayable evidence transfer. [SPEC.md](SPEC.md) wins. Native effects and live
+acceptance stay with the consumers listed in [the integration map](docs/INTEGRATION.md).
 There is no cost report/whole-scene benchmark and no per-slice timing obligation.
 
 ---

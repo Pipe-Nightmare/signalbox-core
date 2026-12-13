@@ -1,10 +1,9 @@
 # Signalbox Core — Roadmap links
 
-Stable features map to the complete local construction set. Every acceptance state is
-pending; source publication and fixture suites cannot manufacture native or live proof.
-S-01..S-08 contract construction is complete. The versioned corpus preserves earlier
-fixture semantics; every native, real-machine and product acceptance requirement below
-remains pending. No feature or milestone is complete from construction alone.
+Stable features map to the complete local construction set. S-01 through S-08 are
+complete. S-09 through S-12 extend trusted operations and the corresponding artifact,
+authority and evidence contracts. The existing consumer acceptance records the original
+pinned revision only. Each new revision needs its own consumer checks.
 
 ```json
 {
