@@ -70,7 +70,8 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
         // Each newer minor has its own wire vectors and minimum-version checks.
         let extensions: [ControlOperation.Kind] = [
             .readinessContext, .readinessSnapshot, .admissionRequest, .admissionResponse,
-            .presentController, .renewAttempt, .invalidateAttempt
+            .presentController, .renewAttempt, .invalidateAttempt,
+            .productOffer, .productAcknowledgement
         ]
         #expect(operations.map(\.kind) + extensions == ControlOperation.Kind.allCases)
         for operation in operations {

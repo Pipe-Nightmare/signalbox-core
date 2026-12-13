@@ -39,10 +39,13 @@ public enum ControlOperation: Codable, Sendable, Equatable {
     case presentController(ControllerIdentity)
     case renewAttempt(AttemptIdentity, sequence: UInt64)
     case invalidateAttempt(AttemptIdentity)
+    case productOffer(ProductOffer)
+    case productAcknowledgement(ProductAcknowledgement)
 
     public enum Kind: String, Codable, Sendable, CaseIterable {
         case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot, admissionRequest, admissionResponse
         case presentController, renewAttempt, invalidateAttempt
+        case productOffer, productAcknowledgement
     }
     public var kind: Kind {
         switch self {
@@ -60,6 +63,8 @@ public enum ControlOperation: Codable, Sendable, Equatable {
         case .presentController: .presentController
         case .renewAttempt: .renewAttempt
         case .invalidateAttempt: .invalidateAttempt
+        case .productOffer: .productOffer
+        case .productAcknowledgement: .productAcknowledgement
         }
     }
 }
@@ -132,6 +137,11 @@ public enum ControlFrameCodec {
         case .admissionResponse(let response):
             guard frame.version.minor >= 2 else { throw FrameRejection.unsupportedMinor }
             try response.validate()
+        case .productOffer(let offer):
+            guard frame.version.minor >= 4 else { throw FrameRejection.unsupportedMinor }
+            try offer.validate()
+        case .productAcknowledgement:
+            guard frame.version.minor >= 4 else { throw FrameRejection.unsupportedMinor }
         case .presentController, .renewAttempt, .invalidateAttempt:
             guard frame.version.minor >= 3 else { throw FrameRejection.unsupportedMinor }
             if case .renewAttempt(_, sequence: 0) = frame.operation { throw FrameRejection.malformed }
@@ -158,6 +168,8 @@ public enum ControlFrameCodec {
         case .cancelAttempt(let attempt): controller = attempt.run.controller
         case .admissionRequest(let request): controller = request.binding.attempt.run.controller
         case .presentController(let identity): controller = identity
+        case .productOffer(let offer): controller = offer.session.controller
+        case .productAcknowledgement(let reply): controller = reply.session.controller
         case .renewAttempt(let attempt, _), .invalidateAttempt(let attempt): controller = attempt.run.controller
         default: controller = nil
         }
