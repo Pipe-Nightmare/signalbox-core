@@ -9,6 +9,7 @@ public enum PairedAuthorityRejection: Error, Sendable, Equatable {
 /// describes that peer; it never extends a deadline or resets replay protection.
 public struct PairedAuthority: Sendable {
     public let controller: ControllerIdentity
+    public private(set) var presentationID: UUID
     private let fingerprint: PublicKeyFingerprint
     private var lastRenewal: [AttemptIdentity: UInt64] = [:]
 
@@ -18,7 +19,12 @@ public struct PairedAuthority: Sendable {
             throw PairedAuthorityRejection.unexpectedOperation
         }
         controller = identity
+        presentationID = frame.requestID
         fingerprint = peer.fingerprint
+    }
+
+    func checkPin(_ peer: PresentedController) throws {
+        guard peer.fingerprint == fingerprint else { throw TrustRejection.pinMismatch }
     }
 
     /// Only increasing sequences for this exact assignment can renew it. Invalidation
@@ -29,10 +35,11 @@ public struct PairedAuthority: Sendable {
         guard peer.identity == controller, authority.controller == controller else {
             throw TrustRejection.controllerMismatch
         }
-        guard peer.fingerprint == fingerprint else { throw TrustRejection.pinMismatch }
+        try checkPin(peer)
         switch frame.operation {
         case .presentController:
             // Reconnect. Observe elapsed local time without renewing any attempt.
+            presentationID = frame.requestID
             return authority.apply(.tick, clock: clock)
         case .renewAttempt(let attempt, let sequence):
             guard sequence > lastRenewal[attempt, default: 0] else {

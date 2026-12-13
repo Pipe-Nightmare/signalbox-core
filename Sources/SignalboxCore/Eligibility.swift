@@ -80,6 +80,44 @@ public enum ArtifactEligibilityPolicy {
         guard manifest.plan == request.plan else { return result(.planMismatch) }
         guard manifest.configuration == request.configuration else { return result(.configurationMismatch) }
         guard manifest.partition == request.partition else { return result(.partitionMismatch) }
+        if let failure = declarationFailure(manifest, digest: digest, inventory: inventory) { return failure }
+        let partition = manifest.partition
+        let expected = manifest.environment
+        guard expected == request.environment else { return result(.environmentMismatch) }
+        guard expected.architecture == capabilities.architecture else { return result(.architectureMismatch) }
+        guard expected.xcodeBuild == capabilities.xcodeBuild, expected.xcodeVersion == capabilities.xcodeVersion
+        else { return result(.xcodeMismatch) }
+        guard expected.verifierVersion == capabilities.verifierVersion else { return result(.verifierMismatch) }
+        guard expected.protocolMajor == capabilities.protocolVersion.major, expected.protocolMajor == 1
+        else { return result(.protocolMismatch) }
+        guard capabilities.allowedWorkKinds.contains(partition.kind) else { return result(.workKindNotAllowed) }
+        if partition.kind == .simulatorUnit || partition.kind == .simulatorUI {
+            guard let runtime = capabilities.simulators.first(where: {
+                $0.runtimeIdentifier == expected.runtimeIdentifier && $0.runtimeBuild == expected.runtimeBuild
+            }) else { return result(.runtimeMismatch) }
+            guard let model = expected.modelIdentifier, runtime.modelIdentifiers.contains(model) else { return result(.modelMismatch) }
+            guard capabilities.capacities.contains(where: { $0.poolKind == "simulator" && $0.count > 0 })
+            else { return result(.noSimulatorCapacity) }
+        }
+        if request.location == .remote {
+            if partition.kind == .localPointerUI { return result(.remotePointerUI) }
+            if partition.kind == .attachedPhysicalDevice { return result(.remotePhysicalDevice) }
+            if let proof = request.remoteEvidence, proof.manifestDigest != digest { return result(.proofDigestMismatch) }
+            guard request.remoteEvidence?.relocationVerified == true else { return result(.relocationUnverified) }
+            if partition.kind == .simulatorUI && request.remoteEvidence?.simulatorUIVerified != true { return result(.simulatorUIUnverified) }
+            if manifest.pathSensitive && request.remoteEvidence?.pathSensitivityVerified != true { return result(.pathSensitivityUnverified) }
+            if manifest.hardwareSpecific && request.remoteEvidence?.hardwareVerified != true { return result(.hardwareUnverified) }
+        }
+        return result()
+    }
+
+    /// Shared by the offer and eligibility gates. Only compare disk observations when supplied.
+    static func declarationFailure(_ manifest: ArtifactManifest, digest: ArtifactDigest,
+                                   inventory: [ArtifactEntry]? = nil) -> ArtifactEligibility? {
+        func result(_ rejection: ArtifactRejection, _ path: String? = nil) -> ArtifactEligibility {
+            ArtifactEligibility(eligible: false, manifestDigest: digest,
+                partitionID: manifest.partition.identifier, rejection: rejection, path: path)
+        }
         let partition = manifest.partition
         let strings = [manifest.candidateTree, manifest.plan, manifest.configuration, partition.identifier,
                        manifest.environment.sdk, manifest.environment.architecture, manifest.environment.xcodeVersion,
@@ -133,6 +171,7 @@ public enum ArtifactEligibilityPolicy {
         }
         guard declared[manifest.xctestrunPath]?.kind == .file,
               partition.bundlePaths.allSatisfy({ declared[$0]?.kind == .directory }) else { return result(.invalidManifest) }
+        guard let inventory else { return nil }
         var observed: [String: ArtifactEntry] = [:]
         for entry in inventory {
             guard ArtifactPathPolicy.isDeclaredRelativePath(entry.path) else { return result(.unsafePath, entry.path) }
@@ -147,33 +186,7 @@ public enum ArtifactEligibilityPolicy {
             if entry.kind == .file && actual.digest == nil { return result(.unverifiedEntry, entry.path) }
             guard actual.digest == entry.digest else { return result(.entryDigestMismatch, entry.path) }
         }
-        let expected = manifest.environment
-        guard expected == request.environment else { return result(.environmentMismatch) }
-        guard expected.architecture == capabilities.architecture else { return result(.architectureMismatch) }
-        guard expected.xcodeBuild == capabilities.xcodeBuild, expected.xcodeVersion == capabilities.xcodeVersion
-        else { return result(.xcodeMismatch) }
-        guard expected.verifierVersion == capabilities.verifierVersion else { return result(.verifierMismatch) }
-        guard expected.protocolMajor == capabilities.protocolVersion.major, expected.protocolMajor == 1
-        else { return result(.protocolMismatch) }
-        guard capabilities.allowedWorkKinds.contains(partition.kind) else { return result(.workKindNotAllowed) }
-        if partition.kind == .simulatorUnit || partition.kind == .simulatorUI {
-            guard let runtime = capabilities.simulators.first(where: {
-                $0.runtimeIdentifier == expected.runtimeIdentifier && $0.runtimeBuild == expected.runtimeBuild
-            }) else { return result(.runtimeMismatch) }
-            guard let model = expected.modelIdentifier, runtime.modelIdentifiers.contains(model) else { return result(.modelMismatch) }
-            guard capabilities.capacities.contains(where: { $0.poolKind == "simulator" && $0.count > 0 })
-            else { return result(.noSimulatorCapacity) }
-        }
-        if request.location == .remote {
-            if partition.kind == .localPointerUI { return result(.remotePointerUI) }
-            if partition.kind == .attachedPhysicalDevice { return result(.remotePhysicalDevice) }
-            if let proof = request.remoteEvidence, proof.manifestDigest != digest { return result(.proofDigestMismatch) }
-            guard request.remoteEvidence?.relocationVerified == true else { return result(.relocationUnverified) }
-            if partition.kind == .simulatorUI && request.remoteEvidence?.simulatorUIVerified != true { return result(.simulatorUIUnverified) }
-            if manifest.pathSensitive && request.remoteEvidence?.pathSensitivityVerified != true { return result(.pathSensitivityUnverified) }
-            if manifest.hardwareSpecific && request.remoteEvidence?.hardwareVerified != true { return result(.hardwareUnverified) }
-        }
-        return result()
+        return nil
     }
 }
 
