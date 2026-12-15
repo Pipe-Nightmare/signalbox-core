@@ -24,3 +24,6 @@ The source design's requirements remain in [ARCHITECTURE.md](docs/ARCHITECTURE.m
 
 <a name="d-05--does-result-completeness-accept-kept-results-from-an-earlier-controller-restart--resolved"></a>
 - [D-05 · Does result completeness accept kept results from an earlier controller restart? — RESOLVED](docs/decisions/D-05.md)
+
+<a name="d-06--what-is-the-smallest-signalbox-worth-using-and-what-waits--resolved"></a>
+- [D-06 · What is the smallest Signalbox worth using, and what waits? — RESOLVED](docs/decisions/D-06.md)

@@ -33,15 +33,17 @@ acceptance are evidence requirements, not backward construction edges into Core.
 
 ## v1.1.0 — Verification observations
 
+Parked 2026-12-15 ([D-06](DECISIONS.md)): not scheduled. Its slices are in [SLICES.md](SLICES.md#parked).
+
 A waiting job can look stuck when all we know is that its worker is connected.
 Expose what changed, how recently it was observed and which evidence is still missing.
 
 | Feature | Notes | Progress |
 |---|---|---|
-| Advisory capacity by source | A resource shows its last observation, age, eligibility and blockers even when current availability is unknown. | F-07: 0/1 slices; open: S-13; acceptance: not-required |
-| Ordered partition progress | Each attempt distinguishes a new phase or completed test from mere contact, replay and missing updates. | F-08: 0/1 slices; open: S-14; acceptance: not-required |
-| Whole-gate evidence projection | Required and executed work sit beside the reported Studio outcome for the exact candidate and destination. | F-09: 0/1 slices; open: S-15; acceptance: not-required |
-| Observation compatibility corpus | Both consumers can replay the same versioned examples of current, older and invalid reports. | F-10: 0/1 slices; open: S-16; acceptance: not-required |
+| Advisory capacity by source | A resource shows its last observation, age, eligibility and blockers even when current availability is unknown. | F-07: 0/1 slices; parked: S-13; acceptance: not-required |
+| Ordered partition progress | Each attempt distinguishes a new phase or completed test from mere contact, replay and missing updates. | F-08: 0/1 slices; parked: S-14; acceptance: not-required |
+| Whole-gate evidence projection | Required and executed work sit beside the reported Studio outcome for the exact candidate and destination. | F-09: 0/1 slices; parked: S-15; acceptance: not-required |
+| Observation compatibility corpus | Both consumers can replay the same versioned examples of current, older and invalid reports. | F-10: 0/1 slices; parked: S-16; acceptance: not-required |
 
 After S-12, [the observation handoff](docs/INTEGRATION.md#verification-observations)
 takes S-13 through S-16 from one resource to one complete replay. Worker S-40 through
