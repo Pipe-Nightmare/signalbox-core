@@ -276,6 +276,40 @@ private func env(_ data: Data?, now: UInt64 = 10, effects: ResultEffects = Resul
         let stale = try assess(request, [("receipts.0.attempt.run.controller.epoch", Int(request.run.controller.epoch))])
         #expect(stale.diagnostics.contains { $0.issue == .staleAttempt && $0.partitionID == "units-1" })
     }
+    /// The Studio verifier's export and the Worker carve whole `Target/Class` suites, while the expected tests and the
+    /// receipt stay individual tests, often Xcode's `test://` URLs.
+    @Test func aCarveNamingItsWholeSuitesCompletesTheGateAndOtherSelectorsAreRefused() throws {
+        let base = try corpus().cases[0]
+        func url(_ name: String) -> String { "test://com.apple.xcode/Project/Unit/" + name }
+        let tests = ["Suite/a", "Suite/b"].map { url($0) }
+        func gate(_ selectors: [String], expected: [String] = tests, received: [String] = tests) throws -> ResultCompleteness {
+            let request = try altered(base, [("required.0.manifest.partition.testIdentifiers", selectors),
+                                             ("required.0.expectedTests.0.testIdentifier", expected[0]),
+                                             ("required.0.expectedTests.1.testIdentifier", expected[1]),
+                                             ("receipts.0.tests.0.identity.testIdentifier", received[0]),
+                                             ("receipts.0.tests.1.identity.testIdentifier", received[1])], rehash: true)
+            // The Worker's receipt names the product it ran: the same, re-sealed manifest.
+            let digest = try JSONSerialization.jsonObject(with: JSONEncoder().encode(request.required[0].manifestDigest))
+            return try assess(request, [("receipts.0.manifestDigest", digest)])
+        }
+        let whole = try gate(["Unit/Suite"])
+        #expect(whole.verdict == .passed, "\(whole.diagnostics)")
+        #expect(whole.executedTests == 5)
+        // Exactly the tests still completes it, as before.
+        #expect(try gate(tests).verdict == .passed)
+        // A selector that is not exactly the tests' suites, or tests with no suite to name, are refused.
+        for selectors in [["Unit/Other"], ["Unit/Suite", "Unit/Other"], ["Suite"], ["Project/Unit"], [url("Suite/a")]] {
+            let result = try gate(selectors)
+            #expect(result.diagnostics.contains { $0.issue == .invalidRequirements && $0.partitionID == "units-1" }, "\(selectors)")
+        }
+        let unnamed = try gate(["Unit/Suite"], expected: ["Suite/a", "Suite/b"], received: ["Suite/a", "Suite/b"])
+        #expect(unnamed.diagnostics.contains { $0.issue == .invalidRequirements }, "\(unnamed.diagnostics)")
+        let emptyClass = try gate(["Unit/"], expected: [url("/a"), url("/b")], received: [url("/a"), url("/b")])
+        #expect(emptyClass.verdict == .unableToVerify)
+        // The suite carve still judges every test: one missing from the receipt is not covered by its suite.
+        let missing = try gate(["Unit/Suite"], received: [tests[0], url("Suite/c")])
+        #expect(missing.diagnostics.contains { $0.issue == .missingTests } && missing.diagnostics.contains { $0.issue == .unexpectedTests })
+    }
     @Test func duplicateAndNewerAuthorityAndInvalidSelectionRefusePass() throws {
         let base = try corpus().cases[0]
         let records = try JSONSerialization.jsonObject(with: JSONEncoder().encode(base.authority.attempts)) as! [[String: Any]]

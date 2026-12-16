@@ -24,6 +24,23 @@ public struct ResultCompleteness: Codable, Sendable, Equatable {
 }
 
 public enum ResultCompletenessPolicy {
+    /// A carved partition names either exactly its expected tests, or exactly the whole `Target/Class` suites
+    /// they belong to, as the Studio verifier's export and the Worker select them (`-only-testing:Target/Class`).
+    /// A suite is a test identifier's third- and second-to-last `/` components, so it reads both
+    /// `Target/Class/test()` and Xcode's `test://com.apple.xcode/<Project>/<Target>/<Class>/<test>()`.
+    /// Coverage is still judged test by test against the expected tests; a suite selector proves nothing alone.
+    static func selects(_ selectors: [String], _ expected: Set<ResultTestIdentity>) -> Bool {
+        let named = Set(selectors), identifiers = Set(expected.map(\.testIdentifier))
+        if named == identifiers { return true }
+        var suites: Set<String> = []
+        for identifier in identifiers {
+            let parts = identifier.split(separator: "/", omittingEmptySubsequences: false)
+            guard parts.count >= 3, !parts[parts.count - 3].isEmpty, !parts[parts.count - 2].isEmpty,
+                  !parts[parts.count - 1].isEmpty else { return false }
+            suites.insert(parts[parts.count - 3] + "/" + parts[parts.count - 2])
+        }
+        return !suites.isEmpty && named == suites
+    }
     public static func evaluate(_ request: ResultGateRequest) -> ResultCompleteness {
         var diagnostics: [ResultDiagnostic] = []
         var executed = 0, skipped = 0
@@ -68,7 +85,7 @@ public enum ResultCompletenessPolicy {
                   Set(p.testIdentifiers).count == p.testIdentifiers.count,
                   Set(p.excludedTestIdentifiers).count == p.excludedTestIdentifiers.count,
                   Set(expected.map(\.testIdentifier)).isDisjoint(with: p.excludedTestIdentifiers),
-                  (p.isResidual && p.testIdentifiers.isEmpty) || Set(expected.map(\.testIdentifier)) == Set(p.testIdentifiers)
+                  (p.isResidual && p.testIdentifiers.isEmpty) || (!p.isResidual && selects(p.testIdentifiers, expected))
             else { note(.invalidRequirements, id); continue }
             if !(coverage[m.configuration, default: []].isDisjoint(with: expected)) { note(.overlappingRequirements, id) }
             coverage[m.configuration, default: []].formUnion(expected)
