@@ -1,3 +1,4 @@
 # Reserved tracker IDs. Written only by ~/.claude/scripts/next-id.sh; never merge,
 # never edit. One line per reservation: ID, UTC time, token, note (tab-separated).
 B-01	2026-12-16T11:09:47Z	gregsMacStudio-34178-175353065	
+B-02	2026-12-16T14:24:46Z	gregsMacStudio-20935-421410054	
