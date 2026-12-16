@@ -2,3 +2,4 @@
 # never edit. One line per reservation: ID, UTC time, token, note (tab-separated).
 B-01	2026-12-16T11:09:47Z	gregsMacStudio-34178-175353065	
 B-02	2026-12-16T14:24:46Z	gregsMacStudio-20935-421410054	
+B-03	2026-12-16T14:39:47Z	gregsMacStudio-98148-415615062	S12-HEADER: productOffer frame over 64 KiB
