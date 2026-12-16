@@ -72,7 +72,7 @@ private struct Session {
             let invalid = AttemptIdentity(run: run, partitionID: partition, generation: generation)
             #expect(throws: FrameRejection.malformed) { try bytes(.invalidateAttempt(invalid)) }
         }
-        let oversized = AttemptIdentity(run: run, partitionID: String(repeating: "x", count: 65_536), generation: 1)
+        let oversized = AttemptIdentity(run: run, partitionID: String(repeating: "x", count: ControlFrameCodec.maximumPayloadBytes), generation: 1)
         #expect(throws: FrameRejection.oversized) { try bytes(.renewAttempt(oversized, sequence: 1)) }
     }
 

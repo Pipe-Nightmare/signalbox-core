@@ -56,6 +56,26 @@ private func start() throws -> ProductTransfer {
         }
     }
 
+    /// B-03: a real app-hosted unit product's manifest (941 entries, about 204 KB) is over the former
+    /// 64 KiB frame. An offer carrying a manifest that size crosses the codec and opens a transfer.
+    @Test func anOfferCarryingAManifestOverSixtyFourKiBCrossesTheCodec() throws {
+        let base = try offer()
+        let members = (0..<600).map { index in
+            ArtifactEntry(path: "Test/" + String(format: "member-%04d-", index) + String(repeating: "m", count: 80),
+                          kind: .file, digest: digest)
+        }
+        let manifest = ArtifactManifest(candidateTree: "fixture", plan: "unit", configuration: "Debug",
+            environment: base.manifest.environment, xctestrunPath: base.manifest.xctestrunPath, requiredPaths: [],
+            entries: base.manifest.entries + members, partition: base.manifest.partition)
+        let large = try ProductOffer(session: session, manifest: manifest,
+            evidence: ArtifactRemoteEvidence(manifestDigest: manifest.digest(), relocationVerified: true),
+            byteCount: 4, packageDigest: digest)
+        let bytes = try wire(.productOffer(large))
+        #expect(bytes.count > 65_536 + 4)
+        #expect(try ControlFrameCodec.decode(bytes).operation == .productOffer(large))
+        #expect(try ProductTransfer(request: bytes, session: session).offer == large)
+    }
+
     @Test func declarationMustBeSafeAndProved() throws {
         for invalid in try [offer(path: "../escape"), offer(link: "../../escape"), offer(relocated: false),
                             offer(proof: digest), offer(count: 0)] {

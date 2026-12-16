@@ -116,7 +116,8 @@ pin/controller, unsupported major, malformed JSON and an undeclared shell operat
 Unreadable/malformed/unsupported fixture containers retain an explicit `issue`.
 
 `ControlFrameCodec` encodes one four-byte big-endian unsigned payload length and a UTF-8
-JSON `ControlFrame`. The inclusive payload bound is 1–65,536 bytes. A stream reader must
+JSON `ControlFrame`. The inclusive payload bound is 1–4,259,840 bytes (4 MiB + 64 KiB, B-03: a
+`productOffer` carries one whole manifest, at most the native owners' 4 MiB metadata bound). A stream reader must
 call `payloadLength(header:)` on its first four bytes **before allocating** a payload.
 `decode` accepts one complete frame, rejecting truncated headers, empty/oversized lengths,
 short/trailing bytes, malformed values, unknown major and undeclared fields (including

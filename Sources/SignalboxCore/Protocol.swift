@@ -93,7 +93,10 @@ public enum FrameRejection: String, Error, Codable, Sendable {
 /// Stream owners must inspect the header before allocating payload storage. Artifact chunks
 /// use a separate service-owned stream; they cannot occupy this bounded control channel.
 public enum ControlFrameCodec {
-    public static let maximumPayloadBytes = 65_536
+    /// One frame may carry one product manifest at the native owners' 4 MiB metadata bound (B-03): a
+    /// `productOffer` embeds the whole manifest, and a real app-hosted unit product's is about 204 KB.
+    /// The extra 64 KiB is the former whole-frame bound, left for the offer's session and evidence.
+    public static let maximumPayloadBytes = 4 * 1024 * 1024 + 65_536
 
     public static func payloadLength(header: Data) throws -> Int {
         guard header.count == 4 else { throw FrameRejection.truncatedHeader }
