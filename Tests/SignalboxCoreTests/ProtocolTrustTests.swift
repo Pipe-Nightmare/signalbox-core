@@ -106,7 +106,9 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
         }
         #expect(throws: FrameRejection.truncatedHeader) { try ControlFrameCodec.payloadLength(header: Data(repeating: 0, count: 5)) }
         #expect(throws: FrameRejection.emptyPayload) { try ControlFrameCodec.decode(Data(repeating: 0, count: 4)) }
-        for header: Data in [Data([0, 1, 0, 1]), Data([255, 255, 255, 255])] {
+        let over = UInt32(ControlFrameCodec.maximumPayloadBytes + 1)
+        let justOver = Data([UInt8(over >> 24), UInt8((over >> 16) & 255), UInt8((over >> 8) & 255), UInt8(over & 255)])
+        for header: Data in [justOver, Data([255, 255, 255, 255])] {
             #expect(throws: FrameRejection.oversized) { try ControlFrameCodec.decode(header) }
         }
         let encoded = try ControlFrameCodec.encode(frame())

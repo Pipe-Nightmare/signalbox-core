@@ -100,7 +100,7 @@ private func finish(_ exchange: inout EvidenceExchange) throws {
         var count = UInt32(payload.count).bigEndian
         let invalid = withUnsafeBytes(of: &count) { Data($0) } + payload
         #expect(throws: FrameRejection.malformed) { try ControlFrameCodec.decode(invalid) }
-        #expect(throws: FrameRejection.oversized) { try Fixture(tree: String(repeating: "x", count: 65_536)) }
+        #expect(throws: FrameRejection.oversized) { try Fixture(tree: String(repeating: "x", count: ControlFrameCodec.maximumPayloadBytes)) }
         for stream in [EvidenceStream(path: "../a.log", byteCount: 1, digest: digest),
                        EvidenceStream(path: "a.log", byteCount: 262145, digest: digest),
                        EvidenceStream(path: "a.log", byteCount: 0, digest: digest)] {

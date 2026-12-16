@@ -14,7 +14,7 @@ Unknown major, operation, enum case or undeclared field, including nested option
 fails closed. Known shapes may retain the existing future-minor compatibility. Native
 owners enable admission only with explicitly upgraded endpoints; a heartbeat does not
 negotiate it. Older endpoints reject these operations. No private JSON fallback is valid.
-The unchanged control codec caps JSON at 65,536 bytes and requires the four-byte header
+The control codec caps JSON at 4,259,840 bytes (65,536 before B-03) and requires the four-byte header
 check before allocation. It preserves deterministic sorted encoding and the frozen
 ContractV1 corpus. Swift consumers must update exhaustive operation/kind switches.
 

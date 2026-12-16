@@ -59,9 +59,9 @@ private func replay(_ bytes: Data?, now: UInt64 = 100_000_000_000) -> ReadinessT
         #expect(try ControlFrameCodec.decode(ControlFrameCodec.encode(future)) == future)
     }
     @Test func extensionsStayBoundedAndClosed() throws {
-        let huge = publication(values: SnapshotValues(jobs: ["large": .unknown(knownLabel: String(repeating: "x", count: 70_000))]))
+        let huge = publication(values: SnapshotValues(jobs: ["large": .unknown(knownLabel: String(repeating: "x", count: ControlFrameCodec.maximumPayloadBytes))]))
         #expect(throws: FrameRejection.oversized) { try ControlFrameCodec.encode(control(.readinessSnapshot(huge))) }
-        #expect(throws: FrameRejection.oversized) { try ControlFrameCodec.payloadLength(header: Data([0, 1, 0, 1])) }
+        #expect(throws: FrameRejection.oversized) { try ControlFrameCodec.payloadLength(header: Data([0, 0x41, 0, 1])) }
         var object = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(control(.readinessSnapshot(publication())))) as? [String: Any])
         object["futureOptional"] = true
         #expect(throws: FrameRejection.malformed) { try ControlFrameCodec.decode(framed(object)) }

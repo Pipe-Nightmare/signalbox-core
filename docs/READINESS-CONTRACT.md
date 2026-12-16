@@ -16,7 +16,7 @@ operations, including `requestSnapshot(SourceIdentity)`, retain their encoded me
 `ProtocolVersion()` intentionally still defaults to 1.0. A new operation in a frame
 claiming minor 0 rejects with `unsupportedMinor`; unknown major, operation, enum and
 undeclared fields (even purported optional fields) still fail closed. Known optional
-observation fields may be absent and mean unknown. The existing 65,536-byte bound,
+observation fields may be absent and mean unknown. The control codec's payload bound (65,536 bytes until B-03, now 4,259,840),
 preallocation header check and separate artifact stream are unchanged.
 
 Consumers must explicitly send 1.1 and upgrade both endpoints before enabling these
