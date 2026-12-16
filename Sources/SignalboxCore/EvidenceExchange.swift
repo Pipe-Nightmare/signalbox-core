@@ -39,6 +39,41 @@ public struct EvidenceOffer: Codable, Equatable, Sendable {
     }
 }
 
+/// Worker → controller, in place of an evidence offer, for an ordered attempt that ended on the Worker before any
+/// test ran because something on that Mac refused it: its execution adapter, or no adapter at all (B-04). Without it
+/// the controller hears nothing, renews the attempt until its deadline and holds the Worker's place for it.
+/// It names the refusal's category, never a path or a log. `cleanupConfirmed` is the Worker's word that nothing of
+/// the attempt is left running and the lease backend took its reservation back; false means the place stays held.
+public struct AttemptRefusalReport: Codable, Equatable, Sendable {
+    /// The `unitOrder` frame's request identifier.
+    public let orderID: UUID
+    public let attempt: AttemptIdentity
+    /// The Worker executor's refusal code, such as `adapter` or `adapterUnavailable`.
+    public let refusal: String
+    /// For an adapter refusal, the check its own refused line named, such as `owner`, `roots` or `adapter`.
+    public let adapterRefusal: String?
+    /// The adapter's path-free reason, such as "authority clock unavailable".
+    public let detail: String?
+    public let cleanupConfirmed: Bool
+    public init(orderID: UUID, attempt: AttemptIdentity, refusal: String, adapterRefusal: String? = nil,
+                detail: String? = nil, cleanupConfirmed: Bool) {
+        self.orderID = orderID; self.attempt = attempt; self.refusal = refusal; self.adapterRefusal = adapterRefusal
+        self.detail = detail; self.cleanupConfirmed = cleanupConfirmed
+    }
+
+    func validate() throws {
+        func code(_ value: String) -> Bool {
+            !value.isEmpty && value.count <= 64 && value.unicodeScalars.allSatisfy { $0.isASCII && CharacterSet.alphanumerics.contains($0) }
+        }
+        func text(_ value: String) -> Bool {
+            !value.isEmpty && value.utf8.count <= 512 && !value.contains("/") &&
+                value.unicodeScalars.allSatisfy { $0.isASCII && $0.value >= 0x20 && $0.value < 0x7F }
+        }
+        guard attempt.generation > 0, !attempt.partitionID.isEmpty, code(refusal),
+              adapterRefusal.map(code) ?? true, detail.map(text) ?? true else { throw FrameRejection.malformed }
+    }
+}
+
 public struct EvidenceAcknowledgement: Codable, Equatable, Sendable {
     public let session: ProductSession
     public let inReplyTo: UUID

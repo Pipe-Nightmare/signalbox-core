@@ -44,12 +44,15 @@ public enum ControlOperation: Codable, Sendable, Equatable {
     case unitOrder(UnitOrder)
     case evidenceOffer(EvidenceOffer)
     case evidenceAcknowledgement(EvidenceAcknowledgement)
+    /// Worker → controller, minor 7 (B-04): the ordered attempt ended before any test ran.
+    case attemptRefused(AttemptRefusalReport)
 
     public enum Kind: String, Codable, Sendable, CaseIterable {
         case capabilities, heartbeat, requestSnapshot, executePartition, cancelAttempt, pause, drain, readinessContext, readinessSnapshot, admissionRequest, admissionResponse
         case presentController, renewAttempt, invalidateAttempt
         case productOffer, productAcknowledgement, unitOrder
         case evidenceOffer, evidenceAcknowledgement
+        case attemptRefused
     }
     public var kind: Kind {
         switch self {
@@ -72,6 +75,7 @@ public enum ControlOperation: Codable, Sendable, Equatable {
         case .unitOrder: .unitOrder
         case .evidenceOffer: .evidenceOffer
         case .evidenceAcknowledgement: .evidenceAcknowledgement
+        case .attemptRefused: .attemptRefused
         }
     }
 }
@@ -152,6 +156,9 @@ public enum ControlFrameCodec {
             try offer.validate()
         case .evidenceAcknowledgement:
             guard frame.version.minor >= 6 else { throw FrameRejection.unsupportedMinor }
+        case .attemptRefused(let report):
+            guard frame.version.minor >= 7 else { throw FrameRejection.unsupportedMinor }
+            try report.validate()
         case .unitOrder(let order):
             guard frame.version.minor >= 5 else { throw FrameRejection.unsupportedMinor }
             try order.validate()
@@ -188,6 +195,7 @@ public enum ControlFrameCodec {
         case .presentController(let identity): controller = identity
         case .evidenceOffer(let offer): controller = offer.receipt.attempt.run.controller
         case .evidenceAcknowledgement(let reply): controller = reply.session.controller
+        case .attemptRefused(let report): controller = report.attempt.run.controller
         case .unitOrder(let order): controller = order.binding.attempt.run.controller
         case .productOffer(let offer): controller = offer.session.controller
         case .productAcknowledgement(let reply): controller = reply.session.controller

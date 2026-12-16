@@ -55,6 +55,7 @@ before exercising the exchange. Neither consumer has to wait for the other to te
 | S-10 product transfer | S-93 sender | S-34 receiver and cache |
 | S-11 unit order | S-94 journaled dispatch | S-35 executor |
 | S-12 receipt and evidence | S-95 collection before S-96 verifier handoff and S-97 recovery | S-36 upload |
+| B-04 refused attempt (`attemptRefused`, minor 7) | B-27 ends the attempt, keeps the category, stops renewing | B-24 sends it instead of evidence |
 
 The Studio tooling owner supplies the actual prepared product, relocation proof and
 verifier intake. Only the native owners can prove live delivery and recovery.

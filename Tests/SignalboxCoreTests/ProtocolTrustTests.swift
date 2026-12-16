@@ -71,7 +71,8 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
         let extensions: [ControlOperation.Kind] = [
             .readinessContext, .readinessSnapshot, .admissionRequest, .admissionResponse,
             .presentController, .renewAttempt, .invalidateAttempt,
-            .productOffer, .productAcknowledgement, .unitOrder, .evidenceOffer, .evidenceAcknowledgement
+            .productOffer, .productAcknowledgement, .unitOrder, .evidenceOffer, .evidenceAcknowledgement,
+            .attemptRefused
         ]
         #expect(operations.map(\.kind) + extensions == ControlOperation.Kind.allCases)
         for operation in operations {
@@ -187,6 +188,32 @@ private func environment(_ data: Data?, effects: ProtocolEffects = ProtocolEffec
         }
         let replacement = try ControllerApproval.approved(ControllerPin(machine: otherMachine, instanceID: requestID, fingerprint: fingerprint("b")))
         #expect(try replacement.rejection(for: peer()) == .controllerMismatch)
+    }
+
+    /// B-04: a Worker says an ordered attempt ended before any test ran, and why, on the paired controller's run only.
+    @Test func aRefusedAttemptIsReportedToItsOwnController() throws {
+        let identity = AttemptIdentity(run: run, partitionID: "unit-1", generation: 3)
+        let report = AttemptRefusalReport(orderID: requestID, attempt: identity, refusal: "adapter", adapterRefusal: "adapter",
+                                          detail: "authority clock unavailable", cleanupConfirmed: true)
+        let input = frame(.attemptRefused(report), version: ProtocolVersion(minor: 7))
+        let bytes = try ControlFrameCodec.encode(input)
+        #expect(try ControlFrameCodec.authorize(bytes, approval: approved(), peer: peer()) == input)
+        // Older peers never see it, and a report for another controller's run is refused.
+        #expect(throws: FrameRejection.unsupportedMinor) { try ControlFrameCodec.encode(frame(.attemptRefused(report), version: ProtocolVersion(minor: 6))) }
+        let other = ControllerIdentity(machine: controllerMachine, instanceID: controllerInstance, epoch: 6)
+        #expect(throws: TrustRejection.controllerMismatch) { try ControlFrameCodec.authorize(bytes, approval: approved(), peer: peer(other)) }
+        // A category is a code and the detail is a bounded, path-free line.
+        let bad = [AttemptRefusalReport(orderID: requestID, attempt: identity, refusal: "", cleanupConfirmed: false),
+                   AttemptRefusalReport(orderID: requestID, attempt: identity, refusal: "ad apter", cleanupConfirmed: false),
+                   AttemptRefusalReport(orderID: requestID, attempt: identity, refusal: "adapter", adapterRefusal: "", cleanupConfirmed: false),
+                   AttemptRefusalReport(orderID: requestID, attempt: identity, refusal: "adapter", detail: "/Users/x", cleanupConfirmed: false),
+                   AttemptRefusalReport(orderID: requestID, attempt: identity, refusal: "adapter",
+                                        detail: String(repeating: "x", count: 513), cleanupConfirmed: false),
+                   AttemptRefusalReport(orderID: requestID, attempt: AttemptIdentity(run: run, partitionID: "unit-1", generation: 0),
+                                        refusal: "adapter", cleanupConfirmed: false)]
+        for value in bad {
+            #expect(throws: FrameRejection.malformed) { try ControlFrameCodec.encode(frame(.attemptRefused(value), version: ProtocolVersion(minor: 7))) }
+        }
     }
 
     @Test func fingerprintShapeNeverAcceptsSecretMaterial() throws {
