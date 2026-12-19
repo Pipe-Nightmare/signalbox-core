@@ -92,8 +92,9 @@ public struct SourceSnapshotReducer: Sendable {
             required = true; issue = .outOfOrder; return
         }
         if event.kind == .full {
-            // A restart first seen in a delta cannot be healed by the old generation.
-            if let pendingGeneration, event.generation != pendingGeneration {
+            // A restart first seen in a delta cannot be healed by the old generation, but a
+            // full from any new generation (including a second restart) heals it.
+            if pendingGeneration != nil, event.generation == generation {
                 required = true; issue = .generationChanged; return
             }
             if event.generation == generation, let sequence, event.sequence <= sequence {

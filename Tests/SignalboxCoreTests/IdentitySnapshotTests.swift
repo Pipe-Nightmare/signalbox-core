@@ -6,6 +6,7 @@ private let machineA = MachineIdentity(installationID: UUID(uuidString: "0000000
 private let machineB = MachineIdentity(installationID: UUID(uuidString: "00000000-0000-0000-0000-000000000002")!)
 private let generationA = UUID(uuidString: "10000000-0000-0000-0000-000000000001")!
 private let generationB = UUID(uuidString: "10000000-0000-0000-0000-000000000002")!
+private let generationC = UUID(uuidString: "10000000-0000-0000-0000-000000000003")!
 private let sourceA = SourceIdentity(machine: machineA, localSourceID: "leases")
 private let sourceB = SourceIdentity(machine: machineB, localSourceID: "leases")
 private let fixturePath = URL(fileURLWithPath: "/supplied/snapshots.json")
@@ -171,6 +172,20 @@ func identitySnapshotRepeatedLateAndDroppedDeltaPreserveLastValues(badSequence: 
     #expect(!snapshot(reducer).snapshotRequired)
 }
 
+@Test func identitySnapshotSecondRestartFullHealsPendingGeneration() {
+    var reducer = SourceSnapshotReducer(source: sourceA)
+    reducer.apply(event(10))
+    reducer.apply(event(1, kind: .delta, generation: generationB, received: 110))
+    #expect(snapshot(reducer).issue == .generationChanged)
+    reducer.apply(event(1, generation: generationC, received: 111, payload: values("second restart")))
+    #expect(snapshot(reducer).generation == generationC)
+    #expect(snapshot(reducer).values == values("second restart"))
+    #expect(!snapshot(reducer).snapshotRequired)
+    #expect(snapshot(reducer).issue == nil)
+    reducer.apply(event(11, received: 112, payload: values("retired")))
+    #expect(snapshot(reducer).issue == .outOfOrder)
+    #expect(snapshot(reducer).values == values("second restart"))
+}
 @Test func identitySnapshotRejectsOldFullReceiptAndSequenceOverflow() {
     var reducer = SourceSnapshotReducer(source: sourceA)
     reducer.apply(event(UInt64.max))
