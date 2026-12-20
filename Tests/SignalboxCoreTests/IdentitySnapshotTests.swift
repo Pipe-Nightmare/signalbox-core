@@ -186,6 +186,27 @@ func identitySnapshotRepeatedLateAndDroppedDeltaPreserveLastValues(badSequence: 
     #expect(snapshot(reducer).issue == .outOfOrder)
     #expect(snapshot(reducer).values == values("second restart"))
 }
+
+@Test(arguments: [false, true])
+func identitySnapshotRetiresSupersededRestart(deltaBeforeFull: Bool) {
+    var reducer = SourceSnapshotReducer(source: sourceA)
+    reducer.apply(event(10))
+    reducer.apply(event(1, kind: .delta, generation: generationB, received: 110))
+    if deltaBeforeFull {
+        reducer.apply(event(1, kind: .delta, generation: generationC, received: 111))
+    }
+    reducer.apply(event(2, generation: generationC, received: 112, payload: values("current")))
+    #expect(snapshot(reducer).status == .current)
+    reducer.apply(event(3, generation: generationB, received: 113, payload: values("late")))
+    let late = snapshot(reducer)
+    #expect(late.issue == .outOfOrder)
+    #expect(late.snapshotRequired)
+    #expect(late.generation == generationC)
+    #expect(late.values == values("current"))
+    reducer.apply(event(3, generation: generationC, received: 114))
+    #expect(snapshot(reducer).status == .current)
+}
+
 @Test func identitySnapshotRejectsOldFullReceiptAndSequenceOverflow() {
     var reducer = SourceSnapshotReducer(source: sourceA)
     reducer.apply(event(UInt64.max))

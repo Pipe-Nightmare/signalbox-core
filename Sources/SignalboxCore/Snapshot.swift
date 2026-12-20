@@ -101,6 +101,10 @@ public struct SourceSnapshotReducer: Sendable {
                 required = true; issue = .outOfOrder; return
             }
             if let generation, generation != event.generation { retiredGenerations.insert(generation) }
+            // A restart that never sent a full is superseded too, so its late traffic is refused.
+            if let pendingGeneration, pendingGeneration != event.generation {
+                retiredGenerations.insert(pendingGeneration)
+            }
             generation = event.generation; sequence = event.sequence
             pendingGeneration = nil; values = event.values
             observed = event.observedAtNanoseconds; received = event.receivedAtNanoseconds
@@ -109,6 +113,9 @@ public struct SourceSnapshotReducer: Sendable {
         }
         guard let generation, let sequence else { issue = .snapshotRequired; required = true; return }
         guard event.generation == generation else {
+            if let pendingGeneration, pendingGeneration != event.generation {
+                retiredGenerations.insert(pendingGeneration)
+            }
             pendingGeneration = event.generation; issue = .generationChanged; required = true; return
         }
         guard !required, sequence < UInt64.max, event.sequence == sequence + 1 else {
